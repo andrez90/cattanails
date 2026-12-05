@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://cattanails.netlify.app/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Solicitud recibida | Catta Nails 29"><meta name="twitter:description" content="Gracias por tu solicitud. Pilar la revisará y te contactará."><meta name="twitter:image" content="https://cattanails.netlify.app/img/og.jpg">
-<meta name="img-base" content="img/"><meta name="formacion-url" content="formacion.html"><meta name="ga-id" content=""><meta name="sb-url" content="https://sleckhpzbqbwlvqevtbc.supabase.co"><meta name="sb-key" content="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNsZWNraHB6YnFid2x2cWV2dGJjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ5NDk3ODYsImV4cCI6MjExMDUyNTc4Nn0.qUC3EIjda94GwfYW6IKRaOzUr9XpfL3fLXnkyGBMJek">
+<meta name="img-base" content="img/"><meta name="formacion-url" content="formacion.html"><meta name="ga-id" content=""><meta name="sb-url" content="https://sleckhpzbqbwlvqevtbc.supabase.co"><meta name="sb-key" content="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNsZWNraHB6YnFid2x2cWV2dGJjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ5NDk3ODYsImV4cCI6MjExMDUyNTc4Nn0.qUC3EIjda94GwfYW6IKRaOzUr9XpfL3fLXnkyGBMJek"><meta name="book-url" content="reservar.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Marcellus&family=DM+Sans:wght@400;500;600;700&display=swap">
 <style>[hidden]{display:none!important}/* Catta Nails 29 · Layout: dos pestañas (Salón / Formación). Marca cereza + rosa + marfil.
@@ -496,6 +496,115 @@ details[open]>p{animation:stepin .32s ease-out}
 .punt{margin:22px auto 0;max-width:760px;text-align:center;font-size:14.5px;color:var(--muted)}
 .punt2{margin:4px 0 8px}
 
+/* ===== v3 (dic 2026): hero con foto real y horas libres, técnicas, cursos y clases ===== */
+.eyebrow{display:none}
+html,body{overflow-x:clip}
+.ulink{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:14.5px;color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;transition:text-decoration-color .2s,color .2s}
+.ulink:hover{text-decoration-thickness:2px}
+/* hero */
+.hx{--fg:#fff1f3;--muted:#ecc2cc;--card:rgba(255,255,255,.1);--line:rgba(255,255,255,.26);--accent:#ff9db8;--accent-fg:#2a0a15;--gold:#ff9db8;--bg2:rgba(0,0,0,.22);
+  position:relative;overflow:hidden;color:var(--fg);background:radial-gradient(120% 90% at 85% 10%,#8f1440 0%,#560d2b 38%,#16060d 100%);isolation:isolate}
+.hx .aur{position:absolute;z-index:-1;border-radius:50%;filter:blur(70px);pointer-events:none}
+.hx .aur1{width:46vw;height:46vw;max-width:560px;max-height:560px;right:-6%;top:-12%;background:#ff4f86;opacity:.34;animation:aur1 13s ease-in-out infinite alternate}
+.hx .aur2{width:38vw;height:38vw;max-width:460px;max-height:460px;left:-10%;bottom:-18%;background:#ff9a6b;opacity:.2;animation:aur2 17s ease-in-out infinite alternate}
+.hx-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center;padding-block:44px 40px}
+.hx-copy{display:flex;flex-direction:column;gap:18px;min-width:0}
+.hx-brand{margin:0;display:flex;align-items:baseline;gap:2px;font-family:var(--brand);font-size:clamp(26px,3vw,34px);letter-spacing:.22em;overflow:hidden}
+.hx-brand i{font-style:normal;display:inline-block;animation:letter .8s cubic-bezier(.2,.7,.2,1) both}
+.hx-brand i:nth-child(2){animation-delay:.06s}.hx-brand i:nth-child(3){animation-delay:.12s}.hx-brand i:nth-child(4){animation-delay:.18s}.hx-brand i:nth-child(5){animation-delay:.24s}
+.hx-brand small{font-family:var(--sans);font-size:12px;letter-spacing:.08em;color:var(--gold);margin-left:12px}
+.hx h1{font-size:clamp(46px,6.4vw,92px);line-height:.98;letter-spacing:-.02em;overflow-wrap:break-word;min-width:0}
+.hx h1 em{display:block;color:#ffc2d2}
+.hx h1 .w{display:inline-block;animation:wordup .7s cubic-bezier(.2,.7,.2,1) both}
+.hx h1 .w:nth-child(2){animation-delay:.05s}.hx h1 .w:nth-child(3){animation-delay:.1s}.hx h1 em .w:nth-child(1){animation-delay:.18s}.hx h1 em .w:nth-child(2){animation-delay:.23s}.hx h1 em .w:nth-child(3){animation-delay:.28s}
+@keyframes wordup{from{transform:translateY(.35em)}to{transform:none}}
+.hx .lead{font-size:19px;max-width:36ch;margin:0;color:#ffe3e9}
+.hx .ctas{align-items:center}
+.hx .pill.solid{box-shadow:0 10px 30px rgba(255,120,165,.35)}
+.hslots{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:16px;max-width:520px}
+.hslots p{margin:0;font-size:14px;color:var(--muted)}
+.hslots .days{display:flex;flex-wrap:wrap;gap:8px}
+.hslots a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--fg);text-decoration:none;font-size:14px;font-weight:600;transition:transform .2s,background .2s}
+.hslots a:hover{transform:translateY(-2px);background:rgba(255,255,255,.16)}
+.hslots a.more{border-style:dashed;background:transparent}
+.hx-photo{position:relative;margin:0;justify-self:end;width:min(100%,500px)}
+.hx-photo img{width:100%;height:min(74vh,620px);min-height:420px;object-fit:cover;object-position:50% 30%;border-radius:220px 220px 22px 22px;box-shadow:0 40px 80px rgba(0,0,0,.45);animation:archin .9s cubic-bezier(.2,.7,.2,1) .1s both}
+.hx-photo figcaption{position:absolute;right:14px;bottom:14px;background:#fff;color:#200c14;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px}
+.hx .stamp{left:-40px;right:auto;top:auto;bottom:70px}
+.hx .ticker{border-block:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.2)}
+.hx .ticker span::after{content:"✦";right:-6px;font-size:9px;top:3px}
+@media(max-width:900px){.hx-grid{grid-template-columns:1fr;gap:28px;padding-block:28px 34px}.hx-photo{justify-self:center;width:min(100%,440px)}.hx-photo img{height:auto;min-height:0;aspect-ratio:4/5}.hx .stamp{left:-6px;bottom:40px;width:92px;height:92px}.hx .lead{font-size:17px}}
+@media(max-width:520px){.hx h1{font-size:clamp(40px,12vw,54px)}.hx .ctas .pill{flex:1 1 auto}}
+/* técnicas */
+.tecs-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:56px}
+.tecs-head h2{font-size:clamp(40px,6vw,84px);line-height:.98}
+.tecs-head p{margin:0;color:var(--muted);font-size:18px;max-width:42ch}
+.tec{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center;padding-block:44px;border-top:1px solid var(--line)}
+.tec:nth-of-type(even) .tec-ph{order:2}
+.tec-ph{position:relative;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-rows:1fr 1fr;gap:12px;aspect-ratio:5/4}
+.tec-ph img{width:100%;height:100%;object-fit:cover;border-radius:16px;transition:transform .5s ease-out}
+.tec-ph .tp1{grid-row:1/3;border-radius:160px 160px 16px 16px}
+.tec-ph:hover .tp1{transform:scale(1.02)}
+.tec-ph video{grid-area:1/1/3/2;width:100%;height:100%;object-fit:cover;border-radius:160px 160px 16px 16px;background:#16060d;z-index:2}
+.tvid{position:absolute;left:14px;bottom:14px;z-index:3;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:8px 16px 8px 10px;border:0;border-radius:999px;background:#fff;color:#200c14;font-size:13.5px;font-weight:600;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.tvid::before{content:"";width:26px;height:26px;border-radius:50%;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3 2l5 3-5 3z' fill='%23fff'/%3E%3C/svg%3E") center/12px no-repeat}
+.tec-tx{display:grid;gap:12px;align-content:center}
+.tec-n{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--gold)}
+.tec-tx h3{font-size:clamp(44px,5.6vw,80px);line-height:.95}
+.tec-who{margin:0;font-weight:600;font-size:17px}
+.tec-tx p{margin:0;color:var(--muted);max-width:44ch}
+.tec-tx .ulink{justify-self:start}
+.pro{list-style:none;margin:30px 0 0;padding:28px 0 0;border-top:2px solid var(--fg);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.pro li{display:grid;gap:6px}
+.pro strong{font-family:var(--serif);font-size:24px;font-weight:500;line-height:1.1}
+.pro span{color:var(--muted);font-size:14.5px}
+@media(max-width:900px){.tecs-head{grid-template-columns:1fr;gap:14px;margin-bottom:30px}.tec{grid-template-columns:1fr;gap:22px;padding-block:32px}.tec:nth-of-type(even) .tec-ph{order:0}.pro{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.pro{grid-template-columns:1fr}.tec-ph{gap:8px}}
+/* galería por técnica */
+.gal{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gal figcaption{flex-direction:column;align-items:flex-start;gap:4px}
+.gal figcaption .gt{font-size:12px;font-weight:600;background:rgba(255,255,255,.9);color:#560d2b;border-radius:999px;padding:2px 10px}
+.gal figcaption .pill{margin-top:6px}
+@media(max-width:760px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gal figcaption strong{font-size:16px}}
+/* cursos y clases */
+.courses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.course{display:grid;gap:20px;align-content:start}
+.course img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 25%;border-radius:18px}
+.course h3{font-size:clamp(34px,3.6vw,48px);line-height:1}
+.course div{display:grid;gap:10px}
+.course p{margin:0;color:var(--muted)}
+.course .pill{justify-self:start;margin-top:6px}
+.clases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,220px));gap:12px}
+.clases img{width:100%;height:100%;object-fit:cover;border-radius:14px}
+.clases .cl-big{grid-column:1/3;grid-row:1/3}
+.clases img:nth-child(2){grid-column:3;grid-row:1/3}
+@media(max-width:760px){.courses{grid-template-columns:1fr}.clases{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none}.clases img{aspect-ratio:1}.clases .cl-big{grid-column:1/-1;grid-row:auto;aspect-ratio:3/2}.clases img:nth-child(2){grid-column:auto;grid-row:auto}}
+.wall-g img{aspect-ratio:4/5;object-position:50% 20%}
+.box .ulink{margin-top:6px}
+.hor{margin-top:8px;font-weight:600}
+@media(prefers-reduced-motion:reduce){.hx-brand i,.hx h1 .w,.hx-photo img,.hx .aur{animation:none!important}}
+.svc-list strong{font-size:clamp(26px,2.8vw,36px)}
+.svc-list small{font-size:13px;color:var(--muted)}
+.hx .pill.wa{min-height:54px;padding-inline:24px;font-size:15px;color:#c9f5da;border-color:#59c486;background:rgba(37,211,102,.1)}
+@media(max-width:900px){.hx-brand{display:none}}
+/* tarjeta Catta */
+.cardpage{max-width:560px;margin-inline:auto;display:grid;gap:22px;text-align:center}
+.cardpage h1{font-size:clamp(34px,6vw,52px);line-height:1.02}
+.ccard{border-radius:24px;padding:22px 22px 18px;color:#fff1f3;background:radial-gradient(120% 90% at 85% 10%,#8f1440 0%,#560d2b 45%,#16060d 100%);box-shadow:0 30px 60px rgba(86,13,43,.35);display:grid;gap:18px;text-align:left}
+.ccard-top{display:flex;justify-content:space-between;align-items:baseline}
+.ccard-brand{font-family:var(--brand);letter-spacing:.25em;font-size:18px}.ccard-brand small{font-family:var(--sans);letter-spacing:.06em;font-size:11px;color:#ff9db8;margin-left:8px}
+.ccard-n{font-family:var(--serif);font-size:30px;font-style:italic}
+.stamps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.stamps li{aspect-ratio:1;border-radius:50%;border:2px dashed rgba(255,255,255,.45);display:grid;place-items:center;font-size:13px;color:rgba(255,255,255,.6)}
+.stamps li.on{border:0;background:#ff9db8;color:#2a0a15;font-weight:700;animation:popin .5s cubic-bezier(.2,.7,.2,1) both}
+.stamps li:nth-child(2){animation-delay:.08s}.stamps li:nth-child(3){animation-delay:.16s}.stamps li:nth-child(4){animation-delay:.24s}.stamps li:nth-child(5){animation-delay:.32s}
+.ccard-p{margin:0;font-size:15px;color:#ffe3e9}
+.refbox{border:1px solid var(--line);border-radius:20px;padding:22px;display:grid;gap:12px;background:var(--card)}
+.refbox h2{font-size:clamp(28px,4.4vw,38px);line-height:1.05}.refbox p{margin:0;color:var(--muted)}
+.cstats{color:var(--muted);font-size:14px;margin:0}
+@media(prefers-reduced-motion:reduce){.stamps li.on{animation:none}}
+.cardpage .ccard-p{color:#ffe3e9}.cardpage .ccard{color:#fff1f3}
+
 h1 .mark,h1 .sub{display:block}
 h1 .sub{font-family:var(--sans);font-weight:400}
 .crumbs{font-size:13px;color:var(--muted);padding-top:22px}
@@ -518,19 +627,20 @@ h1 .sub{font-family:var(--sans);font-weight:400}
 <nav class="tabs" aria-label="Secciones del sitio"><a href="index.html">Salón</a><a class="tab-x" href="index.html#galeria">Trabajos</a><a href="formacion.html" aria-current="page">Formación</a></nav>
 <div class="tools"><button type="button" class="icon-btn" id="theme" aria-label="Cambiar entre tema claro y oscuro">◐</button>
 <a class="book-sm" href="reservar.html" data-evt="reserva_click">Reservar cita</a></div></div></header>
-<main id="main"><div class="wrap center"><div><svg class="tick" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26.5"/><path d="M16 29l8 8 16-17"/></svg><span class="eyebrow">Solicitud recibida</span><h1 style="margin-top:12px">Gracias. <em>Pilar te contactará.</em></h1>
+<main id="main"><div class="wrap center"><div><svg class="tick" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26.5"/><path d="M16 29l8 8 16-17"/></svg><h1>Gracias. <em>Pilar te contactará.</em></h1>
 <p>Pilar revisará tu solicitud y te escribirá por teléfono o Instagram. Mientras tanto, puedes ver sus trabajos.</p>
 <div class="wastep" id="thWa" hidden><p><b>Último paso, <span id="thName"></span>:</b> envía tus datos a Pilar por WhatsApp para que te cuente fechas y precio. El mensaje ya va escrito.</p><a class="pill wa solid big" id="thWaBtn" href="https://wa.me/34602447102?text=Hola%20Pilar%2C%20acabo%20de%20pedir%20plaza%20en%20el%20curso%20de%20u%C3%B1as." target="_blank" rel="noopener" data-evt="wa_aviso_curso"><svg class="wai" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 3C6.9 3 3 6.6 3 11.1c0 2.3 1 4.3 2.7 5.8L5 21l4.3-1.9c.9.2 1.8.3 2.7.3 5.1 0 9-3.6 9-8.1S17.1 3 12 3z" fill="currentColor"/><circle cx="8.2" cy="11.2" r="1.2" fill="#fff"/><circle cx="12" cy="11.2" r="1.2" fill="#fff"/><circle cx="15.8" cy="11.2" r="1.2" fill="#fff"/></svg>Enviar mis datos a Pilar</a></div>
 <div class="ctas" style="justify-content:center"><a class="pill solid" href="index.html">Volver al inicio</a><a class="pill" href="https://www.instagram.com/catta_nails29/" target="_blank" rel="noopener">Ver Instagram</a></div></div></div></main>
 <div class="wrap"><footer class="foot">
-<div class="fgrid"><div><a class="logo" href="index.html">CATTA<small>NAILS 29</small></a><p style="color:var(--muted);margin:10px 0 0;max-width:34ch;font-size:14px">Uñas hechas a mano y formación de manicura en Alcantarilla, Murcia.</p></div>
+<div class="fgrid"><div><a class="logo" href="index.html">CATTA<small>NAILS 29</small></a><p style="color:var(--muted);margin:10px 0 0;max-width:34ch;font-size:14px">Base Rubber, Soft Gel, Dual Form y cursos de uñas en Alcantarilla, Murcia.</p></div>
 <nav class="flinks" aria-label="Pie de página"><a href="index.html">Salón</a><a href="formacion.html">Formación</a><a href="reservar.html">Reservar cita</a><a href="unas-alcantarilla.html">Uñas en Alcantarilla</a><a href="https://www.instagram.com/catta_nails29/" target="_blank" rel="noopener">Instagram</a><a href="aviso-legal-privacidad.html">Aviso legal y privacidad</a><a href="aviso-legal-privacidad.html#cookies">Cookies</a><a href="admin.html" rel="nofollow">Acceso Pilar</a></nav></div>
-<small>© <span data-year>2026</span> Catta Nails 29 · Alcantarilla, Murcia (España)</small></footer></div>
+<small>© <span data-year>2026</span> Catta Nails 29, Alcantarilla, Murcia (España)</small></footer></div>
 <div class="consent" id="consent" hidden role="dialog" aria-label="Preferencias de cookies"><p>Usamos cookies de analítica solo si las aceptas. Puedes rechazarlas y seguir navegando igual.</p><div class="row"><button type="button" id="cAcc">Aceptar</button><button type="button" id="cRej">Rechazar</button><button type="button" id="cCfg">Solo necesarias</button></div></div>
 <script>/* Catta Nails 29 · comportamiento compartido. Sin librerías. */
 (function(){
 'use strict';
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var esc=function(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 var meta=function(n){var m=$('meta[name="'+n+'"]');return m?m.content:''};
 var IMGB=meta('img-base')||'img/';
 var DM='https://ig.me/m/catta_nails29';
@@ -550,7 +660,6 @@ if(tb)tb.addEventListener('click',function(){
 var prog=$('#prog');
 function onScroll(){
   if(prog){var h=document.documentElement.scrollHeight-innerHeight;prog.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')'}
-  reelReq();
 }
 
 /* aparición suave: solo para lo que está bajo el pliegue; si falla JS, todo queda visible */
@@ -564,52 +673,17 @@ if(!reduce&&'IntersectionObserver' in window){
   $$('.rv').forEach(function(el){if(el.getBoundingClientRect().top>innerHeight*0.95){el.classList.add('rv-pre');io.observe(el)}});
 }
 
-/* ---------- escena de trabajos (inicio) ---------- */
-var SETS=[['n3',560,631,'Uñas rojas con detalle dorado'],['n2',560,631,'French con mariposa pintada a mano'],['n5',560,435,'Manicura nude natural'],['n4',560,631,'French con flor verde'],['n6',560,447,'Flor pintada sobre fondo vino'],['n1',560,607,'French rojo con flor y pedrería']];
-var LBL=['Rojo con detalles','French con mariposa','Nude natural','French con flor verde','Flor sobre vino','French con flor roja'];
-var reel=$('.reel'),rcs=[],reelReq=function(){};
-if(reel){
-  var rs=$('#reelStage'),copy=$('#reelCopy'),rhead=$('#reelHead'),hint=$('#reelHint');
-  rs.innerHTML=SETS.map(function(s,i){return '<figure class="rc">'+img(s[0],s[1],s[2],s[3])+'<small>'+LBL[i]+'</small></figure>'}).join('');
-  rcs=$$('.rc');var N=rcs.length;
-  var clamp=function(v,a,b){return Math.max(a,Math.min(b,v))};
-  var ease=function(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2};
-  if(reduce)reel.classList.add('static');
-  var ticking=false;
-  var frame=function(){
-    ticking=false;if(reel.classList.contains('static'))return;
-    var sticky=reel.firstElementChild,total=reel.offsetHeight-sticky.offsetHeight;
-    var p=clamp(-reel.getBoundingClientRect().top+(parseFloat(getComputedStyle(sticky).top)||0),0,total)/total;
-    var W=rs.clientWidth,H=rs.clientHeight,narrow=W<760;
-    var cw=clamp(narrow?W*.52:W*.2,150,270);rs.style.setProperty('--cw',cw+'px');
-    var A=.72,a=clamp(p/A,0,1),b=ease(clamp((p-A)/(1-A),0,1));
-    var tt=ease(a)*(N-1);var gap=cw*(narrow?.82:1.08);
-    rcs.forEach(function(c,i){
-      var d=i-tt,ad=Math.abs(d);
-      var x=d*gap*(1+b*.9),ry=clamp(-d*40,-68,68),z=-ad*150,y=ad*6,s=1-Math.min(ad,2.5)*.05,o=clamp(1-Math.max(0,ad-2.1)*.55,0,1)*(1-(i===N-1?0:b));
-      if(i===N-1){x=d*gap*(1+b*.9)+(narrow?0:-W*.17*b);ry=ry*(1-b);z=z+b*90;s=s+b*(narrow?.02:.3);y=y-(narrow?H*.21*b:0);o=1}
-      c.style.transform='translate(-50%,-50%) translate3d('+x+'px,'+y+'px,'+z+'px) rotateY('+ry+'deg) scale('+s+')';
-      c.style.opacity=o;c.style.zIndex=String(100-Math.round(ad*10));
-    });
-    copy.style.opacity=b;copy.style.transform=narrow?'translateY('+((1-b)*24)+'px)':'translateY(calc(-50% + '+((1-b)*24)+'px))';
-    copy.style.pointerEvents=b>.6?'auto':'none';
-    rhead.style.opacity=1-b*.85;rhead.style.transform='translateY('+(-b*14)+'px)';
-    hint.style.opacity=p>.02?0:1;
-  };
-  reelReq=function(){if(!ticking){ticking=true;requestAnimationFrame(frame)}};
-  addEventListener('resize',reelReq);frame();
-}
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 
 /* ---------- polaroids (inicio) ---------- */
 var line=$('#line');
 if(line){
-  var P=[['p1','Mi inicio','De Colombia a España, sin tener nada.'],['p2','Mi trayectoria','Hasta abrir su propio salón en Alcantarilla.'],['p3','Mi carrera','Hoy forma a mujeres para que vivan de las uñas.']];
+  var P=[['c9',560,560,'Mi inicio','De Colombia a España, sin tener nada, preparando cada paso.'],['puesto',640,708,'Mi trayectoria','Hasta abrir su propio salón en Alcantarilla.'],['c5',560,738,'Mi carrera','Hoy forma a mujeres que salen con su certificado y su oficio.']];
   var ROT=[-2.4,1.6,-1.4];
-  line.innerHTML=P.map(function(p,i){return '<button type="button" class="pol" data-i="'+i+'" style="transform:rotate('+ROT[i]+'deg)" aria-label="Ver foto: '+p[1]+'">'+img(p[0],560,633,p[1],'loading="lazy"')+'<em>'+p[1]+'</em></button>'}).join('');
+  line.innerHTML=P.map(function(p,i){return '<button type="button" class="pol" data-i="'+i+'" style="transform:rotate('+ROT[i]+'deg)" aria-label="Ver foto: '+p[3]+'">'+img(p[0],p[1],p[2],p[3],'loading="lazy"')+'<em>'+p[3]+'</em></button>'}).join('');
   var modal=$('#modal');
   line.addEventListener('click',function(e){var b=e.target.closest('.pol');if(!b)return;var p=P[+b.dataset.i];
-    modal.innerHTML='<div class="box">'+img(p[0],560,633,p[1])+'<div class="txt"><button type="button" class="x" aria-label="Cerrar">✕</button><span class="eyebrow">Pilar · Catta Nails</span><h3>'+p[1]+'</h3><p style="color:var(--muted);margin:0">'+p[2]+'</p><a class="pill solid" style="justify-self:start" href="'+meta('formacion-url')+'">Quiero aprender con Pilar</a></div></div>';
+    modal.innerHTML='<div class="box">'+img(p[0],p[1],p[2],p[3])+'<div class="txt"><button type="button" class="x" aria-label="Cerrar">✕</button><h3>'+p[3]+'</h3><p style="color:var(--muted);margin:0">'+p[4]+'</p><a class="pill solid" style="justify-self:start" href="'+meta('formacion-url')+'">Quiero aprender con Pilar</a></div></div>';
     modal.hidden=false;modal.querySelector('.x').focus()});
   modal.addEventListener('click',function(e){if(e.target===modal||e.target.closest('.x'))modal.hidden=true});
   addEventListener('keydown',function(e){if(e.key==='Escape')modal.hidden=true});
@@ -618,7 +692,7 @@ if(line){
 /* ---------- tarjetas flotantes ---------- */
 var fl=$('#floaters');
 if(fl){
-  var FL=[{x:'4%',y:'8%',r:-8,k:'n1',h:607,n:'French y flor'},{x:'6%',y:'58%',r:6,k:'n4',h:631,n:'Detalle verde'},{x:'80%',y:'4%',r:7,k:'n2',h:631,n:'Mariposa'},{x:'78%',y:'56%',r:-6,k:'n3',h:631,n:'Rojo glossy'}];
+  var FL=[{x:'4%',y:'8%',r:-8,k:'c6',h:538,n:'Primer curso'},{x:'6%',y:'58%',r:6,k:'c4',h:597,n:'Tu puesto'},{x:'80%',y:'4%',r:7,k:'c2',h:420,n:'Perfeccionamiento'},{x:'78%',y:'56%',r:-6,k:'df3',h:518,n:'Dual Form'}];
   fl.innerHTML=FL.map(function(f,i){return '<div class="fl" data-d="'+((i%2?-1:1)*(14+i*5))+'" style="left:'+f.x+';top:'+f.y+';transform:rotate('+f.r+'deg);--r2:'+(f.r+2)+'deg;animation-delay:'+(i*-1.4)+'s">'+img(f.k,560,f.h,f.n,'loading="lazy"')+'<span>'+f.n+'</span></div>'}).join('');
   if(!reduce)addEventListener('scroll',function(){var s=$('.learn').getBoundingClientRect();var k=s.top/innerHeight;$$('.fl').forEach(function(f){f.style.translate='0 '+(k*(+f.dataset.d)*2)+'px'})},{passive:true});
 }
@@ -709,7 +783,7 @@ if(f){
     var ig=f.elements.instagram.value.trim();fd.set('instagram',ig.charAt(0)==='@'?ig:'@'+ig);
     var body=new URLSearchParams();fd.forEach(function(v,k){body.append(k,v)});
     var ctl='AbortController' in window?new AbortController():null;var to=setTimeout(function(){ctl&&ctl.abort()},12000);
-    var lv=interes(),ans={objetivo:pick('objetivo'),experiencia:pick('experiencia'),inicio:pick('inicio'),presencial:pick('presencial'),inversion:pick('inversion')};
+    var lv=interes(),ans={objetivo:pick('objetivo'),experiencia:pick('experiencia'),inicio:pick('inicio'),presencial:pick('presencial'),inversion:pick('inversion'),curso:pick('curso')};
     var toDb=rpc('catta_lead',{p:{kind:'curso',name:f.elements.nombre.value.trim(),phone:f.elements.telefono.value.trim(),instagram:fd.get('instagram'),answers:ans,score:lv==='alto'?90:lv==='medio'?60:30,
       newsletter:!!(f.elements.novedades&&f.elements.novedades.checked),consent:true,consent_text:fd.get('texto_consentimiento'),policy_version:fd.get('politica_version')}})
       .then(function(r){if(!r||!r.ok)throw new Error(r&&r.error||'db');return true});
@@ -733,7 +807,7 @@ if(f){
 /* ---------- DEMO (solo en la vista previa): imita la base de datos de Catta Nails en el navegador ----------
    Sitio y panel comparten estos datos (localStorage). Los registros de ejemplo llevan "Ejemplo" en el nombre. */
 (function(){
-var KEY='catta-demo-v3';
+var KEY='catta-demo-v4';
 var DAYS=['sun','mon','tue','wed','thu','fri','sat'];
 function pad(n){return (n<10?'0':'')+n}
 function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
@@ -744,7 +818,7 @@ function uid(){return 'd'+Date.now().toString(36)+rnd(5)}
 function addDays(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n)}
 function norm(p){var d=String(p||'').replace(/[^0-9+]/g,'');if(/^[67]\d{8}$/.test(d))return '+34'+d;if(/^\+?\d{9,15}$/.test(d))return d.charAt(0)==='+'?d:'+'+d;return null}
 function seed(){
-  var t=new Date(),s={v:3,
+  var t=new Date(),s={v:4,
     settings:{timezone:'Europe/Madrid',booking_enabled:true,min_notice_minutes:120,max_advance_days:60,slot_step_minutes:30,cancel_limit_hours:4,wa_number:'34602447102',
       working_hours:{mon:[['09:00','14:00'],['16:00','20:00']],tue:[['09:00','14:00'],['16:00','20:00']],wed:[['09:00','14:00'],['16:00','20:00']],thu:[['09:00','14:00'],['16:00','20:00']],fri:[['09:00','14:00'],['16:00','20:00']],sat:[['10:00','14:00']],sun:[]}},
     services:[{id:'s1',name:'Manos semipermanente',duration_min:90,buffer_min:0,price:0,active:true,sort:1},{id:'s2',name:'Manos con refuerzo (rubber o builder)',duration_min:90,buffer_min:0,price:0,active:true,sort:2},
@@ -752,7 +826,8 @@ function seed(){
     customers:[],appts:[],timeoff:[],leads:[],pays:[],exps:[],content:{},outbox:[],admins:['demo@cattanails']};
   function cust(n,p){var c={id:uid(),full_name:n,phone:p,notes:'',no_show_count:0};s.customers.push(c);return c}
   function ap(c,sv,dayOff,time,st,price){var d=addDays(t,dayOff);var a={id:uid(),customer_id:c.id,service_id:sv.id,service_name:sv.name,date:iso(d),start:mins(time),end:mins(time)+sv.duration_min,status:st,source:dayOff%2?'web':'manual',price:price,code:'CN-'+rnd(4),tok:rnd(24),note:''};s.appts.push(a);return a}
-  var c1=cust('Ejemplo · Laura','+34611000001'),c2=cust('Ejemplo · Marta','+34611000002'),c3=cust('Ejemplo · Sara','+34611000003');
+  var c1=cust('Ejemplo · Laura','+34611000001'),c2=cust('Ejemplo · Marta','+34611000002'),c3=cust('Ejemplo · Sara','+34611000003'),c4=cust('Ejemplo · Rocío','+34611000004'),c5=cust('Ejemplo · Elena','+34611000005');
+  ap(c4,s.services[0],-95,'10:00','completada',20);ap(c4,s.services[0],-125,'10:00','completada',20);ap(c5,s.services[1],-50,'16:00','completada',35);ap(c2,s.services[0],-33,'16:00','completada',20);
   var a1=ap(c1,s.services[1],-6,'10:00','completada',35);s.pays.push({id:uid(),appointment_id:a1.id,category:'salon',amount:35,method:'bizum',concept:'Manos con refuerzo (rubber o builder)',date:a1.date});
   var a2=ap(c2,s.services[0],-3,'16:00','completada',20);s.pays.push({id:uid(),appointment_id:a2.id,category:'salon',amount:20,method:'efectivo',concept:'Manos semipermanente',date:a2.date});
   ap(c3,s.services[2],-2,'11:00','no_show',25);
@@ -762,11 +837,12 @@ function seed(){
   s.leads.push({id:uid(),kind:'curso',name:'Ejemplo · Carla',phone:'+34611000011',instagram:'@ejemplo.carla',answers:{objetivo:'Es un hobby',experiencia:'Ya hago uñas por mi cuenta',inicio:'Solo me estoy informando',presencial:'Vivo lejos, pero me organizo',inversion:'Depende del precio'},score:30,status:'contactado',notes:'Le escribí el lunes.',created_at:new Date(t-3*864e5).toISOString()});
   s.leads.push({id:uid(),kind:'lista',name:'Ejemplo · Nuria',contact:'@ejemplo.nuria',answers:{},score:0,status:'nuevo',notes:'',created_at:new Date(t-2*864e5).toISOString()});
   s.outbox.push({id:uid(),kind:'curso',to_phone:'+34611000010',to_name:'Ejemplo · Andrea',body:'Hola Andrea, soy Pilar de Catta Nails 29. Recibí tu solicitud para el curso de uñas. Te escribo para contarte fechas, duración y precio. ¿Cuándo te viene bien hablar?',send_at:new Date(t-864e5).toISOString(),status:'pendiente'});
+  s.loy=s.appts.filter(function(a){return a.status==='completada'}).map(function(a){return {c:a.customer_id,k:'visita',p:1,a:a.id,d:a.date}});
   return s}
-function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===3)return s}catch(e){}var x=seed();save(x);return x}
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===4)return s}catch(e){}var x=seed();save(x);return x}
 var MEM=null;
 function save(s){MEM=s;try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
-function st(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===3){MEM=s;return s}}catch(e){}if(MEM)return MEM;MEM=seed();save(MEM);return MEM}
+function st(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===4){MEM=s;return s}}catch(e){}if(MEM)return MEM;MEM=seed();save(MEM);return MEM}
 function svc(s,id){for(var i=0;i<s.services.length;i++)if(s.services[i].id===id)return s.services[i]}
 function cus(s,id){for(var i=0;i<s.customers.length;i++)if(s.customers[i].id===id)return s.customers[i]}
 function busy(s,date,a,b,skip){return s.appts.some(function(x){return x.id!==skip&&(x.status==='confirmada'||x.status==='pendiente')&&x.date===date&&a<x.end&&b>x.start})}
@@ -862,6 +938,57 @@ var F={
       enviados:s.outbox.filter(function(m){return m.status==='enviado'||m.status==='manual'}).slice(-40).reverse().map(function(m){return {tipo:m.kind,nombre:m.to_name,estado:m.status,cuando:m.sent_at?f(m.sent_at):''}}),
       auto:s.content['wa.cloud']||{activo:false}}}
 };
+
+/* ---- fidelidad, listas, campañas y calamidad (demo) ---- */
+var TPL2={sello:'Gracias por venir, {nombre} 💖 Sumaste un sello en tu tarjeta Catta: llevas {sellos} de {meta} y al completarla te llevas {premio}. Mírala aquí: {tarjeta}',
+  premio:'¡{nombre}, completaste tu tarjeta Catta! 🎉 Te has ganado {premio}. Díselo a Pilar en tu próxima cita.',referido:'Hola {nombre}, {amiga} vino al salón con tu enlace. ¡Sumaste un sello! Llevas {sellos} de {meta}. Tu tarjeta: {tarjeta}',
+  tarjeta:'Hola {nombre}, esta es tu tarjeta Catta: {tarjeta} Cada cita suma un sello y al llegar a {meta} te llevas {premio}. Si una amiga reserva con tu enlace {ref} y viene, sumas otro sello.',
+  canje:'Hola {nombre}, ya disfrutaste tu premio de la tarjeta Catta. ¡Empiezas una nueva!',
+  aviso:'Hola {nombre}, soy Pilar de Catta Nails 29. Lo siento mucho: por {motivo} no puedo atenderte en tu cita de {servicio} del {fecha} a las {hora}. Elige otra hora aquí: {web}/reservar'};
+Object.keys(TPL2).forEach(function(k){TPL[k]=TPL2[k]});
+function fid(s){var d={activo:true,meta:5,premio:'un detalle de Pilar en tu próxima cita',referidos:true},c=s.content['fid.config']||{};Object.keys(c).forEach(function(k){d[k]=c[k]});return d}
+function segc(s){var d={recurrente_dias:40,desertora_dias:75},c=s.content['seg.config']||{};Object.keys(c).forEach(function(k){d[k]=c[k]});return d}
+function codes(s,c){if(!c.ref){c.ref=(c.full_name.replace(/^Ejemplo · /,'').split(' ')[0].normalize('NFD').replace(/[^A-Za-z]/g,'').toUpperCase().slice(0,6)||'CATTA')+(100+Math.floor(Math.random()*900));c.tok=Array.from({length:32},function(){return '0123456789abcdef'[Math.floor(Math.random()*16)]}).join('')}s.loy=s.loy||[];return c}
+function stamps(s,id){return (s.loy||[]).filter(function(l){return l.c===id}).reduce(function(x,l){return x+l.p},0)}
+function seg(s,c){var as=s.appts.filter(function(a){return a.customer_id===c.id}),done=as.filter(function(a){return a.status==='completada'}),nx=as.some(function(a){return a.status==='confirmada'&&apptDate(a)>new Date()}),g=segc(s);
+  if(!done.length)return nx?'nueva':'sin_visitas';if(nx)return done.length>=2?'recurrente':'nueva';var u=Math.max.apply(null,done.map(apptDate)),dd=(Date.now()-u)/864e5;
+  if(dd>g.desertora_dias)return 'desertora';if(dd>g.recurrente_dias)return 'por_volver';return done.length>=2?'recurrente':'nueva'}
+function cvars(s,c){codes(s,c);var f=fid(s),w=(s.content['site.url']||location.origin);return {nombre:c.full_name.replace(/^Ejemplo · /,'').split(' ')[0],web:w,tarjeta:w+'/tarjeta#t='+c.tok,ref:w+'/r/'+c.ref,sellos:String(stamps(s,c.id)),meta:String(f.meta),premio:f.premio}}
+function qmsg(s,kind,c,v,body,camp){s.outbox.push({id:uid(),kind:kind,to_phone:c.phone,to_name:c.full_name,body:body||tpl(s,kind,v),send_at:new Date().toISOString(),status:'pendiente',campaign:camp||null,cid:c.id})}
+function fillv(t,v){Object.keys(v).forEach(function(k){t=t.split('{'+k+'}').join(v[k]==null?'':v[k])});return t}
+function onDone(s,a){var f=fid(s);if(!f.activo)return;s.loy=s.loy||[];if(s.loy.some(function(l){return l.a===a.id}))return;var c=cus(s,a.customer_id);
+  s.loy.push({c:c.id,k:'visita',p:1,a:a.id,d:iso(new Date())});var v=cvars(s,c);qmsg(s,+v.sellos>=f.meta?'premio':'sello',c,v);
+  if(c.refby&&f.referidos&&!s.loy.some(function(l){return l.k==='referido'&&l.r===c.id})){var r=cus(s,c.refby);if(r){s.loy.push({c:r.id,k:'referido',p:1,r:c.id,n:'Referida: '+c.full_name,d:iso(new Date())});var v2=cvars(s,r);v2.amiga=v.nombre;qmsg(s,+v2.sellos>=f.meta?'premio':'referido',r,v2)}}}
+var _set=F.adm_set_status;F.adm_set_status=function(b){var r=_set(b);if(b.p_status==='completada'){var s=st(),a=s.appts.filter(function(x){return x.id===b.p_id})[0];if(a){onDone(s,a);save(s)}}return r};
+var _book=F.catta_book;F.catta_book=function(b){var r=_book(b);if(r.ok){var s=st(),ph=norm(b.p.phone),c=s.customers.filter(function(x){return x.phone===ph})[0];codes(s,c);
+  if(b.p.ref){var rr=s.customers.filter(function(x){codes(s,x);return x.ref===String(b.p.ref).toUpperCase()&&x.id!==c.id})[0];if(rr&&!c.refby)c.refby=rr.id}save(s);r.card=(s.content['site.url']||location.origin)+'/tarjeta#t='+c.tok}return r};
+F.catta_card=function(b){var s=st(),c=s.customers.filter(function(x){codes(s,x);return x.tok===b.p_token})[0];save(s);if(!c)return {ok:false,error:'not_found'};var f=fid(s),w=(s.content['site.url']||location.origin);
+  return {ok:true,activo:f.activo,nombre:c.full_name.replace(/^Ejemplo · /,'').split(' ')[0],sellos:stamps(s,c.id),meta:f.meta,premio:f.premio,referidos:f.referidos,codigo:c.ref,enlace:w+'/r/'+c.ref,
+    visitas:s.loy.filter(function(l){return l.c===c.id&&l.k==='visita'}).length,amigas:s.loy.filter(function(l){return l.c===c.id&&l.k==='referido'}).length,canjes:0,proxima:null}};
+var _cus=F.adm_customers;F.adm_customers=function(b){var s=st(),w=(s.content['site.url']||location.origin);var L=_cus(b).map(function(x){var c=cus(s,x.id);codes(s,c);x.lista=seg(s,c);x.sellos=stamps(s,c.id);x.codigo=c.ref;x.tarjeta=w+'/tarjeta#t='+c.tok;x.ref=w+'/r/'+c.ref;x.sin_promos=!!c.optout;
+  x.referida_por=c.refby?(cus(s,c.refby)||{}).full_name:null;x.amigas=s.loy.filter(function(l){return l.c===c.id&&l.k==='referido'}).length;return x});save(s);return b.p_seg?L.filter(function(x){return x.lista===b.p_seg}):L};
+F.adm_segments=function(){var s=st(),L={},f=fid(s);s.customers.forEach(function(c){var k=seg(s,c);L[k]=(L[k]||0)+1});var a={activo:false,oferta:'un 10 % de descuento en tu próxima cita',por_dia:15},ac=s.content['auto.desertoras']||{};Object.keys(ac).forEach(function(k){a[k]=ac[k]});
+  return {cfg:segc(s),fid:f,auto:a,listas:L,sin_promos:s.customers.filter(function(c){return c.optout}).length,premios_listos:s.customers.filter(function(c){return stamps(s,c.id)>=f.meta}).length}};
+F.adm_loyalty=function(b){var s=st(),p=b.p||{},c=cus(s,p.customer_id),f=fid(s);if(!c)return {ok:false,error:'not_found'};s.loy=s.loy||[];
+  if(b.p_action==='ajuste')s.loy.push({c:c.id,k:'ajuste',p:Math.max(-5,Math.min(5,+p.points||1)),n:p.note||'Ajuste manual',d:iso(new Date())});
+  if(b.p_action==='canje'){if(stamps(s,c.id)<f.meta)return {ok:false,error:'faltan_sellos'};s.loy.push({c:c.id,k:'canje',p:-f.meta,n:f.premio,d:iso(new Date())});qmsg(s,'canje',c,cvars(s,c))}
+  if(b.p_action==='enviar')qmsg(s,'tarjeta',c,cvars(s,c));if(b.p_action==='promos')c.optout=!p.on;save(s);
+  return {ok:true,sellos:stamps(s,c.id),historial:s.loy.filter(function(l){return l.c===c.id}).slice().reverse().map(function(l){return {tipo:l.k,puntos:l.p,nota:l.n||'',fecha:l.d}})}};
+F.adm_campaign=function(b){var s=st(),p=b.p||{};s.camps=s.camps||[];var sg=p.segments||[];
+  var pick=s.customers.filter(function(c){return !c.optout&&(sg.indexOf('todas')>=0||sg.indexOf(seg(s,c))>=0)});
+  if(b.p_action==='preview')return {ok:true,total:pick.length,muestra:pick.slice(0,8).map(function(c){return c.full_name})};
+  if(b.p_action==='create'){if(String(p.body||'').trim().length<10||!sg.length)return {ok:false,error:'bad_input'};var id=uid(),h=p.valid_until?p.valid_until.slice(8)+'/'+p.valid_until.slice(5,7):'';
+    pick.forEach(function(c){var v=cvars(s,c);v.oferta=p.offer||'';v.hasta=h;var t=fillv(p.body,v);if(!/BAJA/i.test(t))t+='\n\nSi prefieres no recibir promociones, respóndeme BAJA.';qmsg(s,'campana',c,v,t,id)});
+    s.camps.unshift({id:id,nombre:p.name||'Campaña',listas:sg,oferta:p.offer||'',hasta:p.valid_until||null,total:pick.length,fecha:iso(new Date())});save(s);return {ok:true,id:id,total:pick.length}}
+  if(b.p_action==='cancel'){var n=0;s.outbox.forEach(function(m){if(m.campaign===p.id&&m.status==='pendiente'){m.status='anulado';n++}});save(s);return {ok:true,anulados:n}}
+  return {ok:true,campanas:s.camps.map(function(c){var ms=s.outbox.filter(function(m){return m.campaign===c.id});return {id:c.id,nombre:c.nombre,listas:c.listas,oferta:c.oferta,hasta:c.hasta,tipo:'manual',total:c.total,
+    enviados:ms.filter(function(m){return m.status==='manual'||m.status==='enviado'}).length,pendientes:ms.filter(function(m){return m.status==='pendiente'}).length,volvieron:0,fecha:c.fecha}})}};
+F.adm_calamity=function(b){var s=st(),p=b.p||{},f=p.from_date+' '+(p.from_time||'00:00'),t=p.to_date+' '+(p.to_time||'23:59');if(!(t>f))return {ok:false,error:'bad_input'};
+  var hit=s.appts.filter(function(a){return a.status==='confirmada'&&(a.date+' '+hm(a.start))<t&&(a.date+' '+hm(a.end))>f});
+  if(b.p_action!=='run')return {ok:true,citas:hit.map(function(a){return {id:a.id,nombre:cus(s,a.customer_id).full_name,servicio:a.service_name,fecha:a.date,hora:hm(a.start)}})};
+  hit.forEach(function(a){a.status='cancelada';s.outbox.forEach(function(m){if(m.appointment_id===a.id&&m.status==='pendiente')m.status='anulado'});var c=cus(s,a.customer_id),v=cvars(s,c),d=a.date.split('-');
+    v.servicio=a.service_name;v.fecha=d[2]+'/'+d[1];v.hora=hm(a.start);v.motivo=p.reason||'un imprevisto';qmsg(s,'aviso',c,v,p.message?fillv(p.message,v):null)});
+  if(p.block!==false)s.timeoff.push({id:uid(),from:f,to:t,reason:'Calamidad: '+(p.reason||'')});save(s);return {ok:true,canceladas:hit.length}};
 window.__demoRpc=function(name,body){return new Promise(function(res,rej){setTimeout(function(){if(!F[name])return rej(new Error('demo: '+name));try{res(F[name](body||{}))}catch(e){rej(e)}},200)})};
 window.__demoReset=function(){try{localStorage.removeItem(KEY)}catch(e){}MEM=null};
 document.addEventListener('DOMContentLoaded',function(){
@@ -935,7 +1062,7 @@ if(rf){
   rpc('catta_services').then(function(list){
     if(!list||!list.length)throw new Error('empty');
     list.forEach(function(s){SVC[s.name]=s});
-    $$('input[name="servicio"]',rf).forEach(function(r){var s=SVC[r.value];if(s){var l=r.parentNode;l.appendChild(document.createTextNode(' · '+s.duration+' min'))}});
+    $$('input[name="servicio"]',rf).forEach(function(r){var s=SVC[r.value];if(s){var l=r.parentNode;l.appendChild(document.createTextNode(' ('+s.duration+' min)'))}});
     setLive(true);loadSlots()
   }).catch(function(){setLive(false)});
   function shortDay(d,i){if(i===0)return 'Hoy';if(i===1)return 'Mañana';var t=d.toLocaleDateString('es-ES',{weekday:'short',day:'numeric'}).replace('.','');return t.charAt(0).toUpperCase()+t.slice(1)}
@@ -960,9 +1087,16 @@ if(rf){
   /* salida por WhatsApp con lo ya elegido */
   function upWa(){var w=$('#waAlt');if(!w||!w.getAttribute('data-wa'))return;var m='Hola Pilar, quiero reservar una cita y no encuentro hora en la web.';if(rpick('servicio'))m+=' Servicio: '+rpick('servicio')+'.';if(fe.value)m+=' Día que me viene bien: '+fmtDay(fe.value)+'.';var n=rf.elements.nota.value.trim();if(n)m+=' Diseño: '+n+'.';w.href='https://wa.me/'+w.getAttribute('data-wa')+'?text='+encodeURIComponent(m)}
   /* llega desde la galería con un diseño elegido */
-  var hp0=hashParams();if(hp0.d){rf.elements.nota.value='Diseño de la web: '+hp0.d.slice(0,80);var rd=$('input[name="servicio"][value="Manos semipermanente"]',rf);if(rd)rd.checked=true;
+  var hp0=hashParams(),preH=hp0.h||'';
+  var REF=(/[?&]ref=([A-Za-z0-9]{3,12})/.exec(location.search)||[])[1]||hp0.r||'';try{if(REF)sessionStorage.setItem('catta-ref',REF);else REF=sessionStorage.getItem('catta-ref')||''}catch(e){}
+  REF=String(REF).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,12);
+  if(REF){var sd0=$('.side p');if(sd0){var rn=document.createElement('p');rn.className='picked';rn.textContent='Vienes de parte de una amiga: cuando vengas a tu cita, ella suma un sello en su tarjeta Catta.';sd0.parentNode.insertBefore(rn,sd0.nextSibling)}}
+  if(hp0.s){var rs0=$$('input[name="servicio"]',rf).filter(function(x){return x.value===hp0.s})[0];if(rs0)rs0.checked=true}
+  if(hp0.f&&fe&&/^\d{4}-\d{2}-\d{2}$/.test(hp0.f)){fe.value=hp0.f;setTimeout(markDay,0)}
+  if(hp0.d){rf.elements.nota.value='Diseño de la web: '+hp0.d.slice(0,80);if(!hp0.s){var rd=$('input[name="servicio"][value="Manos semipermanente"]',rf);if(rd)rd.checked=true}
     var sd=$('.side p');if(sd){var tg=document.createElement('p');tg.className='picked';tg.textContent='Diseño elegido: '+hp0.d.slice(0,80);sd.parentNode.insertBefore(tg,sd.nextSibling)}}
   function loadSlots(pre){
+    if(!pre&&preH){pre=preH;preH=''}
     var nf0=$('#nextFree');if(nf0){nf0.hidden=true;nf0.innerHTML=''}
     if(!live)return;
     var box=$('#slots'),sv=SVC[rpick('servicio')],d=fe.value,id=++reqId;
@@ -1011,7 +1145,7 @@ if(rf){
   rf.addEventListener('focusin',function(){if(!rstarted){rstarted=true;track('reserva_start')}});
   function s1names(){return ['servicio','fecha',live?'hora':'franja']}
   function rgo(n){rstep=n;rs1.hidden=n!==1;rs2.hidden=n!==2;rbar.style.transform='scaleX('+(n===1?.5:1)+')';rplab.textContent='Paso '+n+' de 2';
-    if(n===2)$('#rsum').textContent=rpick('servicio')+' · '+fmtDay(fe.value)+(live?' · '+rpick('hora'):' · '+rpick('franja'));
+    if(n===2)$('#rsum').textContent=rpick('servicio')+', '+fmtDay(fe.value)+(live?', a las '+rpick('hora'):', '+rpick('franja').toLowerCase());
     var first=n===1?$('input[name="servicio"]',rf):$('#rnombre');if(first)first.focus()}
   $('#rnext').addEventListener('click',function(){if(rcheck(s1names()))rgo(2)});
   $('#rback').addEventListener('click',function(){rgo(1)});
@@ -1044,13 +1178,13 @@ if(rf){
     if(live){
       var sv=SVC[rpick('servicio')],hora=rpick('hora');
       rpc('catta_book',{p:{service_id:sv.id,date:fe.value,time:hora,name:rval('nombre').trim(),phone:rval('telefono').trim(),consent:true,note:rf.elements.nota.value,first_time:rpick('cliente'),
-        policy_version:rf.getAttribute('data-policy'),consent_text:$('#rconsentimiento').closest('label').textContent.replace(/\s+/g,' ').trim()}})
+        ref:REF,policy_version:rf.getAttribute('data-policy'),consent_text:$('#rconsentimiento').closest('label').textContent.replace(/\s+/g,' ').trim()}})
       .then(function(r){
         if(!r.ok){btn.disabled=false;btn.textContent='Reservar mi hora';
           var sm=$('#rsummary');sm.hidden=false;sm.textContent=ERR[r.error]||'No pudimos completar la reserva. Inténtalo de nuevo o escribe a Pilar.';
           if(r.error==='slot_unavailable'||r.error==='bad_input'){rgo(1);loadSlots()}
           return}
-        track('reserva_submit');
+        track('reserva_submit');try{if(r.card)sessionStorage.setItem('catta-card',r.card)}catch(e){}
         $('#rcodigo').value=r.code;$('#rhora').value=r.date+' '+r.time;
         keepLast({code:r.code,name:rval('nombre').trim(),phone:rval('telefono').trim(),service:r.service,date:r.date,time:r.time,note:rf.elements.nota.value.trim()});
         var go=function(){location.href=thanks+'#c='+encodeURIComponent(r.code)+'&t='+encodeURIComponent(r.token)};
@@ -1092,11 +1226,12 @@ if(okc){
   if(hp.c&&hp.t){
     rpc('catta_get',{p_code:hp.c,p_token:hp.t}).then(function(r){
       if(!r.ok)return;
-      $('#okEye').textContent='Cita confirmada';$('#okH').innerHTML='Tu hora está <em>reservada.</em>';
+      var oe=$('#okEye');if(oe)oe.textContent='Cita confirmada';$('#okH').innerHTML='Tu hora está <em>reservada.</em>';
       $('#okMsg').textContent='Guarda este código. Puedes cancelar o cambiar tu cita desde el botón de abajo.';
       var d=$('#okDet');d.hidden=false;d.textContent=r.service+' · '+fmtDay(r.date)+' · '+r.time;
       var mg=$('#okManage');mg.hidden=false;mg.href=mg.getAttribute('href').split('#')[0]+'#c='+encodeURIComponent(hp.c)+'&t='+encodeURIComponent(hp.t);
       var ic=$('#okIcs');ic.hidden=false;ic.href=icsHref('Cita en Catta Nails 29 · '+r.service,r.date,r.time,60);ic.setAttribute('download','cita-catta-nails.ics');
+      var cd=null;try{cd=sessionStorage.getItem('catta-card')}catch(e){}var ck=$('#okCard');if(ck&&cd){ck.href=cd;ck.hidden=false}
       var ls=getLast('catta-last');if(!ls||ls.code!==hp.c)ls={code:hp.c};ls.service=r.service;ls.date=r.date;ls.time=r.time;setWaText($('#okWa'),bookMsg(ls));
     }).catch(function(){});
   }else if(code){var l2=getLast('catta-last');setWaText($('#okWa'),l2&&l2.code===code?bookMsg(l2):'Hola Pilar, acabo de pedir una cita en la web. Mi código es '+code+'.')}
@@ -1170,6 +1305,56 @@ rpc('catta_content').then(function(r){
     var a=document.createElement('a');a.className='pill solid';a.href=book+'#d='+encodeURIComponent(nm);a.setAttribute('data-evt','diseno_click');a.textContent='Quiero este';
     cap.appendChild(st);cap.appendChild(a);fg.appendChild(im);fg.appendChild(cap);gal.insertBefore(fg,gal.firstChild)});
 }).catch(function(){});
+
+/* ---------- inicio: próximas horas libres en el hero (si la agenda no responde, queda el enlace normal) ---------- */
+var hs=$('#heroSlots');
+if(hs){
+  var hbk=($('.hx .pill.solid')||{}).getAttribute?$('.hx .pill.solid').getAttribute('href'):'reservar';
+  var pd=function(n){return (n<10?'0':'')+n},isoD=function(d){return d.getFullYear()+'-'+pd(d.getMonth()+1)+'-'+pd(d.getDate())};
+  rpc('catta_services').then(function(list){
+    var sv=(list||[]).filter(function(x){return x.name==='Manos semipermanente'})[0]||(list||[])[0];if(!sv)throw new Error('sin servicios');
+    var t=new Date(),days=[];for(var k=0;k<8;k++){var x=new Date(t.getFullYear(),t.getMonth(),t.getDate()+k);if(x.getDay()!==0)days.push(isoD(x))}
+    return Promise.all(days.map(function(d){return rpc('catta_slots',{p_service:sv.id,p_date:d}).then(function(h){return {d:d,h:h||[]}},function(){return {d:d,h:[]}})})).then(function(res){
+      var out=[];res.forEach(function(r){r.h.slice(0,2).forEach(function(h){if(out.length<4)out.push({d:r.d,h:h})})});
+      if(!out.length)return;
+      var td=isoD(t),tm=isoD(new Date(t.getFullYear(),t.getMonth(),t.getDate()+1));
+      var lab=function(d){if(d===td)return 'Hoy';if(d===tm)return 'Mañana';var p=d.split('-'),x=new Date(+p[0],+p[1]-1,+p[2]),s=x.toLocaleDateString('es-ES',{weekday:'short',day:'numeric'}).replace('.','');return s.charAt(0).toUpperCase()+s.slice(1)};
+      $('.days',hs).innerHTML=out.map(function(o){return '<a href="'+hbk+'#s='+encodeURIComponent(sv.name)+'&f='+o.d+'&h='+encodeURIComponent(o.h)+'" data-evt="reserva_click">'+lab(o.d)+', '+o.h+'</a>'}).join('')+'<a class="more" href="'+hbk+'" data-evt="reserva_click">Más horas</a>';
+      $('p',hs).textContent='Próximas horas libres para manos';
+    });
+  }).catch(function(){});
+}
+
+/* ---------- formación: el botón de cada curso deja el curso marcado en el formulario ---------- */
+$$('[data-curso]').forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-curso');$$('input[name="curso"]').forEach(function(r){r.checked=r.value===v})})});
+
+/* ---------- vídeo de Soft Gel: solo se descarga al tocarlo ---------- */
+$$('.tvid').forEach(function(b){b.addEventListener('click',function(){
+  var v=document.createElement('video');v.src=b.getAttribute('data-src');v.poster=b.getAttribute('data-poster');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.controls=true;v.autoplay=!reduce;
+  v.setAttribute('aria-label','Vídeo de uñas Soft Gel');var box=b.parentNode;box.classList.add('playing');box.appendChild(v);b.remove();if(!reduce){var p=v.play();if(p&&p.catch)p.catch(function(){})}
+})});
+
+/* ---------- tarjeta Catta (sellos y amigas) ---------- */
+var cw=$('#cardWrap');
+if(cw){
+  var tk=(hashParams().t||'').toLowerCase();
+  var fail0=function(){cw.innerHTML='<h1>No encontramos <em>tu tarjeta.</em></h1><p>Abre el enlace exacto que te envió Pilar por WhatsApp o pídeselo de nuevo.</p>'};
+  if(!/^[0-9a-f]{32}$/.test(tk))fail0();
+  else rpc('catta_card',{p_token:tk}).then(function(c){
+    if(!c||!c.ok)return fail0();
+    var m=c.meta||5,n=c.sellos||0,full=Math.min(n,m),bk=meta('book-url')||'reservar';
+    var st='';for(var i=0;i<m;i++)st+='<li class="'+(i<full?'on':'')+'"><span>'+(i+1)+'</span></li>';
+    var share='Te recomiendo a Pilar de Catta Nails 29 (uñas en Alcantarilla). Reserva tu cita con mi enlace: '+c.enlace;
+    cw.innerHTML='<h1>Hola, '+esc(c.nombre)+'. <em>Esta es tu tarjeta.</em></h1>'+
+      '<div class="ccard"><div class="ccard-top"><span class="ccard-brand">CATTA <small>Nails 29</small></span><span class="ccard-n">'+n+'/'+m+'</span></div><ol class="stamps" aria-label="'+n+' sellos de '+m+'">'+st+'</ol>'+
+      '<p class="ccard-p">'+(n>=m?'¡Tarjeta completa! Te has ganado '+esc(c.premio)+'. Díselo a Pilar en tu próxima cita.':'Te faltan '+(m-n)+' para '+esc(c.premio)+'.')+'</p></div>'+
+      '<div class="ctas" style="justify-content:center"><a class="pill solid" href="'+bk+'" data-evt="reserva_click">Reservar mi próxima cita</a></div>'+
+      (c.referidos?'<section class="refbox"><h2>Trae a una amiga <em>y suma un sello.</em></h2><p>Cuando una amiga reserva con tu enlace y viene a su cita, sumas un sello. Tu código es <b>'+esc(c.codigo)+'</b>.</p>'+
+        '<div class="ctas" style="justify-content:center"><a class="pill wa" href="https://wa.me/?text='+encodeURIComponent(share)+'" target="_blank" rel="noopener" data-evt="ref_share">Enviar mi enlace por WhatsApp</a><button type="button" class="pill" id="cpRef">Copiar enlace</button></div><p class="hint-c" id="cpOk" role="status"></p></section>':'')+
+      '<p class="cstats">'+(+c.visitas)+' visita(s) · '+(+c.amigas)+' amiga(s) traída(s)'+(c.proxima?' · próxima cita: '+esc(fmtDay(c.proxima.slice(0,10)))+' a las '+esc(c.proxima.slice(11)):'')+'</p>';
+    var cp=$('#cpRef');if(cp)cp.onclick=function(){var ok=$('#cpOk');(navigator.clipboard?navigator.clipboard.writeText(c.enlace):Promise.reject()).then(function(){ok.textContent='Enlace copiado.'},function(){ok.textContent=c.enlace})};
+  }).catch(fail0);
+}
 })();
 </script>
 </body></html>

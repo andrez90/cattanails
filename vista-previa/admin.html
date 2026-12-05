@@ -150,12 +150,30 @@ fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px 14px}le
 
 fieldset.next{display:grid;gap:10px;padding:12px;border:1px solid var(--line);border-radius:14px}
 .li.conf .acts{flex:none}
+/* listas, tarjeta de sellos, campañas y calamidad */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:13.5px;font-weight:600;color:var(--fg)}
+.chips button b{margin-left:4px;color:var(--muted);font-weight:700}
+.chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}.chips button[aria-pressed="true"] b{color:#fff}
+.tools2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.dots{display:inline-flex;gap:5px}.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--accent);background:transparent}.dots i.on{background:var(--accent)}
+.card-fid{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:13px;color:var(--muted)}.card-fid b{color:var(--fg)}
+.card-fid.big .dots i{width:26px;height:26px}
+.tag.seg-recurrente{background:var(--okbg);color:var(--ok)!important}.tag.seg-desertora{background:var(--badbg);color:var(--bad)!important}.tag.seg-por_volver{background:#fff1d6;color:#8a5a00!important}
+.presets{display:flex;flex-wrap:wrap;gap:6px}
+.chips2{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:6px 16px}.chips2 legend{font-size:13px;font-weight:600;padding:0 4px}.chips2 label{display:flex;gap:6px;align-items:center;font-size:14px}
+.card.danger{border-color:var(--bad)}.btn.danger{background:var(--bad);border-color:var(--bad);color:#fff}
+.msgtxt{white-space:pre-wrap;background:var(--soft);border-radius:12px;padding:12px;font-size:14px;margin:0}
+.btn.big{min-height:48px;font-size:15px}
+.kpi.lk{text-align:left;cursor:pointer;font:inherit;color:inherit}.kpi.lk:hover{border-color:var(--accent)}
+.li.camp small{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+h4{margin:6px 0 0;font-size:14px}
 </style>
 </head><body>
 <div id="app"><p style="padding:24px">Cargando el panel…</p></div><div class="modal" id="modal" hidden role="dialog" aria-modal="true"></div><div class="toast" id="toast" role="status" aria-live="polite"></div><script>/* ---------- DEMO (solo en la vista previa): imita la base de datos de Catta Nails en el navegador ----------
    Sitio y panel comparten estos datos (localStorage). Los registros de ejemplo llevan "Ejemplo" en el nombre. */
 (function(){
-var KEY='catta-demo-v3';
+var KEY='catta-demo-v4';
 var DAYS=['sun','mon','tue','wed','thu','fri','sat'];
 function pad(n){return (n<10?'0':'')+n}
 function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
@@ -166,7 +184,7 @@ function uid(){return 'd'+Date.now().toString(36)+rnd(5)}
 function addDays(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n)}
 function norm(p){var d=String(p||'').replace(/[^0-9+]/g,'');if(/^[67]\d{8}$/.test(d))return '+34'+d;if(/^\+?\d{9,15}$/.test(d))return d.charAt(0)==='+'?d:'+'+d;return null}
 function seed(){
-  var t=new Date(),s={v:3,
+  var t=new Date(),s={v:4,
     settings:{timezone:'Europe/Madrid',booking_enabled:true,min_notice_minutes:120,max_advance_days:60,slot_step_minutes:30,cancel_limit_hours:4,wa_number:'34602447102',
       working_hours:{mon:[['09:00','14:00'],['16:00','20:00']],tue:[['09:00','14:00'],['16:00','20:00']],wed:[['09:00','14:00'],['16:00','20:00']],thu:[['09:00','14:00'],['16:00','20:00']],fri:[['09:00','14:00'],['16:00','20:00']],sat:[['10:00','14:00']],sun:[]}},
     services:[{id:'s1',name:'Manos semipermanente',duration_min:90,buffer_min:0,price:0,active:true,sort:1},{id:'s2',name:'Manos con refuerzo (rubber o builder)',duration_min:90,buffer_min:0,price:0,active:true,sort:2},
@@ -174,7 +192,8 @@ function seed(){
     customers:[],appts:[],timeoff:[],leads:[],pays:[],exps:[],content:{},outbox:[],admins:['demo@cattanails']};
   function cust(n,p){var c={id:uid(),full_name:n,phone:p,notes:'',no_show_count:0};s.customers.push(c);return c}
   function ap(c,sv,dayOff,time,st,price){var d=addDays(t,dayOff);var a={id:uid(),customer_id:c.id,service_id:sv.id,service_name:sv.name,date:iso(d),start:mins(time),end:mins(time)+sv.duration_min,status:st,source:dayOff%2?'web':'manual',price:price,code:'CN-'+rnd(4),tok:rnd(24),note:''};s.appts.push(a);return a}
-  var c1=cust('Ejemplo · Laura','+34611000001'),c2=cust('Ejemplo · Marta','+34611000002'),c3=cust('Ejemplo · Sara','+34611000003');
+  var c1=cust('Ejemplo · Laura','+34611000001'),c2=cust('Ejemplo · Marta','+34611000002'),c3=cust('Ejemplo · Sara','+34611000003'),c4=cust('Ejemplo · Rocío','+34611000004'),c5=cust('Ejemplo · Elena','+34611000005');
+  ap(c4,s.services[0],-95,'10:00','completada',20);ap(c4,s.services[0],-125,'10:00','completada',20);ap(c5,s.services[1],-50,'16:00','completada',35);ap(c2,s.services[0],-33,'16:00','completada',20);
   var a1=ap(c1,s.services[1],-6,'10:00','completada',35);s.pays.push({id:uid(),appointment_id:a1.id,category:'salon',amount:35,method:'bizum',concept:'Manos con refuerzo (rubber o builder)',date:a1.date});
   var a2=ap(c2,s.services[0],-3,'16:00','completada',20);s.pays.push({id:uid(),appointment_id:a2.id,category:'salon',amount:20,method:'efectivo',concept:'Manos semipermanente',date:a2.date});
   ap(c3,s.services[2],-2,'11:00','no_show',25);
@@ -184,11 +203,12 @@ function seed(){
   s.leads.push({id:uid(),kind:'curso',name:'Ejemplo · Carla',phone:'+34611000011',instagram:'@ejemplo.carla',answers:{objetivo:'Es un hobby',experiencia:'Ya hago uñas por mi cuenta',inicio:'Solo me estoy informando',presencial:'Vivo lejos, pero me organizo',inversion:'Depende del precio'},score:30,status:'contactado',notes:'Le escribí el lunes.',created_at:new Date(t-3*864e5).toISOString()});
   s.leads.push({id:uid(),kind:'lista',name:'Ejemplo · Nuria',contact:'@ejemplo.nuria',answers:{},score:0,status:'nuevo',notes:'',created_at:new Date(t-2*864e5).toISOString()});
   s.outbox.push({id:uid(),kind:'curso',to_phone:'+34611000010',to_name:'Ejemplo · Andrea',body:'Hola Andrea, soy Pilar de Catta Nails 29. Recibí tu solicitud para el curso de uñas. Te escribo para contarte fechas, duración y precio. ¿Cuándo te viene bien hablar?',send_at:new Date(t-864e5).toISOString(),status:'pendiente'});
+  s.loy=s.appts.filter(function(a){return a.status==='completada'}).map(function(a){return {c:a.customer_id,k:'visita',p:1,a:a.id,d:a.date}});
   return s}
-function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===3)return s}catch(e){}var x=seed();save(x);return x}
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===4)return s}catch(e){}var x=seed();save(x);return x}
 var MEM=null;
 function save(s){MEM=s;try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
-function st(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===3){MEM=s;return s}}catch(e){}if(MEM)return MEM;MEM=seed();save(MEM);return MEM}
+function st(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===4){MEM=s;return s}}catch(e){}if(MEM)return MEM;MEM=seed();save(MEM);return MEM}
 function svc(s,id){for(var i=0;i<s.services.length;i++)if(s.services[i].id===id)return s.services[i]}
 function cus(s,id){for(var i=0;i<s.customers.length;i++)if(s.customers[i].id===id)return s.customers[i]}
 function busy(s,date,a,b,skip){return s.appts.some(function(x){return x.id!==skip&&(x.status==='confirmada'||x.status==='pendiente')&&x.date===date&&a<x.end&&b>x.start})}
@@ -284,6 +304,57 @@ var F={
       enviados:s.outbox.filter(function(m){return m.status==='enviado'||m.status==='manual'}).slice(-40).reverse().map(function(m){return {tipo:m.kind,nombre:m.to_name,estado:m.status,cuando:m.sent_at?f(m.sent_at):''}}),
       auto:s.content['wa.cloud']||{activo:false}}}
 };
+
+/* ---- fidelidad, listas, campañas y calamidad (demo) ---- */
+var TPL2={sello:'Gracias por venir, {nombre} 💖 Sumaste un sello en tu tarjeta Catta: llevas {sellos} de {meta} y al completarla te llevas {premio}. Mírala aquí: {tarjeta}',
+  premio:'¡{nombre}, completaste tu tarjeta Catta! 🎉 Te has ganado {premio}. Díselo a Pilar en tu próxima cita.',referido:'Hola {nombre}, {amiga} vino al salón con tu enlace. ¡Sumaste un sello! Llevas {sellos} de {meta}. Tu tarjeta: {tarjeta}',
+  tarjeta:'Hola {nombre}, esta es tu tarjeta Catta: {tarjeta} Cada cita suma un sello y al llegar a {meta} te llevas {premio}. Si una amiga reserva con tu enlace {ref} y viene, sumas otro sello.',
+  canje:'Hola {nombre}, ya disfrutaste tu premio de la tarjeta Catta. ¡Empiezas una nueva!',
+  aviso:'Hola {nombre}, soy Pilar de Catta Nails 29. Lo siento mucho: por {motivo} no puedo atenderte en tu cita de {servicio} del {fecha} a las {hora}. Elige otra hora aquí: {web}/reservar'};
+Object.keys(TPL2).forEach(function(k){TPL[k]=TPL2[k]});
+function fid(s){var d={activo:true,meta:5,premio:'un detalle de Pilar en tu próxima cita',referidos:true},c=s.content['fid.config']||{};Object.keys(c).forEach(function(k){d[k]=c[k]});return d}
+function segc(s){var d={recurrente_dias:40,desertora_dias:75},c=s.content['seg.config']||{};Object.keys(c).forEach(function(k){d[k]=c[k]});return d}
+function codes(s,c){if(!c.ref){c.ref=(c.full_name.replace(/^Ejemplo · /,'').split(' ')[0].normalize('NFD').replace(/[^A-Za-z]/g,'').toUpperCase().slice(0,6)||'CATTA')+(100+Math.floor(Math.random()*900));c.tok=Array.from({length:32},function(){return '0123456789abcdef'[Math.floor(Math.random()*16)]}).join('')}s.loy=s.loy||[];return c}
+function stamps(s,id){return (s.loy||[]).filter(function(l){return l.c===id}).reduce(function(x,l){return x+l.p},0)}
+function seg(s,c){var as=s.appts.filter(function(a){return a.customer_id===c.id}),done=as.filter(function(a){return a.status==='completada'}),nx=as.some(function(a){return a.status==='confirmada'&&apptDate(a)>new Date()}),g=segc(s);
+  if(!done.length)return nx?'nueva':'sin_visitas';if(nx)return done.length>=2?'recurrente':'nueva';var u=Math.max.apply(null,done.map(apptDate)),dd=(Date.now()-u)/864e5;
+  if(dd>g.desertora_dias)return 'desertora';if(dd>g.recurrente_dias)return 'por_volver';return done.length>=2?'recurrente':'nueva'}
+function cvars(s,c){codes(s,c);var f=fid(s),w=(s.content['site.url']||location.origin);return {nombre:c.full_name.replace(/^Ejemplo · /,'').split(' ')[0],web:w,tarjeta:w+'/tarjeta#t='+c.tok,ref:w+'/r/'+c.ref,sellos:String(stamps(s,c.id)),meta:String(f.meta),premio:f.premio}}
+function qmsg(s,kind,c,v,body,camp){s.outbox.push({id:uid(),kind:kind,to_phone:c.phone,to_name:c.full_name,body:body||tpl(s,kind,v),send_at:new Date().toISOString(),status:'pendiente',campaign:camp||null,cid:c.id})}
+function fillv(t,v){Object.keys(v).forEach(function(k){t=t.split('{'+k+'}').join(v[k]==null?'':v[k])});return t}
+function onDone(s,a){var f=fid(s);if(!f.activo)return;s.loy=s.loy||[];if(s.loy.some(function(l){return l.a===a.id}))return;var c=cus(s,a.customer_id);
+  s.loy.push({c:c.id,k:'visita',p:1,a:a.id,d:iso(new Date())});var v=cvars(s,c);qmsg(s,+v.sellos>=f.meta?'premio':'sello',c,v);
+  if(c.refby&&f.referidos&&!s.loy.some(function(l){return l.k==='referido'&&l.r===c.id})){var r=cus(s,c.refby);if(r){s.loy.push({c:r.id,k:'referido',p:1,r:c.id,n:'Referida: '+c.full_name,d:iso(new Date())});var v2=cvars(s,r);v2.amiga=v.nombre;qmsg(s,+v2.sellos>=f.meta?'premio':'referido',r,v2)}}}
+var _set=F.adm_set_status;F.adm_set_status=function(b){var r=_set(b);if(b.p_status==='completada'){var s=st(),a=s.appts.filter(function(x){return x.id===b.p_id})[0];if(a){onDone(s,a);save(s)}}return r};
+var _book=F.catta_book;F.catta_book=function(b){var r=_book(b);if(r.ok){var s=st(),ph=norm(b.p.phone),c=s.customers.filter(function(x){return x.phone===ph})[0];codes(s,c);
+  if(b.p.ref){var rr=s.customers.filter(function(x){codes(s,x);return x.ref===String(b.p.ref).toUpperCase()&&x.id!==c.id})[0];if(rr&&!c.refby)c.refby=rr.id}save(s);r.card=(s.content['site.url']||location.origin)+'/tarjeta#t='+c.tok}return r};
+F.catta_card=function(b){var s=st(),c=s.customers.filter(function(x){codes(s,x);return x.tok===b.p_token})[0];save(s);if(!c)return {ok:false,error:'not_found'};var f=fid(s),w=(s.content['site.url']||location.origin);
+  return {ok:true,activo:f.activo,nombre:c.full_name.replace(/^Ejemplo · /,'').split(' ')[0],sellos:stamps(s,c.id),meta:f.meta,premio:f.premio,referidos:f.referidos,codigo:c.ref,enlace:w+'/r/'+c.ref,
+    visitas:s.loy.filter(function(l){return l.c===c.id&&l.k==='visita'}).length,amigas:s.loy.filter(function(l){return l.c===c.id&&l.k==='referido'}).length,canjes:0,proxima:null}};
+var _cus=F.adm_customers;F.adm_customers=function(b){var s=st(),w=(s.content['site.url']||location.origin);var L=_cus(b).map(function(x){var c=cus(s,x.id);codes(s,c);x.lista=seg(s,c);x.sellos=stamps(s,c.id);x.codigo=c.ref;x.tarjeta=w+'/tarjeta#t='+c.tok;x.ref=w+'/r/'+c.ref;x.sin_promos=!!c.optout;
+  x.referida_por=c.refby?(cus(s,c.refby)||{}).full_name:null;x.amigas=s.loy.filter(function(l){return l.c===c.id&&l.k==='referido'}).length;return x});save(s);return b.p_seg?L.filter(function(x){return x.lista===b.p_seg}):L};
+F.adm_segments=function(){var s=st(),L={},f=fid(s);s.customers.forEach(function(c){var k=seg(s,c);L[k]=(L[k]||0)+1});var a={activo:false,oferta:'un 10 % de descuento en tu próxima cita',por_dia:15},ac=s.content['auto.desertoras']||{};Object.keys(ac).forEach(function(k){a[k]=ac[k]});
+  return {cfg:segc(s),fid:f,auto:a,listas:L,sin_promos:s.customers.filter(function(c){return c.optout}).length,premios_listos:s.customers.filter(function(c){return stamps(s,c.id)>=f.meta}).length}};
+F.adm_loyalty=function(b){var s=st(),p=b.p||{},c=cus(s,p.customer_id),f=fid(s);if(!c)return {ok:false,error:'not_found'};s.loy=s.loy||[];
+  if(b.p_action==='ajuste')s.loy.push({c:c.id,k:'ajuste',p:Math.max(-5,Math.min(5,+p.points||1)),n:p.note||'Ajuste manual',d:iso(new Date())});
+  if(b.p_action==='canje'){if(stamps(s,c.id)<f.meta)return {ok:false,error:'faltan_sellos'};s.loy.push({c:c.id,k:'canje',p:-f.meta,n:f.premio,d:iso(new Date())});qmsg(s,'canje',c,cvars(s,c))}
+  if(b.p_action==='enviar')qmsg(s,'tarjeta',c,cvars(s,c));if(b.p_action==='promos')c.optout=!p.on;save(s);
+  return {ok:true,sellos:stamps(s,c.id),historial:s.loy.filter(function(l){return l.c===c.id}).slice().reverse().map(function(l){return {tipo:l.k,puntos:l.p,nota:l.n||'',fecha:l.d}})}};
+F.adm_campaign=function(b){var s=st(),p=b.p||{};s.camps=s.camps||[];var sg=p.segments||[];
+  var pick=s.customers.filter(function(c){return !c.optout&&(sg.indexOf('todas')>=0||sg.indexOf(seg(s,c))>=0)});
+  if(b.p_action==='preview')return {ok:true,total:pick.length,muestra:pick.slice(0,8).map(function(c){return c.full_name})};
+  if(b.p_action==='create'){if(String(p.body||'').trim().length<10||!sg.length)return {ok:false,error:'bad_input'};var id=uid(),h=p.valid_until?p.valid_until.slice(8)+'/'+p.valid_until.slice(5,7):'';
+    pick.forEach(function(c){var v=cvars(s,c);v.oferta=p.offer||'';v.hasta=h;var t=fillv(p.body,v);if(!/BAJA/i.test(t))t+='\n\nSi prefieres no recibir promociones, respóndeme BAJA.';qmsg(s,'campana',c,v,t,id)});
+    s.camps.unshift({id:id,nombre:p.name||'Campaña',listas:sg,oferta:p.offer||'',hasta:p.valid_until||null,total:pick.length,fecha:iso(new Date())});save(s);return {ok:true,id:id,total:pick.length}}
+  if(b.p_action==='cancel'){var n=0;s.outbox.forEach(function(m){if(m.campaign===p.id&&m.status==='pendiente'){m.status='anulado';n++}});save(s);return {ok:true,anulados:n}}
+  return {ok:true,campanas:s.camps.map(function(c){var ms=s.outbox.filter(function(m){return m.campaign===c.id});return {id:c.id,nombre:c.nombre,listas:c.listas,oferta:c.oferta,hasta:c.hasta,tipo:'manual',total:c.total,
+    enviados:ms.filter(function(m){return m.status==='manual'||m.status==='enviado'}).length,pendientes:ms.filter(function(m){return m.status==='pendiente'}).length,volvieron:0,fecha:c.fecha}})}};
+F.adm_calamity=function(b){var s=st(),p=b.p||{},f=p.from_date+' '+(p.from_time||'00:00'),t=p.to_date+' '+(p.to_time||'23:59');if(!(t>f))return {ok:false,error:'bad_input'};
+  var hit=s.appts.filter(function(a){return a.status==='confirmada'&&(a.date+' '+hm(a.start))<t&&(a.date+' '+hm(a.end))>f});
+  if(b.p_action!=='run')return {ok:true,citas:hit.map(function(a){return {id:a.id,nombre:cus(s,a.customer_id).full_name,servicio:a.service_name,fecha:a.date,hora:hm(a.start)}})};
+  hit.forEach(function(a){a.status='cancelada';s.outbox.forEach(function(m){if(m.appointment_id===a.id&&m.status==='pendiente')m.status='anulado'});var c=cus(s,a.customer_id),v=cvars(s,c),d=a.date.split('-');
+    v.servicio=a.service_name;v.fecha=d[2]+'/'+d[1];v.hora=hm(a.start);v.motivo=p.reason||'un imprevisto';qmsg(s,'aviso',c,v,p.message?fillv(p.message,v):null)});
+  if(p.block!==false)s.timeoff.push({id:uid(),from:f,to:t,reason:'Calamidad: '+(p.reason||'')});save(s);return {ok:true,canceladas:hit.length}};
 window.__demoRpc=function(name,body){return new Promise(function(res,rej){setTimeout(function(){if(!F[name])return rej(new Error('demo: '+name));try{res(F[name](body||{}))}catch(e){rej(e)}},200)})};
 window.__demoReset=function(){try{localStorage.removeItem(KEY)}catch(e){}MEM=null};
 document.addEventListener('DOMContentLoaded',function(){
@@ -312,13 +383,23 @@ var LEADST={nuevo:'Nueva',contactado:'Contactada',interesada:'Interesada',inscri
 var METODOS={efectivo:'Efectivo',tarjeta:'Tarjeta',bizum:'Bizum',transferencia:'Transferencia',otro:'Otro'};
 var CATING={salon:'Salón',curso:'Curso',producto:'Producto',otro:'Otro'};
 var CATGAS={material:'Material',alquiler:'Alquiler',suministros:'Luz, agua, internet',publicidad:'Publicidad',formacion:'Formación',impuestos:'Impuestos',otro:'Otro'};
-var KINDS={confirmacion:'Confirmación de cita',recordatorio:'Recordatorio (24 h antes)',gracias:'Gracias tras la cita',vuelve:'Vuelve a reservar (4 semanas, si no tiene cita)',curso:'Respuesta a solicitud del curso',lista:'Respuesta a lista del curso'};
+var KINDS={confirmacion:'Confirmación de cita',recordatorio:'Recordatorio (24 h antes)',gracias:'Gracias tras la cita',vuelve:'Vuelve a reservar (4 semanas, si no tiene cita)',curso:'Respuesta a solicitud del curso',lista:'Respuesta a lista del curso',sello:'Sello de la tarjeta (tras la cita)',premio:'Tarjeta completa (premio)',referido:'Una amiga vino con su enlace',tarjeta:'Enviar tarjeta y enlace de amigas',canje:'Premio usado',recupera:'Recuperar desertoras (automático)',aviso:'Cancelación por calamidad',campana:'Campañas (texto de cada campaña)'};
 var TPLDEF={confirmacion:'Hola {nombre}, soy Pilar de Catta Nails 29. Tu cita de {servicio} quedó reservada para el {fecha} a las {hora} (código {codigo}). Te pido llegar puntual: trabajo con horarios justos y si llegas tarde puede que no pueda atenderte. Si necesitas cancelar: {enlace}',
   recordatorio:'Hola {nombre} 😊 Te recuerdo tu cita de {servicio} mañana {fecha} a las {hora} en Catta Nails 29. ¿Me confirmas que vienes? Respóndeme SÍ. Recuerda llegar a tu hora. Si no puedes venir, cancélala aquí para liberar la hora: {enlace}',
   gracias:'Gracias por venir, {nombre}. Si te gustó el resultado, me ayudarías mucho dejando tu opinión en Google o etiquetándome en Instagram @catta_nails29.',
   vuelve:'Hola {nombre}, ya va tocando volver a hacerte las uñas 💅 Reserva tu hora aquí: {web}/reservar',
   curso:'Hola {nombre}, soy Pilar de Catta Nails 29. Recibí tu solicitud para el curso de uñas. Te escribo para contarte fechas, duración y precio. ¿Cuándo te viene bien hablar?',
-  lista:'Hola {nombre}, soy Pilar de Catta Nails 29. Te apunté a la lista del curso: te aviso en cuanto abra el próximo grupo.'};
+  lista:'Hola {nombre}, soy Pilar de Catta Nails 29. Te apunté a la lista del curso: te aviso en cuanto abra el próximo grupo.',
+  sello:'Gracias por venir, {nombre} 💖 Sumaste un sello en tu tarjeta Catta: llevas {sellos} de {meta} y al completarla te llevas {premio}. Mírala aquí: {tarjeta} Y si te gustaron tus uñas, me ayudas mucho con tu opinión en Google o etiquetándome en Instagram @catta_nails29.',
+  premio:'¡{nombre}, completaste tu tarjeta Catta! 🎉 Te has ganado {premio}. Díselo a Pilar en tu próxima cita. Reserva aquí: {web}/reservar',
+  referido:'Hola {nombre}, {amiga} vino al salón con tu enlace. ¡Sumaste un sello! Llevas {sellos} de {meta}. Tu tarjeta: {tarjeta}',
+  tarjeta:'Hola {nombre}, esta es tu tarjeta Catta: {tarjeta} Cada cita suma un sello y al llegar a {meta} te llevas {premio}. Si una amiga reserva con tu enlace {ref} y viene, sumas otro sello.',
+  canje:'Hola {nombre}, ya disfrutaste tu premio de la tarjeta Catta. ¡Empiezas una nueva! Gracias por confiar en mí 💖',
+  recupera:'Hola {nombre}, soy Pilar de Catta Nails 29. Hace tiempo que no te veo y te echo de menos en el salón 💅 Para que vuelvas te regalo {oferta}. Reserva aquí: {web}/reservar',
+  aviso:'Hola {nombre}, soy Pilar de Catta Nails 29. Lo siento mucho: por {motivo} no puedo atenderte en tu cita de {servicio} del {fecha} a las {hora}. Elige otra hora aquí y te la guardo con prioridad: {web}/reservar o respóndeme y te busco hueco.',
+  campana:'(cada campaña lleva su propio texto)'};
+/* listas de clientas (se calculan solas con sus citas) */
+var LISTAS={recurrente:['Recurrentes','Vienen seguido: 2 visitas o más y siguen activas.'],nueva:['Nuevas','Una sola visita o su primera cita reservada.'],por_volver:['Por volver','Vinieron pero no han vuelto a reservar.'],desertora:['Desertoras','Hace mucho que no vienen.'],sin_visitas:['Sin visitas','Reservaron pero aún no han venido.']};
 /* Textos de la web que se pueden cambiar sin código (la web los lee al cargar) */
 var TEXTS=[['site.url','Dirección de tu web','Ej.: https://tudominio.com — se usa en los enlaces de los mensajes de WhatsApp.'],['site.aviso','Aviso arriba de todo (promoción, vacaciones…)','Ej.: Del 24 al 26 de diciembre el salón está cerrado. Vacío = no se muestra.'],
   ['site.hero_badge','Etiqueta pequeña del inicio','Ej.: Reserva online · sin llamadas'],
@@ -407,7 +488,7 @@ function start(){
 var TABS=[['inicio','Inicio','M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'],['agenda','Agenda','M7 3v3M17 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z'],
   ['clientas','Clientas','M16 19a4 4 0 0 0-8 0M12 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6z'],['curso','Formación','M3 8l9-4 9 4-9 4zM7 10v5c3 2 7 2 10 0v-5'],
   ['finanzas','Finanzas','M4 19V9M10 19V5M16 19v-7M21 19H3'],['whatsapp','WhatsApp','M12 3C6.9 3 3 6.6 3 11.1c0 2.3 1 4.3 2.7 5.8L5 21l4.3-1.9c.9.2 1.8.3 2.7.3 5.1 0 9-3.6 9-8.1S17.1 3 12 3z'],
-  ['web','Mi web','M4 5h16v12H4zM8 21h8M12 17v4']];
+  ['campanas','Campañas','M3 10v4h3l6 4V6L6 10zM16 9a3 3 0 0 1 0 6M19 6a7 7 0 0 1 0 12'],['web','Mi web','M4 5h16v12H4zM8 21h8M12 17v4']];
 var cur='inicio';
 function shell(){
   app.innerHTML='<div class="shell"><aside class="side"><div class="brand">CATTA <small>Panel</small></div><nav id="nav">'+
@@ -422,7 +503,7 @@ function shell(){
 function go(t){cur=t;try{history.replaceState(null,'','#'+t)}catch(e){}
   $$('#nav [data-tab]').forEach(function(b){b.setAttribute('aria-current',b.getAttribute('data-tab')===t?'page':'false')});
   var v=$('#view');v.innerHTML='<p class="loading">Cargando…</p>';v.focus({preventScroll:true});window.scrollTo(0,0);
-  ({inicio:vInicio,agenda:vAgenda,clientas:vClientas,curso:vCurso,finanzas:vFinanzas,whatsapp:vWa,web:vWeb})[t]().catch(fail);badges()}
+  ({inicio:vInicio,agenda:vAgenda,clientas:vClientas,curso:vCurso,finanzas:vFinanzas,whatsapp:vWa,campanas:vCampanas,web:vWeb})[t]().catch(fail);badges()}
 function badges(){rpc('adm_dashboard').then(function(d){setB('curso',d.leads_nuevos);setB('whatsapp',d.wa_pendientes)}).catch(function(){})}
 function setB(k,n){var b=$('[data-b="'+k+'"]');if(b){b.hidden=!n;b.textContent=n>99?'99+':n}}
 function settings(force){if(SET&&!force)return Promise.resolve(SET);return rpc('adm_settings_get').then(function(s){SET=s;return s})}
@@ -465,16 +546,18 @@ function vInicio(){var tm=iso(addDays(new Date(),1));return Promise.all([rpc('ad
     (d.leads_nuevos?'<button type="button" class="qk hot" data-go="curso"><b>'+d.leads_nuevos+'</b> interesadas nuevas en el curso</button>':'')+
     '<button type="button" class="qk wa" data-sum="0">📲 Resumen de hoy a mi WhatsApp</button><button type="button" class="qk wa" data-sum="1">📲 Resumen de mañana</button><button type="button" class="qk" data-go="agenda"><b>'+(+d.proximas7)+'</b> citas en los próximos 7 días</button><button type="button" class="qk" id="qnew">+ Nueva cita</button><button type="button" class="qk" id="qexp">+ Apuntar un gasto</button></div>'+
     '<section class="card"><h2>Hoy</h2><div id="today">'+(d.hoy.length?d.hoy.map(apptCard).join(''):'<p class="empty">Hoy no tienes citas. Comparte tu enlace de reservas en Instagram para llenar huecos.</p>')+'</div></section>'+
-    '<section class="card"><div class="row"><h2>Mañana: confirma asistencia ('+man.filter(function(a){return a.asistencia}).length+'/'+man.length+')</h2></div><p class="hint">Envía el recordatorio con un toque y marca «Confirmó» cuando te responda.</p><div id="manana">'+
+    '<section class="card"><div class="row"><h2>Mañana: confirma asistencia ('+man.filter(function(a){return a.asistencia}).length+'/'+man.length+')</h2>'+(man.length>1?'<button type="button" class="btn sm wa" id="remall">Recordar a todas en cadena</button>':'')+'</div><p class="hint">Envía el recordatorio con un toque y marca «Confirmó» cuando te responda.</p><div id="manana">'+
       (man.length?man.map(function(a){var p=a.fecha.split('-');var t=(tp.recordatorio||TPLDEF.recordatorio).split('{nombre}').join(first(a.nombre)).split('{servicio}').join(a.servicio).split('{fecha}').join(p[2]+'/'+p[1]).split('{hora}').join(a.hora).split('{enlace}').join(SITE+'/mi-cita').split('{web}').join(SITE);
         return '<div class="li conf"><span><b>'+esc(a.hora)+'</b> '+esc(a.nombre)+' · '+esc(a.servicio)+(a.asistencia?' <span class="tag completada">✓ Confirmó</span>':'')+'</span><span class="acts"><a class="btn sm wa" href="'+esc(waLink(a.telefono,t))+'" target="_blank" rel="noopener">Recordar</a>'+
           (a.asistencia?'<button type="button" class="btn sm ghost" data-conf="'+esc(a.id)+'" data-on="0">Quitar ✓</button>':'<button type="button" class="btn sm" data-conf="'+esc(a.id)+'" data-on="1">Confirmó ✓</button>')+'</span></div>'}).join(''):'<p class="empty sm">Mañana no hay citas.</p>')+'</div></section>');
   $$('[data-go]',v).forEach(function(b){b.onclick=function(){go(b.dataset.go)}});
   $$('[data-sum]',v).forEach(function(b){b.onclick=function(){sendSummary(+b.dataset.sum)}});
   $('#qnew').onclick=function(){newAppt(iso(new Date()),vInicio)};$('#qexp').onclick=function(){newMoney('expense',vInicio)};
+  var ra=$('#remall');if(ra)ra.onclick=function(){chain(man.filter(function(a){return !a.asistencia}).map(function(a){var p=a.fecha.split('-');return {telefono:a.telefono,nombre:a.nombre,tipo:'recordatorio',texto:fillT(tp.recordatorio||TPLDEF.recordatorio,{nombre:first(a.nombre),servicio:a.servicio,fecha:p[2]+'/'+p[1],hora:a.hora,enlace:SITE+'/mi-cita',web:SITE})}}),vInicio)};
   apptActions($('#today'),function(){vInicio();badges()});apptActions($('#manana'),function(){vInicio()});
 })}
 
+function fillT(t,v){Object.keys(v).forEach(function(k){t=t.split('{'+k+'}').join(v[k]==null?'':v[k])});return t}
 /* Resumen del día al propio WhatsApp de Pilar (chat «Mensaje para mí»): sin API, un toque */
 function sendSummary(off){var w=window.open('about:blank','_blank');var d=iso(addDays(new Date(),off));
   Promise.all([rpc('adm_appointments',{p_from:d,p_to:d}),settings()]).then(function(r){var list=r[0].filter(function(a){return a.estado==='confirmada'||a.estado==='completada'}),num=r[1].settings.wa_number;
@@ -515,16 +598,92 @@ function newAppt(day,reload){settings().then(function(s){var sv=s.services.filte
   f.elements.sv.onchange=fill;fill()}).catch(fail)}
 
 /* ---------- CLIENTAS ---------- */
-function vClientas(q){q=q||'';return rpc('adm_customers',{p_q:q}).then(function(list){
-  var v=V('<header class="vh"><h1>Clientas</h1><p>'+list.length+' en tu agenda</p></header><div class="search"><input type="search" id="cq" placeholder="Busca por nombre o teléfono" value="'+esc(q)+'" aria-label="Buscar clienta"></div>'+
-    '<div class="grid" id="cl">'+(list.length?list.map(function(c){return '<article class="cli"><div><strong>'+esc(c.nombre)+'</strong><span>'+esc(c.telefono)+'</span></div>'+
-      '<div class="stats"><span><b>'+(+c.visitas)+'</b> visitas</span><span><b>'+eur(c.gastado)+'</b> gastado</span>'+(c.no_show?'<span class="warn"><b>'+c.no_show+'</b> no vino</span>':'')+'</div>'+
-      (c.proxima?'<p class="hint">Próxima cita: '+esc(new Date(c.proxima).toLocaleString('es-ES',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))+'</p>':c.ultima?'<p class="hint">Última visita: '+esc(new Date(c.ultima).toLocaleDateString('es-ES',{day:'numeric',month:'short'}))+'</p>':'')+
+var cseg='';
+function dots(n,m){n=Math.max(0,+n||0);m=+m||5;var f=Math.min(n,m),o='';for(var i=0;i<m;i++)o+='<i'+(i<f?' class="on"':'')+'></i>';return '<span class="dots" role="img" aria-label="'+n+' sellos de '+m+'">'+o+'</span>'}
+function vClientas(q){q=q||'';return Promise.all([rpc('adm_customers',{p_q:q,p_seg:cseg||null}),rpc('adm_segments')]).then(function(R){var list=R[0],sg=R[1],L=sg.listas||{},meta=+sg.fid.meta||5,tot=Object.keys(L).reduce(function(x,k){return x+ +L[k]},0);
+  var chips='<div class="chips" role="group" aria-label="Listas de clientas"><button type="button" data-seg="" aria-pressed="'+(!cseg)+'">Todas <b>'+tot+'</b></button>'+Object.keys(LISTAS).map(function(k){return '<button type="button" data-seg="'+k+'" aria-pressed="'+(cseg===k)+'" title="'+esc(LISTAS[k][1])+'">'+LISTAS[k][0]+' <b>'+(+L[k]||0)+'</b></button>'}).join('')+'</div>';
+  var v=V('<header class="vh"><h1>Clientas</h1><p>'+(cseg?esc(LISTAS[cseg][1]):'Todas tus clientas, separadas en listas según cuándo vinieron.')+'</p></header>'+chips+
+    '<div class="row tools2"><div class="search"><input type="search" id="cq" placeholder="Busca por nombre o teléfono" value="'+esc(q)+'" aria-label="Buscar clienta"></div>'+
+    '<button type="button" class="btn sm" id="tocamp">Crear campaña para '+(cseg?esc(LISTAS[cseg][0].toLowerCase()):'todas')+'</button></div>'+
+    (sg.premios_listos?'<p class="ok">'+sg.premios_listos+' clienta(s) con la tarjeta completa: canjea su premio en su próxima cita.</p>':'')+
+    '<div class="grid" id="cl">'+(list.length?list.map(function(c){var ls=LISTAS[c.lista]||['',''];return '<article class="cli"><div><strong>'+esc(c.nombre)+'</strong><span>'+esc(c.telefono)+'</span></div>'+
+      '<div class="stats"><span class="tag seg-'+esc(c.lista)+'">'+esc(ls[0])+'</span><span><b>'+(+c.visitas)+'</b> visitas</span><span><b>'+eur(c.gastado)+'</b></span>'+(c.no_show?'<span class="warn"><b>'+c.no_show+'</b> no vino</span>':'')+'</div>'+
+      '<div class="card-fid">'+dots(c.sellos,meta)+'<span><b>'+(+c.sellos)+'</b>/'+meta+' sellos'+(+c.amigas?' · '+c.amigas+' amiga(s) traída(s)':'')+'</span></div>'+
+      (c.proxima?'<p class="hint">Próxima cita: '+esc(new Date(c.proxima).toLocaleString('es-ES',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))+'</p>':c.ultima?'<p class="hint">Última visita: '+esc(new Date(c.ultima).toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'numeric'}))+'</p>':'')+
+      (c.referida_por?'<p class="hint">La trajo: '+esc(c.referida_por)+'</p>':'')+(c.sin_promos?'<p class="warn">No quiere promociones</p>':'')+
       (c.notas?'<p class="note">'+esc(c.notas)+'</p>':'')+
-      '<div class="acts"><a class="btn sm wa" href="'+esc(waLink(c.telefono,'Hola '+first(c.nombre)+', soy Pilar de Catta Nails 29. '))+'" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="btn sm ghost" data-note="'+esc(c.id)+'" data-n="'+esc(c.nombre)+'" data-v="'+esc(c.notas||'')+'">Notas</button></div></article>'}).join(''):'<p class="empty">Todavía no hay clientas. Aparecen solas cuando reservan en la web o cuando apuntas una cita.</p>')+'</div>');
+      '<div class="acts"><a class="btn sm wa" href="'+esc(waLink(c.telefono,'Hola '+first(c.nombre)+', soy Pilar de Catta Nails 29. '))+'" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="btn sm ghost" data-fid="'+esc(c.id)+'">Tarjeta</button><button type="button" class="btn sm ghost" data-note="'+esc(c.id)+'" data-n="'+esc(c.nombre)+'" data-v="'+esc(c.notas||'')+'">Notas</button></div></article>'}).join(''):'<p class="empty">'+(cseg?'No hay clientas en esta lista ahora mismo.':'Todavía no hay clientas. Aparecen solas cuando reservan en la web o cuando apuntas una cita.')+'</p>')+'</div>');
+  $$('[data-seg]',v).forEach(function(b){b.onclick=function(){cseg=b.dataset.seg;vClientas($('#cq').value).catch(fail)}});
+  $('#tocamp').onclick=function(){campForm(cseg?[cseg]:['todas'])};
   var t;$('#cq').oninput=function(e){clearTimeout(t);var x=e.target.value;t=setTimeout(function(){vClientas(x).then(function(){var i=$('#cq');i.focus();i.setSelectionRange(x.length,x.length)}).catch(fail)},350)};
-  $('#cl').onclick=function(e){var b=e.target.closest('[data-note]');if(!b)return;modal('Notas de '+b.dataset.n,'<p class="hint">Gustos, alergias que te cuente, colores favoritos… Solo lo ves tú.</p><textarea name="t" rows="6" maxlength="2000">'+esc(b.dataset.v)+'</textarea>',
+  $('#cl').onclick=function(e){var f=e.target.closest('[data-fid]');if(f){var c=list.filter(function(x){return x.id===f.dataset.fid})[0];if(c)fidModal(c,sg.fid);return}
+    var b=e.target.closest('[data-note]');if(!b)return;modal('Notas de '+b.dataset.n,'<p class="hint">Gustos, alergias que te cuente, colores favoritos… Solo lo ves tú.</p><textarea name="t" rows="6" maxlength="2000">'+esc(b.dataset.v)+'</textarea>',
     function(f){return rpc('adm_customer_note',{p_id:b.dataset.note,p_notes:f.elements.t.value}).then(function(){toast('Notas guardadas');vClientas($('#cq').value)})})};
+})}
+/* tarjeta de fidelidad de una clienta */
+function fidModal(c,fid){var meta=+fid.meta||5;rpc('adm_loyalty',{p_action:'ver',p:{customer_id:c.id}}).then(chk).then(function(r){
+  var H={visita:'Visita',referido:'Amiga traída',ajuste:'Ajuste',canje:'Premio usado'};
+  var f=modal('Tarjeta de '+first(c.nombre),'<div class="card-fid big">'+dots(r.sellos,meta)+'<span><b>'+r.sellos+'</b> de '+meta+' sellos. Premio: '+esc(fid.premio)+'</span></div>'+
+    '<p class="hint">Cada cita marcada como «Hecha» suma un sello sola. Si una amiga reserva con su enlace y viene, también suma.</p>'+
+    '<p class="hint">Su enlace para amigas: <b>'+esc(c.ref)+'</b></p>'+
+    '<div class="acts"><button type="button" class="btn sm" data-a="enviar">Enviarle su tarjeta por WhatsApp</button><button type="button" class="btn sm ghost" data-a="mas">+1 sello</button><button type="button" class="btn sm ghost" data-a="menos">−1 sello</button>'+
+    (r.sellos>=meta?'<button type="button" class="btn sm" data-a="canje">Canjear premio</button>':'')+'</div>'+
+    '<label class="chk"><input type="checkbox" id="promo"'+(c.sin_promos?'':' checked')+'> Acepta recibir promociones y campañas</label>'+
+    '<h4>Historial</h4>'+(r.historial.length?r.historial.map(function(h){return '<div class="li"><span>'+esc(H[h.tipo]||h.tipo)+(h.nota?' · '+esc(h.nota):'')+'</span><small>'+(h.puntos>0?'+':'')+h.puntos+' · '+esc(h.fecha)+'</small></div>'}).join(''):'<p class="empty sm">Sin sellos todavía.</p>'));
+  f.onclick=function(e){var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a,p={customer_id:c.id};
+    var call=a==='mas'?rpc('adm_loyalty',{p_action:'ajuste',p:{customer_id:c.id,points:1,note:'Sello manual'}}):a==='menos'?rpc('adm_loyalty',{p_action:'ajuste',p:{customer_id:c.id,points:-1,note:'Sello quitado'}}):rpc('adm_loyalty',{p_action:a,p:p});
+    call.then(chk).then(function(){toast(a==='enviar'?'Tarjeta lista en WhatsApp → Por enviar':a==='canje'?'Premio canjeado: aviso preparado en WhatsApp':'Sellos actualizados');$('#modal').hidden=true;vClientas($('#cq')?$('#cq').value:'');badges()}).catch(fail)};
+  $('#promo',f).onchange=function(e){rpc('adm_loyalty',{p_action:'promos',p:{customer_id:c.id,on:e.target.checked}}).then(function(){toast(e.target.checked?'Recibirá promociones':'No recibirá promociones')}).catch(fail)};
+}).catch(fail)}
+
+/* ---------- CAMPAÑAS, FIDELIDAD Y CALAMIDAD ---------- */
+var PRESETS=[['Mes especial','Hola {nombre} 💅 Este mes en Catta Nails 29 tenemos {oferta}, válido hasta el {hasta}. Reserva tu hora aquí: {web}/reservar'],
+  ['Día especial','Hola {nombre}, se acerca un día especial y quiero que lo celebres con unas uñas bonitas 💖 {oferta} hasta el {hasta}. Reserva aquí: {web}/reservar'],
+  ['Te echo de menos','Hola {nombre}, soy Pilar de Catta Nails 29. Hace tiempo que no te veo 🥺 Para que vuelvas te regalo {oferta} hasta el {hasta}. Reserva aquí: {web}/reservar'],
+  ['Trae a una amiga','Hola {nombre} 💕 Si una amiga reserva con tu enlace {ref} y viene, sumas un sello en tu tarjeta Catta (llevas {sellos} de {meta}). Y este mes: {oferta}.']];
+function campForm(pre){var segs=pre||['desertora'];
+  var f=modal('Nueva campaña','<label>Nombre (solo lo ves tú)<input name="n" maxlength="80" placeholder="Ej.: Diciembre especial" required></label>'+
+    '<fieldset class="chips2"><legend>¿A qué listas?</legend><label><input type="checkbox" name="s" value="todas"'+(segs.indexOf('todas')>=0?' checked':'')+'> Todas</label>'+Object.keys(LISTAS).map(function(k){return '<label><input type="checkbox" name="s" value="'+k+'"'+(segs.indexOf(k)>=0?' checked':'')+'> '+LISTAS[k][0]+'</label>'}).join('')+'</fieldset>'+
+    '<p class="hint" id="cnt">Calculando…</p>'+
+    '<div class="presets">'+PRESETS.map(function(p,i){return '<button type="button" class="btn sm ghost" data-pre="'+i+'">'+esc(p[0])+'</button>'}).join('')+'</div>'+
+    '<label>Oferta o regalo<input name="o" maxlength="200" placeholder="Ej.: un 15 % en manos con Base Rubber"></label><label>Válida hasta<input name="h" type="date"></label>'+
+    '<label>Mensaje<textarea name="b" rows="5" maxlength="900" required>'+esc(PRESETS[segs.indexOf('desertora')>=0?2:0][1])+'</textarea></label>'+
+    '<p class="hint">Se rellenan solos: {nombre} {oferta} {hasta} {web} {tarjeta} {ref} {sellos} {meta}. Al final se añade «Si prefieres no recibir promociones, respóndeme BAJA». Las clientas que dijeron que no quieren promociones no reciben nada.</p>',
+    function(f){var s=$$('input[name=s]:checked',f).map(function(i){return i.value});if(!s.length){toast('Elige al menos una lista.',true);return false}
+      return rpc('adm_campaign',{p_action:'create',p:{name:val(f,'n')||'Campaña',segments:s,body:f.elements.b.value,offer:val(f,'o'),valid_until:val(f,'h')}}).then(chk).then(function(r){
+        toast(r.total+' mensajes preparados en WhatsApp → Por enviar');badges();if(cur==='campanas')vCampanas()})},'Preparar mensajes');
+  function count(){var s=$$('input[name=s]:checked',f).map(function(i){return i.value});if(!s.length){$('#cnt').textContent='Elige al menos una lista.';return}
+    rpc('adm_campaign',{p_action:'preview',p:{segments:s}}).then(function(r){$('#cnt').textContent=r.total?'Le llegará a '+r.total+' clienta(s): '+r.muestra.map(first).join(', ')+(r.total>r.muestra.length?'…':''):'Ninguna clienta en esas listas ahora mismo.'}).catch(function(){})}
+  f.onchange=function(e){if(e.target.name==='s')count()};count();
+  f.onclick=function(e){var b=e.target.closest('[data-pre]');if(b)f.elements.b.value=PRESETS[+b.dataset.pre][1]}}
+function vCampanas(){return Promise.all([rpc('adm_campaign',{p_action:'list',p:{}}),rpc('adm_segments')]).then(function(R){var C=R[0].campanas,sg=R[1],fid=sg.fid,au=sg.auto,cfg=sg.cfg,L=sg.listas||{};
+  var v=V('<header class="vh"><h1>Campañas</h1><p>Promociones por lista, recuperar desertoras, tarjeta de sellos y cancelaciones de emergencia.</p></header>'+
+    '<div class="kpis">'+Object.keys(LISTAS).map(function(k){return '<button type="button" class="kpi lk" data-l="'+k+'"><span>'+LISTAS[k][0]+'</span><b>'+(+L[k]||0)+'</b></button>'}).join('')+'</div>'+
+    '<section class="card"><div class="row"><h2>Campañas</h2><button type="button" class="btn sm" id="nc">+ Nueva campaña</button></div><p class="hint">Elige listas, escribe la oferta y se prepara un mensaje personalizado para cada clienta. Salen desde WhatsApp → «Enviar en cadena» (un toque por clienta) o solas cuando actives la API oficial.</p>'+
+      (C.length?C.map(function(c){return '<div class="li camp"><span><b>'+esc(c.nombre)+'</b> · '+esc(c.listas.map(function(x){return x==='todas'?'Todas':(LISTAS[x]||[x])[0]}).join(', '))+(c.oferta?' · '+esc(c.oferta):'')+'</span><small>'+esc(c.fecha)+' · '+c.enviados+'/'+c.total+' enviados · '+c.volvieron+' reservaron después'+(c.pendientes?' · <button type="button" class="lnk" data-cx="'+esc(c.id)+'">Anular '+c.pendientes+' pendientes</button>':'')+'</small></div>'}).join(''):'<p class="empty sm">Aún no has creado campañas.</p>')+'</section>'+
+    '<section class="card"><h2>Recuperar desertoras automáticamente</h2><p class="hint">Cada mañana se prepara un mensaje con tu oferta para las clientas que llevan más de '+cfg.desertora_dias+' días sin venir. A cada una solo una vez cada 90 días, y nunca a quien no quiere promociones.</p>'+
+      '<form id="auf2"><label class="chk"><input type="checkbox" name="on"'+(au.activo?' checked':'')+'> Activado</label><label>Oferta<input name="o" maxlength="200" value="'+esc(au.oferta||'')+'"></label>'+
+      '<label>Mensaje (vacío = el de siempre)<textarea name="t" rows="3" maxlength="900" placeholder="'+esc(TPLDEF.recupera)+'">'+esc(au.texto||'')+'</textarea></label><label>Máximo por día<input name="pd" type="number" min="1" max="50" value="'+esc(au.por_dia||15)+'"></label><button class="btn">Guardar</button></form></section>'+
+    '<section class="card"><h2>Tarjeta de sellos y amigas</h2><p class="hint">Cada cita hecha suma un sello. Si una amiga reserva con su enlace y viene a su cita, la clienta suma otro sello. Cada clienta recibe su tarjeta y su enlace por WhatsApp.</p>'+
+      '<form id="fidf"><label class="chk"><input type="checkbox" name="on"'+(fid.activo?' checked':'')+'> Tarjeta activada</label><label>Sellos para el premio<input name="m" type="number" min="3" max="12" value="'+esc(fid.meta)+'"></label>'+
+      '<label>Premio<input name="p" maxlength="120" value="'+esc(fid.premio)+'" placeholder="Ej.: una manicura semipermanente gratis"></label><label class="chk"><input type="checkbox" name="r"'+(fid.referidos?' checked':'')+'> Las amigas que vienen suman un sello</label><button class="btn">Guardar tarjeta</button></form></section>'+
+    '<section class="card"><h2>Listas: cuándo cambia cada clienta</h2><form id="segf" class="row2"><label>Pasa a «Por volver» después de (días sin venir)<input name="r" type="number" min="15" max="120" value="'+esc(cfg.recurrente_dias)+'"></label><label>Pasa a «Desertora» después de (días)<input name="d" type="number" min="30" max="365" value="'+esc(cfg.desertora_dias)+'"></label><button class="btn">Guardar</button></form></section>'+
+    '<section class="card danger"><h2>Calamidad: cancelar citas y avisar</h2><p class="hint">Para enfermedad, urgencia o cierre imprevisto. Cancela todas las citas del rango, prepara un aviso con disculpa para cada clienta y bloquea esas horas en la web.</p>'+
+      '<form id="calf"><div class="row2"><label>Desde<input name="fd" type="date" required value="'+iso(new Date())+'"></label><label>Hora<input name="ft" type="time" value="00:00"></label><label>Hasta<input name="td" type="date" required value="'+iso(new Date())+'"></label><label>Hora<input name="tt" type="time" value="23:59"></label></div>'+
+      '<label>Motivo (sale en el mensaje)<input name="m" maxlength="150" placeholder="un problema de salud" required></label><label>Mensaje (vacío = el de siempre)<textarea name="t" rows="3" maxlength="900" placeholder="'+esc(TPLDEF.aviso)+'"></textarea></label>'+
+      '<label class="chk"><input type="checkbox" name="b" checked> Bloquear esas horas para que nadie reserve</label><button class="btn danger">Ver citas afectadas</button></form></section>');
+  $$('[data-l]',v).forEach(function(b){b.onclick=function(){cseg=b.dataset.l;go('clientas')}});
+  $('#nc').onclick=function(){campForm()};
+  v.onclick=function(e){var b=e.target.closest('[data-cx]');if(b)rpc('adm_campaign',{p_action:'cancel',p:{id:b.dataset.cx}}).then(function(r){toast(r.anulados+' mensajes anulados');vCampanas();badges()}).catch(fail)};
+  $('#auf2').onsubmit=function(e){e.preventDefault();var f=e.target;rpc('adm_content_set',{p_key:'auto.desertoras',p_value:{activo:f.elements.on.checked,oferta:val(f,'o'),texto:f.elements.t.value.trim(),por_dia:+val(f,'pd')||15}}).then(function(){toast('Guardado')}).catch(fail)};
+  $('#fidf').onsubmit=function(e){e.preventDefault();var f=e.target;rpc('adm_content_set',{p_key:'fid.config',p_value:{activo:f.elements.on.checked,meta:Math.max(3,Math.min(12,+val(f,'m')||5)),premio:val(f,'p')||fid.premio,referidos:f.elements.r.checked}}).then(function(){toast('Tarjeta guardada')}).catch(fail)};
+  $('#segf').onsubmit=function(e){e.preventDefault();var f=e.target,r=+val(f,'r'),d=+val(f,'d');if(d<=r){toast('Los días de «Desertora» deben ser más que los de «Por volver».',true);return}
+    rpc('adm_content_set',{p_key:'seg.config',p_value:{recurrente_dias:r,desertora_dias:d}}).then(function(){toast('Listas actualizadas');vCampanas()}).catch(fail)};
+  $('#calf').onsubmit=function(e){e.preventDefault();var f=e.target,p={from_date:val(f,'fd'),from_time:val(f,'ft'),to_date:val(f,'td'),to_time:val(f,'tt'),reason:val(f,'m'),message:f.elements.t.value.trim(),block:f.elements.b.checked};
+    if(!p.reason){toast('Escribe el motivo.',true);return}
+    rpc('adm_calamity',{p_action:'preview',p:p}).then(chk).then(function(r){
+      modal(r.citas.length?'Se cancelarán '+r.citas.length+' cita(s)':'No hay citas en ese rango',(r.citas.length?r.citas.map(function(a){return '<div class="li"><span><b>'+esc(a.fecha.slice(8)+'/'+a.fecha.slice(5,7))+' '+esc(a.hora)+'</b> '+esc(a.nombre)+'</span><small>'+esc(a.servicio)+'</small></div>'}).join('')+'<p class="hint">Cada clienta recibe un aviso con disculpa y el enlace para elegir otra hora. No se puede deshacer.</p>':'<p>'+(p.block?'Solo se bloquearán esas horas en la web.':'No hay nada que cancelar.')+'</p>'),
+        r.citas.length||p.block?function(){return rpc('adm_calamity',{p_action:'run',p:p}).then(chk).then(function(x){toast(x.canceladas+' citas canceladas. Avisos listos en WhatsApp');badges();go('whatsapp')})}:null,r.citas.length?'Cancelar y avisar':'Bloquear horas')}).catch(fail)};
 })}
 
 /* ---------- FORMACIÓN (inscritas) ---------- */
@@ -587,9 +746,17 @@ function newMoney(kind,reload,pre){pre=pre||{};var t=iso(new Date());
       return rpc('adm_money',{p_action:kind,p:p}).then(function(){toast(kind==='pay'?'Ingreso apuntado':'Gasto apuntado');reload()})},'Guardar')}
 
 /* ---------- WHATSAPP ---------- */
+/* Enviar en cadena: un toque por mensaje (WhatsApp no permite envíos masivos desde la app sin la API oficial) */
+function chain(msgs,done){var i=0;if(!msgs.length){toast('No hay mensajes por enviar.');return}
+  function show(){var m=msgs[i];var f=modal('Enviar en cadena · '+(i+1)+' de '+msgs.length,'<p><b>'+esc(m.nombre||m.telefono)+'</b> · '+esc(KINDS[m.tipo]||'Mensaje')+'</p><p class="msgtxt">'+esc(m.texto)+'</p>'+
+      '<div class="acts"><a class="btn wa big" id="chgo" href="'+esc(waLink(m.telefono,m.texto))+'" target="_blank" rel="noopener">Abrir WhatsApp y pasar a la siguiente</a><button type="button" class="btn ghost" id="chskip">Saltar</button></div><p class="hint">Se marca como enviado al abrirlo. Vuelve a esta pestaña después de darle a enviar.</p>');
+    $('#chgo',f).onclick=function(){if(m.id)rpc('adm_wa',{p_action:'mark',p:{id:m.id,status:'manual'}}).catch(function(){});next()};
+    $('#chskip',f).onclick=next}
+  function next(){i++;if(i<msgs.length)setTimeout(show,250);else{$('#modal').hidden=true;toast('¡Listo! Cadena terminada.');if(done)done()}}
+  show()}
 function vWa(){return Promise.all([rpc('adm_wa',{p_action:'list',p:{}}),settings(true)]).then(function(r){var d=r[0],c=r[1].content,tp=c['wa.templates']||{},auto=c['wa.cloud']||{activo:false,plantillas:{}};
   var v=V('<header class="vh"><h1>WhatsApp</h1><p>Mensajes que la agenda prepara sola: confirmaciones, recordatorios, gracias y respuestas al curso.</p></header>'+
-    '<section class="card"><div class="row"><h2>Por enviar ('+d.pendientes.length+')</h2><button type="button" class="btn sm ghost" id="free">+ Mensaje nuevo</button></div>'+
+    '<section class="card"><div class="row"><h2>Por enviar ('+d.pendientes.length+')</h2><span class="acts">'+(d.pendientes.length>1?'<button type="button" class="btn sm wa" id="chain">Enviar en cadena ('+d.pendientes.length+')</button>':'')+'<button type="button" class="btn sm ghost" id="free">+ Mensaje nuevo</button></span></div>'+
       (auto.activo?'<p class="ok">Envío automático activado: los mensajes con plantilla aprobada salen solos cada 5 minutos.</p>':'<p class="hint">Toca «Enviar» y se abre tu WhatsApp con el mensaje escrito; solo tienes que darle a enviar. Cuando actives el envío automático, saldrán solos.</p>')+
       '<div id="pend">'+(d.pendientes.length?d.pendientes.map(function(m){return '<article class="msg"><div class="mh"><strong>'+esc(m.nombre||m.telefono)+'</strong><span>'+esc(KINDS[m.tipo]||'Mensaje')+' · '+esc(m.cuando)+'</span></div><p>'+esc(m.texto)+'</p>'+(m.error?'<p class="warn">Error del envío automático: '+esc(m.error)+'</p>':'')+
         '<div class="acts"><a class="btn sm wa" href="'+esc(waLink(m.telefono,m.texto))+'" target="_blank" rel="noopener" data-sent="'+esc(m.id)+'">Enviar</a><button type="button" class="btn sm ghost" data-skip="'+esc(m.id)+'">Descartar</button></div></article>'}).join(''):'<p class="empty">Todo al día. No hay mensajes pendientes.</p>')+'</div></section>'+
@@ -605,6 +772,7 @@ function vWa(){return Promise.all([rpc('adm_wa',{p_action:'list',p:{}}),settings
     rpc('adm_content_set',{p_key:'wa.templates',p_value:Object.keys(o).length?o:null}).then(function(){toast('Textos guardados');settings(true)}).catch(fail)};
   $('#auf').onsubmit=function(e){e.preventDefault();var f=e.target,pl={};Object.keys(KINDS).forEach(function(k){var n=f.elements['n_'+k].value.trim();if(n)pl[k]={nombre:n,idioma:'es',variables:f.elements['v_'+k].value.split(',').map(function(x){return x.trim().replace(/[{}]/g,'')}).filter(Boolean)}});
     rpc('adm_content_set',{p_key:'wa.cloud',p_value:{activo:f.elements.on.checked,plantillas:pl}}).then(function(){toast('Guardado');settings(true)}).catch(fail)};
+  var chb=$('#chain');if(chb)chb.onclick=function(){var n=new Date(),k=iso(n)+' '+pad(n.getHours())+':'+pad(n.getMinutes());var ya=d.pendientes.filter(function(m){return m.cuando<=k});chain(ya.length?ya:d.pendientes,function(){vWa();badges()})};
   $('#free').onclick=function(){modal('Mensaje nuevo','<label>Teléfono<input name="ph" type="tel" inputmode="tel" placeholder="612 345 678" required></label><label>Mensaje<textarea name="t" rows="4" maxlength="900">Hola, soy Pilar de Catta Nails 29. </textarea></label>',
     function(f){var ph=val(f,'ph').replace(/[^0-9+]/g,'');if(/^[67]\d{8}$/.test(ph))ph='34'+ph;if(ph.replace(/\D/g,'').length<9){toast('Revisa el teléfono.',true);return false}window.open(waLink(ph,f.elements.t.value),'_blank','noopener')},'Abrir WhatsApp')};
 })}

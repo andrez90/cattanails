@@ -5,3 +5,4 @@
 /cita       /reservar  301
 /unas       /unas-alcantarilla  301
 /servicios  /unas-alcantarilla  301
+/r/:code    /reservar?ref=:code  302

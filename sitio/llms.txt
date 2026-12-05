@@ -1,0 +1,16 @@
+# Catta Nails 29
+
+> Salón de uñas y escuela de formación de Pilar Navarrete en Alcantarilla (Región de Murcia, España). Técnicas: Base Rubber, Soft Gel, Dual Form, semipermanente, pedicura y nail art a mano alzada. Reserva de citas en línea.
+
+## Salón
+- [Inicio y reserva](https://cattanails.netlify.app/): técnicas, galería de trabajos reales y próximas horas libres.
+- [Reservar cita](https://cattanails.netlify.app/reservar): horas libres en tiempo real; la cita se puede cancelar en línea hasta 4 horas antes.
+- [Servicios y duraciones](https://cattanails.netlify.app/unas-alcantarilla): manos semipermanente (1 h 30), manos con Base Rubber o builder (1 h 30), extensiones Soft Gel o Dual Form (desde 2 h 30), pies (1 h). Precio según diseño, al consultar.
+
+## Formación
+- [Cursos](https://cattanails.netlify.app/formacion): «Inicio en el mundo de las uñas» (desde cero) y «Perfeccionamiento: Gel, Builder Gel, Polygel y Acrílico». Presenciales en Alcantarilla, con certificado.
+
+## Datos
+- Horario: lunes a viernes, 9:00 a 14:00 y 16:00 a 20:00.
+- Formadora: Pilar Navarrete, Master Aplicador y Future Instructor.
+- Instagram: https://www.instagram.com/catta_nails29/

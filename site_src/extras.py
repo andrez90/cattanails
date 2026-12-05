@@ -14,21 +14,64 @@ DOMX = os.environ.get('SITE_DOMAIN', 'https://cattanails.netlify.app').rstrip('/
 W(os.path.join(SITE, 'sitemap.xml'), '''
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>__DOMINIO__/</loc><lastmod>2026-11-01</lastmod><priority>1.0</priority></url>
-  <url><loc>__DOMINIO__/reservar</loc><lastmod>2026-11-01</lastmod><priority>0.9</priority></url>
-  <url><loc>__DOMINIO__/formacion</loc><lastmod>2026-11-01</lastmod><priority>0.9</priority></url>
-  <url><loc>__DOMINIO__/unas-alcantarilla</loc><lastmod>2026-11-01</lastmod><priority>0.8</priority></url>
-  <url><loc>__DOMINIO__/aviso-legal-privacidad</loc><lastmod>2026-11-01</lastmod><priority>0.3</priority></url>
+  <url><loc>__DOMINIO__/</loc><lastmod>2026-12-05</lastmod><priority>1.0</priority></url>
+  <url><loc>__DOMINIO__/reservar</loc><lastmod>2026-12-05</lastmod><priority>0.9</priority></url>
+  <url><loc>__DOMINIO__/formacion</loc><lastmod>2026-12-05</lastmod><priority>0.9</priority></url>
+  <url><loc>__DOMINIO__/unas-alcantarilla</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
+  <url><loc>__DOMINIO__/aviso-legal-privacidad</loc><lastmod>2026-12-05</lastmod><priority>0.3</priority></url>
 </urlset>
 ''')
 W(os.path.join(SITE, 'robots.txt'), '''
 User-agent: *
 Allow: /
 Disallow: /admin
+Disallow: /mi-cita
+Disallow: /reserva-enviada
+Disallow: /gracias
+Disallow: /tarjeta
+Disallow: /r/
+
+# Buscadores con IA: permitidos para que puedan recomendar el salón y los cursos
+User-agent: GPTBot
+Allow: /
+Disallow: /admin
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin
 
 Sitemap: __DOMINIO__/sitemap.xml
 ''')
-for _f in ('sitemap.xml', 'robots.txt'):
+W(os.path.join(SITE, 'llms.txt'), '''
+# Catta Nails 29
+
+> Salón de uñas y escuela de formación de Pilar Navarrete en Alcantarilla (Región de Murcia, España). Técnicas: Base Rubber, Soft Gel, Dual Form, semipermanente, pedicura y nail art a mano alzada. Reserva de citas en línea.
+
+## Salón
+- [Inicio y reserva](__DOMINIO__/): técnicas, galería de trabajos reales y próximas horas libres.
+- [Reservar cita](__DOMINIO__/reservar): horas libres en tiempo real; la cita se puede cancelar en línea hasta 4 horas antes.
+- [Servicios y duraciones](__DOMINIO__/unas-alcantarilla): manos semipermanente (1 h 30), manos con Base Rubber o builder (1 h 30), extensiones Soft Gel o Dual Form (desde 2 h 30), pies (1 h). Precio según diseño, al consultar.
+
+## Formación
+- [Cursos](__DOMINIO__/formacion): «Inicio en el mundo de las uñas» (desde cero) y «Perfeccionamiento: Gel, Builder Gel, Polygel y Acrílico». Presenciales en Alcantarilla, con certificado.
+
+## Datos
+- Horario: lunes a viernes, 9:00 a 14:00 y 16:00 a 20:00.
+- Formadora: Pilar Navarrete, Master Aplicador y Future Instructor.
+- Instagram: https://www.instagram.com/catta_nails29/
+''')
+for _f in ('sitemap.xml', 'robots.txt', 'llms.txt'):
     _p = os.path.join(SITE, _f); _t = open(_p, encoding='utf-8').read().replace('__DOMINIO__', DOMX); open(_p, 'w', encoding='utf-8').write(_t)
 W(os.path.join(SITE, 'site.webmanifest'), '''
 {"name":"Catta Nails 29","short_name":"Catta Nails","lang":"es-ES","start_url":"/","display":"standalone","background_color":"#fff8f6","theme_color":"#560d2b",
@@ -43,7 +86,7 @@ W(os.path.join(SITE, '_headers'), '''
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   Cross-Origin-Opener-Policy: same-origin
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://sleckhpzbqbwlvqevtbc.supabase.co; connect-src 'self' https://sleckhpzbqbwlvqevtbc.supabase.co; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://sleckhpzbqbwlvqevtbc.supabase.co; media-src 'self'; connect-src 'self' https://sleckhpzbqbwlvqevtbc.supabase.co; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
 
 /admin
   Cache-Control: no-store
@@ -53,6 +96,9 @@ W(os.path.join(SITE, '_headers'), '''
   Cache-Control: no-cache
 
 /img/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/vid/*
   Cache-Control: public, max-age=31536000, immutable
 
 /styles.css
@@ -69,6 +115,7 @@ W(os.path.join(SITE, '_redirects'), '''
 /cita       /reservar  301
 /unas       /unas-alcantarilla  301
 /servicios  /unas-alcantarilla  301
+/r/:code    /reservar?ref=:code  302
 ''')
 W(os.path.join(DOCS, 'set-domain.sh'), '''
 #!/usr/bin/env bash
@@ -225,8 +272,17 @@ Concepto: salón artesanal cálido con una pestaña aparte para la formación. D
 
 Paleta (inspirada en los rojos de las fotos): cereza #b3123f, rosa #ff9db8, marfil #fff8f6, rosa intenso #d63c72; hero y secciones oscuras de #16060d a #560d2b. Paleta anterior: vino #5b2236, rosa empolvado #e8b9a6, crema #faf3ee, cobre #a8664f; sección oscura vino #2c0f1b a #5a2a3a. Modo claro y oscuro.
 Tipografía: Cormorant Garamond (titulares, cursiva para el énfasis), Marcellus (marca), DM Sans (texto y formularios).
-Movimiento con función: escena fija de trabajos que avanza con el scroll (tarjetas 3D y la última se abre con la oferta), brillo lento en la marca, barra de progreso, aparición suave solo de lo que está bajo el pliegue. Solo transform y opacity; respeta "reducir movimiento" (la escena pasa a una tira simple). El título, el texto y los botones no esperan a ninguna animación.
-Conversión: un botón principal por pantalla; barra fija inferior en móvil (Reservar / Ver curso, o Solicitar plaza / Instagram); formulario corto en 2 pasos con etiquetas visibles, errores junto al campo y respaldo por Instagram si el envío falla.
+Movimiento con función: palabras del titular que suben (solo transform, el texto se ve desde el primer pintado), marca CATTA letra a letra, sello giratorio «Reserva tu hora», aurora lenta en el fondo, cinta de técnicas, polaroids, tarjetas flotantes en la banda de formación y aparición suave bajo el pliegue. Respeta «reducir movimiento». El vídeo de Soft Gel (331 KB) solo se descarga al tocarlo.
+Conversión: un botón principal por pantalla; las próximas horas libres salen en el hero como botones que abren la reserva con servicio, día y hora ya marcados; cada técnica y cada foto de la galería lleva a la reserva con el servicio y el diseño anotados; barra fija inferior en móvil.
+
+## Versión 3 (diciembre 2026)
+- Fotos: todas reales, del Drive de Pilar (carpetas BASE = Base Rubber, Soft = Soft Gel, Dual = Dual Form, Clases = formaciones; sueltas = hero y perfil). WebP de 9 a 63 KB; portada 30 KB.
+- Hero: estudio partido. Titular de 6 palabras, frase de 10, Reservar + WhatsApp y próximas horas libres. Foto en arco a la derecha con el sello.
+- Firma: la sección «Más allá del french de siempre» con las tres técnicas (Base Rubber, Soft Gel, Dual Form), cada una con su collage de fotos, para quién es y su botón de reserva; debajo, cuatro pruebas de profesionalidad reales (certificados Master Aplicador y Future Instructor, preparación de la uña natural, puntualidad, próxima cita reservada).
+- Galería filtrable por técnica. Formación con los dos cursos reales (Inicio en el mundo de las uñas y Perfeccionamiento en Gel, Builder Gel, Polygel y Acrílico), fotos de clases y muro de graduadas.
+- Sin antetítulos en mayúsculas, sin textos unidos con puntos medios, sin emojis como iconos.
+- Huella: titulares al margen y anclados abajo · cuerpo en dos columnas asimétricas · divisores con línea fina y cambio de fondo · botón sólido + enlace subrayado · imagen recortada a la rejilla en arco · revelado con palabras que suben.
+
 No se inventó: reseñas, cifras, precios, temario ni fechas.
 ''')
 W(os.path.join(DOCS, 'README.md'), '''
@@ -386,8 +442,42 @@ Nueva clienta · Cita reservada · Toca mantenimiento · Interesada en curso · 
 - Cuando quieran que todo salga solo (bot que reserva en el chat y avisos sin tocar nada), ver `WHATSAPP.md` (API oficial).
 ''')
 
+W(os.path.join(DOCS, 'FIDELIDAD-Y-CAMPANAS.md'), '''
+# Listas, campañas, tarjeta de sellos y calamidad (panel → Clientas y Campañas)
+
+## Listas de clientas (se calculan solas)
+- **Recurrentes:** 2 visitas o más y siguen viniendo.
+- **Nuevas:** una visita, o su primera cita ya reservada.
+- **Por volver:** no tienen cita y su última visita fue hace más de 40 días.
+- **Desertoras:** sin cita y más de 75 días sin venir.
+- **Sin visitas:** reservaron pero nunca vinieron.
+Los días se cambian en Campañas → «Listas: cuándo cambia cada clienta».
+
+## Campañas
+Campañas → «Nueva campaña»: eliges listas, oferta, fecha límite y mensaje (hay modelos: mes especial, día especial, te echo de menos, trae a una amiga). Se prepara un mensaje personalizado por clienta en WhatsApp → «Por enviar». Con «Enviar en cadena» se mandan uno tras otro con un toque cada uno. Cada campaña muestra cuántos se enviaron y cuántas reservaron después.
+Todos los mensajes promocionales terminan con «Si prefieres no recibir promociones, respóndeme BAJA». Si alguien responde BAJA, en su ficha → Tarjeta → quitar «Acepta recibir promociones».
+
+## Recuperar desertoras automáticamente
+Campañas → activar. Cada día a las 10:00 (hora de España) se prepara el mensaje con la oferta para las desertoras (máx. 15 al día, una vez cada 90 días por clienta).
+
+## Tarjeta de sellos
+- Cada cita marcada como «Hecha» suma un sello y la clienta recibe su mensaje con el enlace a su tarjeta virtual (`/tarjeta`).
+- Al llegar a la meta (5 por defecto) recibe el aviso del premio. Pilar lo canjea en la ficha → Tarjeta → «Canjear premio».
+- Cada clienta tiene su enlace para amigas (`/r/CODIGO`). Si una amiga nueva reserva con ese enlace y **viene a su cita**, la clienta suma un sello (cuenta al asistir para evitar reservas falsas).
+- Premio, meta y si las amigas cuentan se cambian en Campañas → «Tarjeta de sellos y amigas». Hay que escribir el premio real.
+
+## Calamidad
+Campañas → «Calamidad»: eliges rango y motivo → ves las citas afectadas → «Cancelar y avisar». Se cancelan, cada clienta recibe un aviso con disculpa y enlace para elegir otra hora, y esas horas quedan bloqueadas en la web.
+
+## Recordatorios
+Ya existían: cada cita prepara su recordatorio 24 h antes. En Inicio → «Mañana: confirma asistencia» → «Recordar a todas en cadena».
+
+## Envío automático de verdad
+Sin la API oficial de WhatsApp, cada mensaje se envía con un toque (WhatsApp no permite envíos masivos desde la app). Con la API (docs/WHATSAPP.md) salen solos: las promociones necesitan plantillas de **marketing** aprobadas por Meta y tienen coste por mensaje.
+''')
+
 import shutil as _sh
-_sh.copytree(os.path.join(ROOT, 'admin'), os.path.join(DOCS, 'supabase'))
+_sh.copytree(os.path.join(ROOT, 'supabase' if os.path.isdir(os.path.join(ROOT, 'supabase')) else 'admin'), os.path.join(DOCS, 'supabase'))
 
 # ---------- zip ----------
 zp = os.path.join(ROOT, 'out', 'catta-nails-paquete.zip')

@@ -147,3 +147,21 @@ fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px 14px}le
 
 fieldset.next{display:grid;gap:10px;padding:12px;border:1px solid var(--line);border-radius:14px}
 .li.conf .acts{flex:none}
+/* listas, tarjeta de sellos, campañas y calamidad */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:13.5px;font-weight:600;color:var(--fg)}
+.chips button b{margin-left:4px;color:var(--muted);font-weight:700}
+.chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}.chips button[aria-pressed="true"] b{color:#fff}
+.tools2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.dots{display:inline-flex;gap:5px}.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--accent);background:transparent}.dots i.on{background:var(--accent)}
+.card-fid{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:13px;color:var(--muted)}.card-fid b{color:var(--fg)}
+.card-fid.big .dots i{width:26px;height:26px}
+.tag.seg-recurrente{background:var(--okbg);color:var(--ok)!important}.tag.seg-desertora{background:var(--badbg);color:var(--bad)!important}.tag.seg-por_volver{background:#fff1d6;color:#8a5a00!important}
+.presets{display:flex;flex-wrap:wrap;gap:6px}
+.chips2{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:6px 16px}.chips2 legend{font-size:13px;font-weight:600;padding:0 4px}.chips2 label{display:flex;gap:6px;align-items:center;font-size:14px}
+.card.danger{border-color:var(--bad)}.btn.danger{background:var(--bad);border-color:var(--bad);color:#fff}
+.msgtxt{white-space:pre-wrap;background:var(--soft);border-radius:12px;padding:12px;font-size:14px;margin:0}
+.btn.big{min-height:48px;font-size:15px}
+.kpi.lk{text-align:left;cursor:pointer;font:inherit;color:inherit}.kpi.lk:hover{border-color:var(--accent)}
+.li.camp small{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+h4{margin:6px 0 0;font-size:14px}

@@ -1,7 +1,7 @@
 /* ---------- DEMO (solo en la vista previa): imita la base de datos de Catta Nails en el navegador ----------
    Sitio y panel comparten estos datos (localStorage). Los registros de ejemplo llevan "Ejemplo" en el nombre. */
 (function(){
-var KEY='catta-demo-v3';
+var KEY='catta-demo-v4';
 var DAYS=['sun','mon','tue','wed','thu','fri','sat'];
 function pad(n){return (n<10?'0':'')+n}
 function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
@@ -12,7 +12,7 @@ function uid(){return 'd'+Date.now().toString(36)+rnd(5)}
 function addDays(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n)}
 function norm(p){var d=String(p||'').replace(/[^0-9+]/g,'');if(/^[67]\d{8}$/.test(d))return '+34'+d;if(/^\+?\d{9,15}$/.test(d))return d.charAt(0)==='+'?d:'+'+d;return null}
 function seed(){
-  var t=new Date(),s={v:3,
+  var t=new Date(),s={v:4,
     settings:{timezone:'Europe/Madrid',booking_enabled:true,min_notice_minutes:120,max_advance_days:60,slot_step_minutes:30,cancel_limit_hours:4,wa_number:'34602447102',
       working_hours:{mon:[['09:00','14:00'],['16:00','20:00']],tue:[['09:00','14:00'],['16:00','20:00']],wed:[['09:00','14:00'],['16:00','20:00']],thu:[['09:00','14:00'],['16:00','20:00']],fri:[['09:00','14:00'],['16:00','20:00']],sat:[['10:00','14:00']],sun:[]}},
     services:[{id:'s1',name:'Manos semipermanente',duration_min:90,buffer_min:0,price:0,active:true,sort:1},{id:'s2',name:'Manos con refuerzo (rubber o builder)',duration_min:90,buffer_min:0,price:0,active:true,sort:2},
@@ -20,7 +20,8 @@ function seed(){
     customers:[],appts:[],timeoff:[],leads:[],pays:[],exps:[],content:{},outbox:[],admins:['demo@cattanails']};
   function cust(n,p){var c={id:uid(),full_name:n,phone:p,notes:'',no_show_count:0};s.customers.push(c);return c}
   function ap(c,sv,dayOff,time,st,price){var d=addDays(t,dayOff);var a={id:uid(),customer_id:c.id,service_id:sv.id,service_name:sv.name,date:iso(d),start:mins(time),end:mins(time)+sv.duration_min,status:st,source:dayOff%2?'web':'manual',price:price,code:'CN-'+rnd(4),tok:rnd(24),note:''};s.appts.push(a);return a}
-  var c1=cust('Ejemplo · Laura','+34611000001'),c2=cust('Ejemplo · Marta','+34611000002'),c3=cust('Ejemplo · Sara','+34611000003');
+  var c1=cust('Ejemplo · Laura','+34611000001'),c2=cust('Ejemplo · Marta','+34611000002'),c3=cust('Ejemplo · Sara','+34611000003'),c4=cust('Ejemplo · Rocío','+34611000004'),c5=cust('Ejemplo · Elena','+34611000005');
+  ap(c4,s.services[0],-95,'10:00','completada',20);ap(c4,s.services[0],-125,'10:00','completada',20);ap(c5,s.services[1],-50,'16:00','completada',35);ap(c2,s.services[0],-33,'16:00','completada',20);
   var a1=ap(c1,s.services[1],-6,'10:00','completada',35);s.pays.push({id:uid(),appointment_id:a1.id,category:'salon',amount:35,method:'bizum',concept:'Manos con refuerzo (rubber o builder)',date:a1.date});
   var a2=ap(c2,s.services[0],-3,'16:00','completada',20);s.pays.push({id:uid(),appointment_id:a2.id,category:'salon',amount:20,method:'efectivo',concept:'Manos semipermanente',date:a2.date});
   ap(c3,s.services[2],-2,'11:00','no_show',25);
@@ -30,11 +31,12 @@ function seed(){
   s.leads.push({id:uid(),kind:'curso',name:'Ejemplo · Carla',phone:'+34611000011',instagram:'@ejemplo.carla',answers:{objetivo:'Es un hobby',experiencia:'Ya hago uñas por mi cuenta',inicio:'Solo me estoy informando',presencial:'Vivo lejos, pero me organizo',inversion:'Depende del precio'},score:30,status:'contactado',notes:'Le escribí el lunes.',created_at:new Date(t-3*864e5).toISOString()});
   s.leads.push({id:uid(),kind:'lista',name:'Ejemplo · Nuria',contact:'@ejemplo.nuria',answers:{},score:0,status:'nuevo',notes:'',created_at:new Date(t-2*864e5).toISOString()});
   s.outbox.push({id:uid(),kind:'curso',to_phone:'+34611000010',to_name:'Ejemplo · Andrea',body:'Hola Andrea, soy Pilar de Catta Nails 29. Recibí tu solicitud para el curso de uñas. Te escribo para contarte fechas, duración y precio. ¿Cuándo te viene bien hablar?',send_at:new Date(t-864e5).toISOString(),status:'pendiente'});
+  s.loy=s.appts.filter(function(a){return a.status==='completada'}).map(function(a){return {c:a.customer_id,k:'visita',p:1,a:a.id,d:a.date}});
   return s}
-function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===3)return s}catch(e){}var x=seed();save(x);return x}
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===4)return s}catch(e){}var x=seed();save(x);return x}
 var MEM=null;
 function save(s){MEM=s;try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
-function st(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===3){MEM=s;return s}}catch(e){}if(MEM)return MEM;MEM=seed();save(MEM);return MEM}
+function st(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===4){MEM=s;return s}}catch(e){}if(MEM)return MEM;MEM=seed();save(MEM);return MEM}
 function svc(s,id){for(var i=0;i<s.services.length;i++)if(s.services[i].id===id)return s.services[i]}
 function cus(s,id){for(var i=0;i<s.customers.length;i++)if(s.customers[i].id===id)return s.customers[i]}
 function busy(s,date,a,b,skip){return s.appts.some(function(x){return x.id!==skip&&(x.status==='confirmada'||x.status==='pendiente')&&x.date===date&&a<x.end&&b>x.start})}
@@ -130,6 +132,57 @@ var F={
       enviados:s.outbox.filter(function(m){return m.status==='enviado'||m.status==='manual'}).slice(-40).reverse().map(function(m){return {tipo:m.kind,nombre:m.to_name,estado:m.status,cuando:m.sent_at?f(m.sent_at):''}}),
       auto:s.content['wa.cloud']||{activo:false}}}
 };
+
+/* ---- fidelidad, listas, campañas y calamidad (demo) ---- */
+var TPL2={sello:'Gracias por venir, {nombre} 💖 Sumaste un sello en tu tarjeta Catta: llevas {sellos} de {meta} y al completarla te llevas {premio}. Mírala aquí: {tarjeta}',
+  premio:'¡{nombre}, completaste tu tarjeta Catta! 🎉 Te has ganado {premio}. Díselo a Pilar en tu próxima cita.',referido:'Hola {nombre}, {amiga} vino al salón con tu enlace. ¡Sumaste un sello! Llevas {sellos} de {meta}. Tu tarjeta: {tarjeta}',
+  tarjeta:'Hola {nombre}, esta es tu tarjeta Catta: {tarjeta} Cada cita suma un sello y al llegar a {meta} te llevas {premio}. Si una amiga reserva con tu enlace {ref} y viene, sumas otro sello.',
+  canje:'Hola {nombre}, ya disfrutaste tu premio de la tarjeta Catta. ¡Empiezas una nueva!',
+  aviso:'Hola {nombre}, soy Pilar de Catta Nails 29. Lo siento mucho: por {motivo} no puedo atenderte en tu cita de {servicio} del {fecha} a las {hora}. Elige otra hora aquí: {web}/reservar'};
+Object.keys(TPL2).forEach(function(k){TPL[k]=TPL2[k]});
+function fid(s){var d={activo:true,meta:5,premio:'un detalle de Pilar en tu próxima cita',referidos:true},c=s.content['fid.config']||{};Object.keys(c).forEach(function(k){d[k]=c[k]});return d}
+function segc(s){var d={recurrente_dias:40,desertora_dias:75},c=s.content['seg.config']||{};Object.keys(c).forEach(function(k){d[k]=c[k]});return d}
+function codes(s,c){if(!c.ref){c.ref=(c.full_name.replace(/^Ejemplo · /,'').split(' ')[0].normalize('NFD').replace(/[^A-Za-z]/g,'').toUpperCase().slice(0,6)||'CATTA')+(100+Math.floor(Math.random()*900));c.tok=Array.from({length:32},function(){return '0123456789abcdef'[Math.floor(Math.random()*16)]}).join('')}s.loy=s.loy||[];return c}
+function stamps(s,id){return (s.loy||[]).filter(function(l){return l.c===id}).reduce(function(x,l){return x+l.p},0)}
+function seg(s,c){var as=s.appts.filter(function(a){return a.customer_id===c.id}),done=as.filter(function(a){return a.status==='completada'}),nx=as.some(function(a){return a.status==='confirmada'&&apptDate(a)>new Date()}),g=segc(s);
+  if(!done.length)return nx?'nueva':'sin_visitas';if(nx)return done.length>=2?'recurrente':'nueva';var u=Math.max.apply(null,done.map(apptDate)),dd=(Date.now()-u)/864e5;
+  if(dd>g.desertora_dias)return 'desertora';if(dd>g.recurrente_dias)return 'por_volver';return done.length>=2?'recurrente':'nueva'}
+function cvars(s,c){codes(s,c);var f=fid(s),w=(s.content['site.url']||location.origin);return {nombre:c.full_name.replace(/^Ejemplo · /,'').split(' ')[0],web:w,tarjeta:w+'/tarjeta#t='+c.tok,ref:w+'/r/'+c.ref,sellos:String(stamps(s,c.id)),meta:String(f.meta),premio:f.premio}}
+function qmsg(s,kind,c,v,body,camp){s.outbox.push({id:uid(),kind:kind,to_phone:c.phone,to_name:c.full_name,body:body||tpl(s,kind,v),send_at:new Date().toISOString(),status:'pendiente',campaign:camp||null,cid:c.id})}
+function fillv(t,v){Object.keys(v).forEach(function(k){t=t.split('{'+k+'}').join(v[k]==null?'':v[k])});return t}
+function onDone(s,a){var f=fid(s);if(!f.activo)return;s.loy=s.loy||[];if(s.loy.some(function(l){return l.a===a.id}))return;var c=cus(s,a.customer_id);
+  s.loy.push({c:c.id,k:'visita',p:1,a:a.id,d:iso(new Date())});var v=cvars(s,c);qmsg(s,+v.sellos>=f.meta?'premio':'sello',c,v);
+  if(c.refby&&f.referidos&&!s.loy.some(function(l){return l.k==='referido'&&l.r===c.id})){var r=cus(s,c.refby);if(r){s.loy.push({c:r.id,k:'referido',p:1,r:c.id,n:'Referida: '+c.full_name,d:iso(new Date())});var v2=cvars(s,r);v2.amiga=v.nombre;qmsg(s,+v2.sellos>=f.meta?'premio':'referido',r,v2)}}}
+var _set=F.adm_set_status;F.adm_set_status=function(b){var r=_set(b);if(b.p_status==='completada'){var s=st(),a=s.appts.filter(function(x){return x.id===b.p_id})[0];if(a){onDone(s,a);save(s)}}return r};
+var _book=F.catta_book;F.catta_book=function(b){var r=_book(b);if(r.ok){var s=st(),ph=norm(b.p.phone),c=s.customers.filter(function(x){return x.phone===ph})[0];codes(s,c);
+  if(b.p.ref){var rr=s.customers.filter(function(x){codes(s,x);return x.ref===String(b.p.ref).toUpperCase()&&x.id!==c.id})[0];if(rr&&!c.refby)c.refby=rr.id}save(s);r.card=(s.content['site.url']||location.origin)+'/tarjeta#t='+c.tok}return r};
+F.catta_card=function(b){var s=st(),c=s.customers.filter(function(x){codes(s,x);return x.tok===b.p_token})[0];save(s);if(!c)return {ok:false,error:'not_found'};var f=fid(s),w=(s.content['site.url']||location.origin);
+  return {ok:true,activo:f.activo,nombre:c.full_name.replace(/^Ejemplo · /,'').split(' ')[0],sellos:stamps(s,c.id),meta:f.meta,premio:f.premio,referidos:f.referidos,codigo:c.ref,enlace:w+'/r/'+c.ref,
+    visitas:s.loy.filter(function(l){return l.c===c.id&&l.k==='visita'}).length,amigas:s.loy.filter(function(l){return l.c===c.id&&l.k==='referido'}).length,canjes:0,proxima:null}};
+var _cus=F.adm_customers;F.adm_customers=function(b){var s=st(),w=(s.content['site.url']||location.origin);var L=_cus(b).map(function(x){var c=cus(s,x.id);codes(s,c);x.lista=seg(s,c);x.sellos=stamps(s,c.id);x.codigo=c.ref;x.tarjeta=w+'/tarjeta#t='+c.tok;x.ref=w+'/r/'+c.ref;x.sin_promos=!!c.optout;
+  x.referida_por=c.refby?(cus(s,c.refby)||{}).full_name:null;x.amigas=s.loy.filter(function(l){return l.c===c.id&&l.k==='referido'}).length;return x});save(s);return b.p_seg?L.filter(function(x){return x.lista===b.p_seg}):L};
+F.adm_segments=function(){var s=st(),L={},f=fid(s);s.customers.forEach(function(c){var k=seg(s,c);L[k]=(L[k]||0)+1});var a={activo:false,oferta:'un 10 % de descuento en tu próxima cita',por_dia:15},ac=s.content['auto.desertoras']||{};Object.keys(ac).forEach(function(k){a[k]=ac[k]});
+  return {cfg:segc(s),fid:f,auto:a,listas:L,sin_promos:s.customers.filter(function(c){return c.optout}).length,premios_listos:s.customers.filter(function(c){return stamps(s,c.id)>=f.meta}).length}};
+F.adm_loyalty=function(b){var s=st(),p=b.p||{},c=cus(s,p.customer_id),f=fid(s);if(!c)return {ok:false,error:'not_found'};s.loy=s.loy||[];
+  if(b.p_action==='ajuste')s.loy.push({c:c.id,k:'ajuste',p:Math.max(-5,Math.min(5,+p.points||1)),n:p.note||'Ajuste manual',d:iso(new Date())});
+  if(b.p_action==='canje'){if(stamps(s,c.id)<f.meta)return {ok:false,error:'faltan_sellos'};s.loy.push({c:c.id,k:'canje',p:-f.meta,n:f.premio,d:iso(new Date())});qmsg(s,'canje',c,cvars(s,c))}
+  if(b.p_action==='enviar')qmsg(s,'tarjeta',c,cvars(s,c));if(b.p_action==='promos')c.optout=!p.on;save(s);
+  return {ok:true,sellos:stamps(s,c.id),historial:s.loy.filter(function(l){return l.c===c.id}).slice().reverse().map(function(l){return {tipo:l.k,puntos:l.p,nota:l.n||'',fecha:l.d}})}};
+F.adm_campaign=function(b){var s=st(),p=b.p||{};s.camps=s.camps||[];var sg=p.segments||[];
+  var pick=s.customers.filter(function(c){return !c.optout&&(sg.indexOf('todas')>=0||sg.indexOf(seg(s,c))>=0)});
+  if(b.p_action==='preview')return {ok:true,total:pick.length,muestra:pick.slice(0,8).map(function(c){return c.full_name})};
+  if(b.p_action==='create'){if(String(p.body||'').trim().length<10||!sg.length)return {ok:false,error:'bad_input'};var id=uid(),h=p.valid_until?p.valid_until.slice(8)+'/'+p.valid_until.slice(5,7):'';
+    pick.forEach(function(c){var v=cvars(s,c);v.oferta=p.offer||'';v.hasta=h;var t=fillv(p.body,v);if(!/BAJA/i.test(t))t+='\n\nSi prefieres no recibir promociones, respóndeme BAJA.';qmsg(s,'campana',c,v,t,id)});
+    s.camps.unshift({id:id,nombre:p.name||'Campaña',listas:sg,oferta:p.offer||'',hasta:p.valid_until||null,total:pick.length,fecha:iso(new Date())});save(s);return {ok:true,id:id,total:pick.length}}
+  if(b.p_action==='cancel'){var n=0;s.outbox.forEach(function(m){if(m.campaign===p.id&&m.status==='pendiente'){m.status='anulado';n++}});save(s);return {ok:true,anulados:n}}
+  return {ok:true,campanas:s.camps.map(function(c){var ms=s.outbox.filter(function(m){return m.campaign===c.id});return {id:c.id,nombre:c.nombre,listas:c.listas,oferta:c.oferta,hasta:c.hasta,tipo:'manual',total:c.total,
+    enviados:ms.filter(function(m){return m.status==='manual'||m.status==='enviado'}).length,pendientes:ms.filter(function(m){return m.status==='pendiente'}).length,volvieron:0,fecha:c.fecha}})}};
+F.adm_calamity=function(b){var s=st(),p=b.p||{},f=p.from_date+' '+(p.from_time||'00:00'),t=p.to_date+' '+(p.to_time||'23:59');if(!(t>f))return {ok:false,error:'bad_input'};
+  var hit=s.appts.filter(function(a){return a.status==='confirmada'&&(a.date+' '+hm(a.start))<t&&(a.date+' '+hm(a.end))>f});
+  if(b.p_action!=='run')return {ok:true,citas:hit.map(function(a){return {id:a.id,nombre:cus(s,a.customer_id).full_name,servicio:a.service_name,fecha:a.date,hora:hm(a.start)}})};
+  hit.forEach(function(a){a.status='cancelada';s.outbox.forEach(function(m){if(m.appointment_id===a.id&&m.status==='pendiente')m.status='anulado'});var c=cus(s,a.customer_id),v=cvars(s,c),d=a.date.split('-');
+    v.servicio=a.service_name;v.fecha=d[2]+'/'+d[1];v.hora=hm(a.start);v.motivo=p.reason||'un imprevisto';qmsg(s,'aviso',c,v,p.message?fillv(p.message,v):null)});
+  if(p.block!==false)s.timeoff.push({id:uid(),from:f,to:t,reason:'Calamidad: '+(p.reason||'')});save(s);return {ok:true,canceladas:hit.length}};
 window.__demoRpc=function(name,body){return new Promise(function(res,rej){setTimeout(function(){if(!F[name])return rej(new Error('demo: '+name));try{res(F[name](body||{}))}catch(e){rej(e)}},200)})};
 window.__demoReset=function(){try{localStorage.removeItem(KEY)}catch(e){}MEM=null};
 document.addEventListener('DOMContentLoaded',function(){

@@ -48,6 +48,7 @@ PAGES = {  # clave: (url dist, archivo art, archivo dist)
     'bookok': ('/reserva-enviada', 'reserva-enviada.html', 'reserva-enviada.html'),
     'manage': ('/mi-cita', 'mi-cita.html', 'mi-cita.html'),
     'admin': ('/admin', 'admin.html', 'admin.html'),
+    'card': ('/tarjeta', 'tarjeta.html', 'tarjeta.html'),
 }
 
 def lens(title, desc):
@@ -81,7 +82,7 @@ def make(mode):
              f'<meta property="og:image" content="{DOM}/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">',
              '<meta name="twitter:card" content="summary_large_image">',
              f'<meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{desc}"><meta name="twitter:image" content="{DOM}/img/og.jpg">',
-             f'<meta name="img-base" content="{IMGP}"><meta name="formacion-url" content="{L("form")}"><meta name="ga-id" content=""><meta name="sb-url" content="{SB_URL}"><meta name="sb-key" content="{SB_KEY}">']
+             f'<meta name="img-base" content="{IMGP}"><meta name="formacion-url" content="{L("form")}"><meta name="ga-id" content=""><meta name="sb-url" content="{SB_URL}"><meta name="sb-key" content="{SB_KEY}"><meta name="book-url" content="{L("book")}">']
         if not art:
             h += ['<link rel="icon" href="/favicon.svg" type="image/svg+xml">', '<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">',
                   '<link rel="manifest" href="/site.webmanifest">']
@@ -127,13 +128,15 @@ def make(mode):
 
     def footer():
         return f'''<div class="wrap"><footer class="foot">
-<div class="fgrid"><div><a class="logo" href="{L('home')}">CATTA<small>NAILS 29</small></a><p style="color:var(--muted);margin:10px 0 0;max-width:34ch;font-size:14px">Uñas hechas a mano y formación de manicura en Alcantarilla, Murcia.</p></div>
+<div class="fgrid"><div><a class="logo" href="{L('home')}">CATTA<small>NAILS 29</small></a><p style="color:var(--muted);margin:10px 0 0;max-width:34ch;font-size:14px">Base Rubber, Soft Gel, Dual Form y cursos de uñas en Alcantarilla, Murcia.</p></div>
 <nav class="flinks" aria-label="Pie de página"><a href="{L('home')}">Salón</a><a href="{L('form')}">Formación</a><a href="{L('book')}">Reservar cita</a><a href="{L('svc')}">Uñas en Alcantarilla</a><a href="{IG}" target="_blank" rel="noopener">Instagram</a><a href="{L('legal')}">Aviso legal y privacidad</a><a href="{L('legal')}#cookies">Cookies</a><a href="{L('admin')}" rel="nofollow">Acceso Pilar</a></nav></div>
-<small>© <span data-year>2026</span> Catta Nails 29 · Alcantarilla, Murcia (España)</small></footer></div>
+<small>© <span data-year>2026</span> Catta Nails 29, Alcantarilla, Murcia (España)</small></footer></div>
 <div class="consent" id="consent" hidden role="dialog" aria-label="Preferencias de cookies"><p>Usamos cookies de analítica solo si las aceptas. Puedes rechazarlas y seguir navegando igual.</p><div class="row"><button type="button" id="cAcc">Aceptar</button><button type="button" id="cRej">Rechazar</button><button type="button" id="cCfg">Solo necesarias</button></div></div>'''
 
     def page(key, title, desc, body, ld=None, noindex=False, full=None, canon=None):
         isfull = (not art) or key != 'home'
+        body = re.sub(r'<span class="eyebrow"[^>]*>.*?</span>', '', body)
+        body = body.replace(' style="margin-top:12px"', '')
         hd = head(key, title, desc, ld, noindex, full=isfull, canon=canon)
         script = f'<script>{JSART}</script>' if art else '<script src="/app.js" defer></script>'
         if isfull:
@@ -142,100 +145,141 @@ def make(mode):
 
     crumb = lambda items: {"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": n, "item": DOM + u} for i, (n, u) in enumerate(items)]}
-    ORG = {"@type": ["BeautySalon", "LocalBusiness"], "@id": DOM + "/#salon", "name": BRAND, "url": DOM + "/",
-           "image": DOM + "/img/og.jpg", "description": "Salón de uñas y formación de manicura en Alcantarilla, Murcia.",
+    ORG = {"@type": ["BeautySalon", "NailSalon", "LocalBusiness"], "@id": DOM + "/#salon", "name": BRAND, "url": DOM + "/",
+           "image": [DOM + "/img/og.jpg", DOM + "/img/portada.webp", DOM + "/img/salon.webp"], "logo": DOM + "/img/icon-512.png",
+           "description": "Salón de uñas en Alcantarilla (Murcia): Base Rubber, Soft Gel, Dual Form y nail art a mano alzada. También cursos presenciales de manicura.",
            "address": {"@type": "PostalAddress", "addressLocality": "Alcantarilla", "addressRegion": "Región de Murcia", "addressCountry": "ES"},
-           "sameAs": [IG], "founder": {"@type": "Person", "name": "Pilar"},
+           "areaServed": ["Alcantarilla", "Murcia"], "telephone": "+" + WAN if WAN else None, "priceRange": "€€",
+           "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": o, "closes": c} for o, c in (("09:00", "14:00"), ("16:00", "20:00"))],
+           "sameAs": [IG], "founder": {"@type": "Person", "name": "Pilar Navarrete", "jobTitle": "Técnica de uñas y formadora", "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": "Master Aplicador"}, {"@type": "EducationalOccupationalCredential", "name": "Future Instructor"}]},
+           "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Servicios de uñas", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": n}} for n in ("Manicura semipermanente", "Base Rubber", "Extensiones Soft Gel", "Extensiones Dual Form", "Pedicura")]},
            "potentialAction": {"@type": "ReserveAction", "name": "Reservar cita", "target": {"@type": "EntryPoint", "urlTemplate": DOM + "/reservar"}}}
+    ORG = {k: v for k, v in ORG.items() if v is not None}
 
     out = {}
-    # Galería del salón: (imagen, nombre, texto alternativo, estilos). Añadir aquí las fotos nuevas.
-    GCATS = [('todo','Todos'),('french','French'),('flores','Flores'),('mariposas','Mariposas'),('color','Color y natural')]
-    GALLERY = [('n1','French rojo con flor','Uñas french rojas con flor y pedrería','french flores'),
-               ('n2','French con mariposa','French con mariposa pintada a mano','french mariposas'),
-               ('n4','French con flor verde','French con flor verde pintada a mano','french flores'),
-               ('n6','Flor sobre fondo vino','Flor pintada sobre fondo vino','flores color'),
-               ('n3','Rojo con detalle dorado','Uñas rojas con detalle dorado','color'),
-               ('n5','Nude natural','Manicura nude natural','color')]
-    # Muro de alumnas: solo fotos y nombres reales y con permiso. Vacío = la sección no se muestra.
-    # Formato: ('archivo-sin-extension', 'Nombre', 'Qué hizo o qué dice, con sus palabras')
-    ALUMNAS = []
+    # Técnicas del salón: (clave, nombre, servicio de la agenda, para quién, qué es, fotos)
+    TECS = [('rubber', 'Base Rubber', 'Manos con refuerzo (rubber o builder)',
+             'Si tus uñas se doblan, se pelan o se rompen.',
+             'Una base flexible que nivela y refuerza tu uña natural. Encima va el color o el diseño, y aguanta hasta tu próxima cita sin levantarse.',
+             ['br1', 'br3', 'br2']),
+            ('soft', 'Soft Gel', 'Extensiones (polygel)',
+             'Si quieres largo y forma perfecta en menos tiempo.',
+             'Extensiones de gel suave que se adhieren sobre tu uña. Quedan ligeras, finas y con la forma exacta que elijas: almendra, cuadrada o bailarina.',
+             ['sg2', 'sg1', 'sg3']),
+            ('dual', 'Dual Form', 'Extensiones (polygel)',
+             'Si buscas una extensión resistente y bien proporcionada.',
+             'Moldes superiores rellenos de polygel que dan a cada uña el mismo grosor y la misma curva. El resultado es uniforme, fuerte y natural.',
+             ['df2', 'df3', 'df1'])]
+    TEC_ALT = {'br1': 'Base Rubber con french y flor rosa pintada a mano', 'br2': 'Base Rubber en vino con flores y animal print', 'br3': 'Base Rubber nude con líneas negras y plata',
+               'sg1': 'Soft Gel almendra en vino con flor pintada', 'sg2': 'Soft Gel almendra con french, lazo en relieve y pan de oro', 'sg3': 'Soft Gel almendra negra con perfilado',
+               'df1': 'Dual Form cuadrada en lila', 'df2': 'Dual Form con french rojo, flor y pan de oro', 'df3': 'Dual Form con degradado lila y mariposa pintada', 'df4': 'Dual Form con french blanco y brillo'}
+    def bk(service, design=''):
+        h = L('book') + '#s=' + quote(service)
+        return h + ('&d=' + quote(design) if design else '')
+    TECSERV = {t[0]: t[2] for t in TECS}
+    TECSERV['french'] = 'Manos semipermanente'
+    # Galería del salón: (imagen, nombre, técnica). Añadir aquí las fotos nuevas.
+    GCATS = [('todo', 'Todos'), ('rubber', 'Base Rubber'), ('soft', 'Soft Gel'), ('dual', 'Dual Form'), ('french', 'French clásico')]
+    GALLERY = [('df2', 'French rojo con flor y oro', 'dual'), ('br1', 'French con flor a mano', 'rubber'), ('sg2', 'Almendra con lazo 3D', 'soft'),
+               ('br3', 'Líneas negras y plata', 'rubber'), ('df3', 'Degradado con mariposa', 'dual'), ('sg1', 'Vino con flor pintada', 'soft'),
+               ('br2', 'Vino, flores y animal print', 'rubber'), ('sg3', 'Almendra negra perfilada', 'soft'), ('df1', 'Lila liso', 'dual'),
+               ('fr1', 'French cuadrado', 'french'), ('df4', 'French con brillo', 'dual'), ('fr2', 'French corto natural', 'french')]
+    GNAME = dict(GCATS)
+    def galt(n, nm, c):
+        return TEC_ALT.get(n, f'{nm}, uñas hechas por Pilar en Catta Nails 29')
+    # Muro de alumnas: fotos reales de graduadas (sin nombres en la web).
+    ALUMNAS = [('c5', 'Inicio en el mundo de las uñas'), ('c1', 'Perfeccionamiento'), ('c6', 'Inicio en el mundo de las uñas'), ('c2', 'Perfeccionamiento')]
 
     # ---------------- INICIO ----------------
     faq = lambda items: ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in items)
-    home_faq = [('¿Cómo reservo una cita en el salón?', f'Desde la <a href="{L("book")}">página de reservas</a>: eliges servicio, día y franja en un minuto. Tu hora queda reservada al momento y puedes cancelarla o cambiarla tú mismo.'),
+    TEC_FAQ = [('¿Qué es la Base Rubber?', 'Es una base de gel flexible que se aplica sobre tu uña natural para nivelarla y reforzarla. Es ideal si tus uñas son finas o se rompen, y sobre ella se pone el color o el diseño.'),
+               ('¿Qué diferencia hay entre Soft Gel y Dual Form?', 'Las dos son extensiones. Soft Gel usa puntas de gel suave ya formadas y es más rápida; Dual Form usa moldes que se rellenan de polygel y da una extensión más resistente. Pilar te recomienda la que mejor va con tu uña y tu día a día.'),
+               ('¿Solo hacéis french?', 'No. El french se hace y se hace bien, pero también nail art a mano alzada: flores, mariposas, relieves, pan de oro, degradados y colores lisos.')]
+    home_faq = [('¿Cómo reservo una cita en el salón?', f'Desde la <a href="{L("book")}">página de reservas</a>: eliges servicio, día y hora libre en un minuto. Tu hora queda reservada al momento y puedes cancelarla o cambiarla tú misma.'),
+                *TEC_FAQ,
                 ('¿Dónde está el salón?', 'En Alcantarilla, Murcia (España). Te damos la dirección exacta al confirmar tu cita.'),
-                ('¿Necesito experiencia para el curso?', f'No. El curso <a href="{L("form")}">Inicio en el mundo de las uñas</a> está pensado para mujeres que empiezan desde cero.'),
-                ('¿La formación es presencial?', 'Sí, la capacitación es 100 % presencial en Alcantarilla.')]
+                ('¿Necesito experiencia para el curso?', f'No. El curso <a href="{L("form")}">Inicio en el mundo de las uñas</a> está pensado para empezar desde cero. Si ya trabajas, tienes el curso de Perfeccionamiento.')]
+    STAMP = '<svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="stp" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#stp">Reserva tu hora ✦ Hecho a mano ✦ </textPath></text></svg>'
+    def tec_block(i, t):
+        k, nm, sv, who, what, ph = t
+        vid = ''
+        if k == 'soft':
+            vid = f'<button type="button" class="tvid" data-src="{"vid/" if art else "/vid/"}softgel.mp4" data-poster="{IMGP}softgel-poster.webp" aria-label="Ver vídeo de Soft Gel, 8 segundos"><span>Ver en vídeo</span></button>'
+        imgs = ''.join(IM(p, TEC_ALT[p], 'tp tp' + str(j + 1)) for j, p in enumerate(ph))
+        return f'''<article class="tec tec-{k}" id="{k}"><div class="tec-ph">{imgs}{vid}</div>
+<div class="tec-tx"><span class="tec-n">0{i + 1}</span><h3>{nm}</h3><p class="tec-who">{who}</p><p>{what}</p>
+<a class="ulink" href="{bk(sv, nm)}" data-evt="reserva_click">Reservar con {nm}</a></div></article>'''
     home = f'''{header('home')}
 <main id="main">
-<section class="hero"><span class="aur aur1" aria-hidden="true"></span><span class="aur aur2" aria-hidden="true"></span><div class="wrap hero-grid">
-<div class="hero-copy">
-<span class="hero-badge"><i></i><span data-k="site.hero_badge">Reserva online · sin llamadas</span></span>
-<h1><span class="mark"><i>C</i><i>A</i><i>T</i><i>T</i><i>A</i></span><span class="sub">Nails 29 · Uñas a mano alzada en Alcantarilla</span></h1>
-<p class="lead" data-k="site.hero_lead">Diseños que se ven bien y también duran, hechos por Pilar en su salón de Alcantarilla (Murcia). Elige tu hora libre en un minuto.</p>
-<div class="ctas"><a class="pill solid glow big" href="{L('book')}" data-evt="reserva_click">Reservar mi hora</a>{wabtn('Escribir por WhatsApp', solid=True)}</div>
-<p class="hero-note">Cancelas cuando quieras desde tu enlace · <a href="{L('form')}">¿Quieres aprender? Mira el curso</a></p>
+<section class="hx"><span class="aur aur1" aria-hidden="true"></span><span class="aur aur2" aria-hidden="true"></span><div class="wrap hx-grid">
+<div class="hx-copy">
+<p class="hx-brand" aria-hidden="true"><i>C</i><i>A</i><i>T</i><i>T</i><i>A</i><small>Nails 29</small></p>
+<h1><span class="w">Uñas</span> <span class="w">que</span> <span class="w">duran,</span> <em><span class="w">hechas</span> <span class="w">a</span> <span class="w">mano.</span></em></h1>
+<p class="lead" data-k="site.hero_lead">Base Rubber, Soft Gel y Dual Form con Pilar en Alcantarilla.</p>
+<div class="ctas"><a class="pill solid big" href="{L('book')}" data-evt="reserva_click">Reservar mi hora</a>{wabtn('WhatsApp')}</div>
+<div class="hslots" id="heroSlots" aria-live="polite"><p>Próximas horas libres</p><div class="days"><a href="{L('book')}" data-evt="reserva_click">Ver horas libres</a></div></div>
 </div>
-<div class="portrait"><div class="ring"></div><div class="arch">{IM('hero','Pilar, formadora de manicura, en su salón de Alcantarilla',prio=True)}</div>
-<a class="stamp" href="{L('book')}" data-evt="reserva_click" aria-label="Reservar cita"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="stp" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#stp">Reserva tu hora · Hecho a mano · </textPath></text></svg><b>→</b></a>
-<div class="cap"><strong>Pilar</strong><span>Formadora de manicura</span></div></div>
+<figure class="hx-photo">{IM('portada', 'Uñas almendra con nail art negro, french y pedrería hechas por Pilar', prio=True)}
+<a class="stamp" href="{L('book')}" data-evt="reserva_click" aria-label="Reservar cita">{STAMP}<b>→</b></a>
+<figcaption>Hecho por Pilar, en el salón</figcaption></figure>
 </div>
-<div class="ticker" aria-hidden="true"><div>{''.join(f'<span>{t}</span>' for t in 2*['French','Nail art a mano alzada','Flores pintadas a mano','Mariposas','Resultado estético y funcional','Formación presencial','Alcantarilla'])}</div></div>
+<div class="ticker" aria-hidden="true"><div>{''.join(f'<span>{t}</span>' for t in 2*['Base Rubber','Soft Gel','Dual Form','French bien hecho','Nail art a mano alzada','Formación presencial','Alcantarilla, Murcia'])}</div></div>
 </section>
 
-<section class="reel" id="trabajos" aria-label="Trabajos reales"><div class="reel-sticky">
-<div class="reel-head" id="reelHead"><span class="eyebrow">Trabajos reales</span><h2>Cada set,<em>en primer plano.</em></h2></div>
-<div class="reel-stage" id="reelStage"></div>
-<div class="reel-copy" id="reelCopy"><span class="eyebrow">Hecho a mano</span><h3>De lo sencillo <em>a lo individual.</em></h3>
-<p>Cada set empieza en tu uña natural y termina a tu medida: forma, color y detalles pintados a mano, uno a uno. Resultado estético y funcional.</p>
-<a class="pill solid" href="{L('book')}" data-evt="reserva_click">Pedir mi diseño</a></div>
-<div class="reel-hint" id="reelHint"><span>Sigue bajando</span><i></i></div></div></section>
+<section class="sec tecs" id="tecnicas"><div class="wrap">
+<div class="tecs-head"><h2>Más allá del <em>french de siempre.</em></h2><p>Pilar trabaja tres técnicas profesionales. Elige la tuya o pregúntale cuál le va mejor a tu uña.</p></div>
+{''.join(tec_block(i, t) for i, t in enumerate(TECS))}
+<ul class="pro">
+<li><strong>Formadora certificada</strong><span>Master Aplicador y Future Instructor. Los certificados están en la pared del salón.</span></li>
+<li><strong>Tu uña natural, primero</strong><span>Preparación y nivelación antes de cualquier color, para que el trabajo dure.</span></li>
+<li><strong>A tu hora, sin esperas</strong><span>Citas puntuales. Llega a tu hora y nadie te hace esperar.</span></li>
+<li><strong>Tu próxima cita, lista</strong><span>Antes de irte, Pilar te deja reservada la del mes siguiente.</span></li>
+</ul></div></section>
 
-<section class="sec" id="servicios"><div class="wrap two">
-<div class="rv"><span class="eyebrow">Servicios del salón</span><h2 style="margin:10px 0 16px">Uñas con diseño, <em>sin complicaciones.</em></h2>
-<p>Elige lo que necesitas y reserva tu cita. Pilar te dice el precio y el tiempo antes de confirmarla.</p>
-<div class="ctas" style="margin-top:22px"><a class="pill solid" href="{L('svc')}">Ver servicios</a></div></div>
-<ul class="svc-list rv"><li><a href="{L('svc')}#manicura"><strong>Manos semipermanente o con refuerzo</strong><small data-k="site.precio_manicura">1 h 30 · precio al consultar</small></a></li>
-<li><a href="{L('svc')}#diseno"><strong>Extensiones de polygel</strong><small data-k="site.precio_diseno">Desde 2 h 30 · precio al consultar</small></a></li>
-<li><a href="{L('svc')}#mantenimiento"><strong>Pies</strong><small data-k="site.precio_mantenimiento">1 h · tradicional o semipermanente</small></a></li>
-<li><a href="{L('form')}"><strong>Formación</strong><small>Curso presencial</small></a></li></ul></div></section>
+<section class="sec band" id="servicios"><div class="wrap two">
+<div class="rv"><h2 style="margin:0 0 16px">Qué te puedes hacer <em>y cuánto tarda.</em></h2>
+<p>Elige el servicio y reserva tu cita. Pilar te dice el precio del diseño antes de empezar.</p>
+<div class="ctas" style="margin-top:22px"><a class="pill solid" href="{L('book')}" data-evt="reserva_click">Reservar cita</a><a class="ulink" href="{L('svc')}">Ver todos los detalles</a></div></div>
+<ul class="svc-list rv"><li><a href="{bk('Manos semipermanente')}"><strong>Manos semipermanente</strong><small data-k="site.precio_manicura">1 h 30, precio al consultar</small></a></li>
+<li><a href="{bk('Manos con refuerzo (rubber o builder)')}"><strong>Manos con Base Rubber o builder</strong><small>1 h 30, precio al consultar</small></a></li>
+<li><a href="{bk('Extensiones (polygel)')}"><strong>Extensiones Soft Gel o Dual Form</strong><small data-k="site.precio_diseno">Desde 2 h 30, precio al consultar</small></a></li>
+<li><a href="{bk('Pies')}"><strong>Pies</strong><small data-k="site.precio_mantenimiento">1 h, tradicional o semipermanente</small></a></li></ul></div></section>
 
-<section class="sec" id="pilar" style="padding-top:20px"><div class="wrap about">
-<div class="pic rv">{IM('about','Pilar de Catta Nails 29')}</div>
-<div class="rv"><span class="eyebrow">Pilar · Formadora de manicura</span>
-<h2 style="margin:12px 0 18px">De Colombia a España, <em>hasta tener su propio salón.</em></h2>
-<p>Pilar pasó de no tener nada a abrir su propio salón de uñas en Alcantarilla. Hoy quiere que otras mujeres también logren vivir de este oficio, y por eso, además de atender en el salón, da formación.</p>
-<ul><li>Resultado estético y funcional en cada set</li><li>Diseños a mano alzada: flores, mariposas y french</li><li>Formación presencial para empezar desde cero</li></ul>
-<div class="ctas" style="margin-top:22px"><a class="pill solid" href="{L('book')}" data-evt="reserva_click">Reservar con Pilar</a>{wabtn('WhatsApp')}<a class="pill" href="{IG}" target="_blank" rel="noopener">Ver su Instagram</a></div></div></div></section>
+<section class="sec" id="galeria"><div class="wrap"><div class="sec-head"><h2>Elige tu diseño <em>y reserva tu hora.</em></h2><p>Fotos reales de uñas hechas por Pilar. Toca «Quiero este» y tu reserva ya lleva el diseño anotado.</p></div>
+<div class="gfil" role="group" aria-label="Filtrar trabajos por técnica">{''.join(f'<button type="button" aria-pressed="{"true" if k=="todo" else "false"}" data-f="{k}">{lab}</button>' for k,lab in GCATS)}</div>
+<div class="gal" id="gal">{''.join(f'<figure data-c="{c}">{IM(n,galt(n,nm,c))}<figcaption><span class="gt">{GNAME[c]}</span><strong>{nm}</strong><a class="pill" href="{bk(TECSERV[c], nm + " (" + GNAME[c] + ")")}" data-evt="diseno_click">Quiero este</a></figcaption></figure>' for n,nm,c in GALLERY)}</div>
+<p class="gal-empty" id="galEmpty" hidden>Aún no hay fotos de este estilo aquí. <a href="{IG}" target="_blank" rel="noopener">Mira más en Instagram</a>.</p>
+<div class="ctas" style="justify-content:center;margin-top:26px"><a class="pill solid" href="{L('book')}" data-evt="reserva_click">Reservar con otro diseño</a><a class="ulink" href="{IG}" target="_blank" rel="noopener" data-evt="ig_click">Ver más en @catta_nails29</a></div></div></section>
 
-<section class="band sec"><div class="wrap"><div class="sec-head" style="margin-bottom:10px"><span class="eyebrow">Su camino</span><h2>Mi inicio, mi trayectoria, <em>mi carrera.</em></h2></div></div>
+<section class="sec" id="pilar"><div class="wrap about">
+<div class="pic rv">{IM('pilar','Pilar Navarrete en su salón Catta Nails 29 de Alcantarilla')}</div>
+<div class="rv"><h2 style="margin:0 0 18px">De Colombia a España, <em>hasta tener su propio salón.</em></h2>
+<p>Pilar Navarrete pasó de no tener nada a abrir su salón de uñas en Alcantarilla. Se formó como Master Aplicador y como instructora, y hoy, además de atender en el salón, enseña a otras mujeres a vivir de este oficio.</p>
+<ul><li>Base Rubber, Soft Gel y Dual Form</li><li>Nail art a mano alzada: flores, mariposas, relieves</li><li>Formación presencial desde cero y de perfeccionamiento</li></ul>
+<div class="ctas" style="margin-top:22px"><a class="pill solid" href="{L('book')}" data-evt="reserva_click">Reservar con Pilar</a><a class="ulink" href="{IG}" target="_blank" rel="noopener">Ver su Instagram</a></div></div></div></section>
+
+<section class="band sec"><div class="wrap"><div class="sec-head" style="margin-bottom:10px"><h2>Mi inicio, mi trayectoria, <em>mi carrera.</em></h2></div></div>
 <div class="line-track" id="line"></div><p class="hint">Toca una foto para verla más grande</p></section>
 
-<section class="sec" id="galeria"><div class="wrap"><div class="sec-head"><span class="eyebrow">Trabajos del salón</span><h2>Elige tu diseño <em>y reserva tu hora.</em></h2><p>Fotos reales de uñas hechas por Pilar. Toca «Quiero este» y tu reserva ya lleva el diseño anotado.</p></div>
-<div class="gfil" role="group" aria-label="Filtrar trabajos por estilo">{''.join(f'<button type="button" aria-pressed="{"true" if k=="todo" else "false"}" data-f="{k}">{lab}</button>' for k,lab in GCATS)}</div>
-<div class="gal" id="gal">{''.join(f'<figure data-c="{c}">{IM(n,a)}<figcaption><strong>{nm}</strong><a class="pill solid" href="{L("book")}#d={quote(nm)}" data-evt="diseno_click">Quiero este</a></figcaption></figure>' for n,nm,a,c in GALLERY)}</div>
-<p class="gal-empty" id="galEmpty" hidden>Aún no hay fotos de este estilo aquí. <a href="{IG}" target="_blank" rel="noopener">Mira más en Instagram</a>.</p>
-<div class="ctas" style="justify-content:center;margin-top:26px"><a class="pill solid" href="{L('book')}" data-evt="reserva_click">Reservar con otro diseño</a><a class="pill" href="{IG}" target="_blank" rel="noopener" data-evt="ig_click">Ver más en @catta_nails29</a></div></div></section>
+<section class="learn band" aria-label="Formación"><div id="floaters"></div><div class="wrap">
+<h2>Aprende<em>estas manos</em></h2><p>Cursos presenciales en Alcantarilla: desde cero o para perfeccionar Gel, Builder, Polygel y Acrílico.</p>
+<a class="pill solid" href="{L('form')}">Ver los cursos</a></div></section>
 
-<section class="learn band" aria-label="Formación"><div id="floaters"></div><div class="wrap"><span class="eyebrow" style="position:relative;z-index:2">Formación Catta Nails</span>
-<h2>Aprende<em>estas manos</em></h2><p>Capacitación de uñas 100 % presencial en Alcantarilla, pensada para empezar desde cero.</p>
-<a class="pill solid" href="{L('form')}">Ver el curso y solicitar plaza</a></div></section>
-
-<section class="sec" id="visita"><div class="wrap visit">{IM('visit','Puesto de trabajo del salón Catta Nails 29')}
-<div class="rv"><span class="eyebrow">La visita</span><h2>Un salón propio, <em>hecho con cariño.</em></h2>
-<div class="three"><div class="box"><h3>Dónde</h3><p data-k="site.direccion">Alcantarilla, Murcia (España). Te damos la dirección exacta al confirmar tu cita.</p><p class="hor" data-k="site.horario" hidden></p></div>
+<section class="sec" id="visita"><div class="wrap visit">{IM('salon','Salón Catta Nails 29 en Alcantarilla: mesa de manicura, esmaltes y zona de pedicura')}
+<div class="rv"><h2>Un salón propio, <em>hecho con cariño.</em></h2>
+<div class="three"><div class="box"><h3>Dónde</h3><p data-k="site.direccion">Alcantarilla, Murcia (España). Te damos la dirección exacta al confirmar tu cita.</p><p class="hor" data-k="site.horario">Lunes a viernes, de 9:00 a 14:00 y de 16:00 a 20:00.</p></div>
 <div class="box"><h3>Cómo reservar</h3><p><a href="{L('book')}">Reserva tu cita en línea</a>{' o escríbele por WhatsApp' if WAN else ''}. También en Instagram: @catta_nails29.</p></div>
-<div class="box"><h3>Formación</h3><p>Los cursos son presenciales. <a href="{L('form')}">Rellena el formulario</a> y Pilar te contacta.</p></div></div></div></div></section>
+<div class="box"><h3>Formación</h3><p>Cursos presenciales. <a href="{L('form')}">Rellena el formulario</a> y Pilar te contacta.</p></div></div></div></div></section>
 
-<section class="band sec" id="preguntas"><div class="wrap" style="max-width:860px"><div class="sec-head"><span class="eyebrow">Preguntas</span><h2>Antes de <em>empezar.</em></h2></div>{faq(home_faq)}</div></section>
+<section class="band sec" id="preguntas"><div class="wrap" style="max-width:860px"><div class="sec-head"><h2>Antes de <em>reservar.</em></h2></div>{faq(home_faq)}</div></section>
 </main>
 {footer()}
 {salon_sticky()}
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada"></div>'''
-    t, d = 'Catta Nails 29 · Uñas y curso de manicura en Alcantarilla', 'Salón de uñas con diseños a mano alzada y curso presencial de manicura desde cero en Alcantarilla, Murcia. Reserva en línea.'
+    t, d = 'Uñas en Alcantarilla: Base Rubber, Soft Gel | Catta Nails 29', 'Salón de uñas de Pilar en Alcantarilla (Murcia): Base Rubber, Soft Gel, Dual Form y nail art a mano. Reserva tu hora libre en un minuto.'
     out['home'] = page('home', t, d, home, ld={"@context": "https://schema.org", "@graph": [
-        {"@type": "WebSite", "@id": DOM + "/#website", "url": DOM + "/", "name": BRAND, "inLanguage": "es-ES"}, ORG]})
+        {"@type": "WebSite", "@id": DOM + "/#website", "url": DOM + "/", "name": BRAND, "inLanguage": "es-ES"}, ORG,
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub('<[^>]+>', '', a)}} for q, a in home_faq]}]})
 
     # ---------------- FORMACIÓN ----------------
     def radio(n, v):
@@ -254,7 +298,7 @@ def make(mode):
 <div class="actions"><button type="button" class="fbtn" id="next">Continuar</button><small style="color:var(--acad-muted)">2 pasos, 1 minuto. Sin pagos.</small></div>
 </div>
 <div class="fstep" data-step="2" hidden>
-<input type="hidden" name="curso" value="Inicio en el mundo de las uñas">
+<fieldset class="field"><legend>¿Qué curso te interesa? *</legend><div class="opts" id="cursoOpts"><label><input type="radio" name="curso" value="Inicio en el mundo de las uñas" checked> Inicio en el mundo de las uñas (desde cero)</label><label><input type="radio" name="curso" value="Perfeccionamiento: Gel, Builder Gel, Polygel y Acrílico"> Perfeccionamiento: Gel, Builder, Polygel y Acrílico</label><label><input type="radio" name="curso" value="Aún no lo sé"> Aún no lo sé, que Pilar me oriente</label></div></fieldset>
 <fieldset class="field"><legend>¿Para qué quieres aprender? *</legend><div class="opts">{radio('objetivo','Trabajar en un salón')}{radio('objetivo','Montar mi propio negocio')}{radio('objetivo','Mejorar lo que ya hago')}{radio('objetivo','Es un hobby')}</div><p class="err" id="e-objetivo" aria-live="polite"></p></fieldset>
 <fieldset class="field"><legend>¿Cuál es tu punto de partida? *</legend><div class="opts" id="exp">{radio('experiencia','Empiezo desde cero')}{radio('experiencia','Ya hago uñas por mi cuenta')}{radio('experiencia','Ya trabajo en el sector')}</div><p class="err" id="e-experiencia" aria-live="polite"></p></fieldset>
 <fieldset class="field"><legend>¿Cuándo te gustaría empezar? *</legend><div class="opts">{radio('inicio','Lo antes posible')}{radio('inicio','En 1 a 3 meses')}{radio('inicio','Solo me estoy informando')}</div><p class="err" id="e-inicio" aria-live="polite"></p></fieldset>
@@ -273,13 +317,18 @@ def make(mode):
     formation = f'''{header('form', 'Solicitar plaza', '#solicitar', 'solicitar_click')}
 <main id="main">
 <section class="dark"><div class="wrap fhero"><div>
-<span class="eyebrow" style="color:var(--acad-muted)">Curso · Inicio en el mundo de las uñas</span>
-<h1 style="margin-top:12px">Curso de uñas desde cero <em>en Alcantarilla (Murcia)</em></h1>
-<p>Una formación pensada para mujeres que quieren empezar en el mundo de las uñas desde cero, aprender una nueva profesión, tener libertad económica y crear su propio camino. Pilar te acompaña paso a paso.</p>
+<h1>Aprende uñas con Pilar <em>en Alcantarilla.</em></h1>
+<p>Dos cursos presenciales: uno para empezar desde cero y otro para perfeccionar Gel, Builder Gel, Polygel y Acrílico. Grupos pequeños, tu propio puesto y una formadora que trabaja cada día en su salón.</p>
 <p class="cinfo" data-k="site.curso_info" hidden></p>
-<div class="chips"><span>100 % presencial</span><span>Desde cero</span><span>Paso a paso</span><a href="#comunidad">Con comunidad ↓</a></div>
+<div class="chips"><span>100 % presencial</span><span>Certificado al terminar</span><span>Tu puesto con torno</span><a href="#cursos">Ver los dos cursos</a></div>
 <div class="ctas"><a class="pill solid glow" href="#solicitar" data-evt="solicitar_click">Solicitar mi plaza</a><a class="pill" href="{wa('Hola Pilar, quiero información sobre el curso.') if WAN else DM}" target="_blank" rel="noopener" data-evt="{'wa_click' if WAN else 'dm_click'}">Hablar con Pilar</a></div></div>
-<div class="arch">{IM('acad','Práctica de uñas durante la formación de Catta Nails 29',prio=True)}</div></div></section>
+<div class="arch">{IM('c3','Dos alumnas practicando en sus puestos durante un curso de Catta Nails 29',prio=True)}</div></div></section>
+
+<section class="sec" id="cursos"><div class="wrap"><div class="sec-head rv"><h2>Dos cursos, <em>según dónde estés hoy.</em></h2><p>Fechas, duración y precio te los confirma Pilar cuando te contacte.</p></div>
+<div class="courses"><article class="course rv">{IM('c5','Alumna recién graduada del curso Inicio en el mundo de las uñas junto a Pilar')}<div><h3>Inicio en el mundo de las uñas</h3><p class="tec-who">Para empezar desde cero.</p><p>Aprendes el oficio desde la base: preparación de la uña, herramientas, higiene y tus primeros trabajos completos, con Pilar a tu lado.</p><a class="pill solid" href="#solicitar" data-curso="Inicio en el mundo de las uñas" data-evt="solicitar_click">Quiero este curso</a></div></article><article class="course rv">{IM('c1','Alumna con su certificado de Perfeccionamiento en Gel, Builder Gel, Polygel y Acrílico')}<div><h3>Perfeccionamiento</h3><p class="tec-who">Para quien ya hace uñas y quiere subir de nivel.</p><p>Gel, Builder Gel, Polygel y Acrílico: estructura, formas y acabados que aguantan, con la técnica que Pilar usa cada día en el salón.</p><a class="pill solid" href="#solicitar" data-curso="Perfeccionamiento: Gel, Builder Gel, Polygel y Acrílico" data-evt="solicitar_click">Quiero este curso</a></div></article></div></div></section>
+
+<section class="band sec"><div class="wrap"><div class="sec-head rv"><h2>Así son <em>las clases.</em></h2><p>Fotos reales de los cursos en el salón de Pilar.</p></div>
+<div class="clases rv">{IM('c7','Aula de formación: mesa con dos puestos, tornos, manuales del curso y aro de luz','cl-big')}{IM('c4','Puesto de alumna con torno, manual Inicio en el mundo de las uñas y bolsa del curso')}{IM('c8','Certificados de Perfeccionamiento listos para entregar a las alumnas')}{IM('c9','Pilar preparando el contenido de una clase')}</div></div></section>
 
 <section class="sec"><div class="wrap"><div class="sec-head rv"><span class="eyebrow">Para quién es</span><h2>Este curso es para ti <em>si quieres…</em></h2></div>
 <div class="for rv"><div><h3>Empezar desde cero</h3><p>No necesitas experiencia previa. Aprendes el oficio desde el principio, con alguien que te acompaña.</p></div>
@@ -287,18 +336,18 @@ def make(mode):
 <div><h3>Libertad económica</h3><p>Crear tu propio camino y tener la opción de vivir de lo que sabes hacer.</p></div></div></div></section>
 
 <section class="band sec"><div class="wrap about">
-<div class="pic rv">{IM('about','Pilar, formadora de manicura de Catta Nails 29')}</div>
+<div class="pic rv">{IM('pilar2','Pilar Navarrete, formadora, con su certificado de Future Instructor detrás')}</div>
 <div class="rv"><span class="eyebrow">Quién te enseña</span><h2 style="margin:12px 0 18px">Pilar pasó de no tener nada <em>a su propio salón.</em></h2>
-<p>De Colombia a España, Pilar construyó su salón de uñas en Alcantarilla. Ahora quiere que tú también logres vivir de este oficio, y por eso da formación presencial.</p>
-<ul><li>Formación 100 % presencial</li><li>Acompañamiento paso a paso</li><li>Resultado estético y funcional como criterio de trabajo</li></ul></div></div></section>
+<p>De Colombia a España, Pilar construyó su salón de uñas en Alcantarilla. Está certificada como Master Aplicador y como Future Instructor, y quiere que tú también logres vivir de este oficio.</p>
+<ul><li>Formación 100 % presencial</li><li>Acompañamiento paso a paso</li><li>Las mismas técnicas que usa con sus clientas: Base Rubber, Soft Gel, Dual Form</li></ul></div></div></section>
 
 <section class="sec"><div class="wrap"><div class="sec-head rv"><span class="eyebrow">Cómo entrar al curso</span><h2>Tres pasos, <em>sin compromiso.</em></h2><p>Fechas, duración y precio te los confirma Pilar cuando te contacte.</p></div>
 <ol class="steps rv" style="padding:0;margin:0"><li><h3>Rellena el formulario</h3><p>Son pocos datos y casi todo se responde con un toque. Tardas un minuto.</p></li>
 <li><h3>Pilar te conoce</h3><p>Tus respuestas le ayudan a saber si este curso es para ti y a prepararse para hablar contigo.</p></li>
 <li><h3>Empiezas tu camino</h3><p>Si estás lista para un cambio real, Pilar te acompaña paso a paso.</p></li></ol></div></section>
 
-<section class="band sec" style="padding-block:60px"><div class="wrap"><div class="strip rv">{''.join(IM(n,a) for n,a in [('n1','French rojo con flor y pedrería'),('n2','French con mariposa pintada a mano'),('n4','French con flor verde'),('n3','Uñas rojas con detalle dorado')])}</div>
-<p class="hint" style="padding-top:14px">Trabajos hechos en el salón de Pilar.</p></div></section>
+<section class="band sec" style="padding-block:60px"><div class="wrap"><div class="strip rv">{''.join(IM(n,TEC_ALT[n]) for n in ['df2','br1','sg2','df3'])}</div>
+<p class="hint" style="padding-top:14px">Esto es lo que vas a aprender a hacer: trabajos de Pilar en el salón.</p></div></section>
 
 <section class="dark formsec" id="solicitar"><div class="wrap formgrid">
 <div class="side rv"><span class="eyebrow" style="color:var(--acad-muted)">Solicita tu plaza</span><h2 style="margin:12px 0 16px">¿Empezamos? <em>Cuéntale a Pilar quién eres.</em></h2>
@@ -310,7 +359,7 @@ def make(mode):
 <div class="three comm"><div class="box"><h3>Mira el día a día</h3><p>En Instagram Pilar enseña sus trabajos. Síguela y pregúntale lo que quieras.</p><a class="pill" href="{IG}" target="_blank" rel="noopener" data-evt="ig_click">Seguir a @catta_nails29</a></div>
 <div class="box"><h3>Enseña tus prácticas</h3><p>Sube tus uñas a Instagram y etiqueta a <b>@catta_nails29</b>. Así te ve Pilar y te ven otras chicas que también están empezando.</p><a class="pill" href="{DM}" target="_blank" rel="noopener" data-evt="dm_click">Enviar mi práctica a Pilar</a></div>
 <div class="box"><h3>Trae a una amiga</h3><p>Empezar acompañada es más fácil. Pásale esta página a quien también quiera aprender.</p><button type="button" class="pill" id="shareBtn" data-text="Mira este curso de uñas desde cero en Alcantarilla">Compartir el curso</button><span class="hint-c" id="shareOk" role="status"></span></div></div>
-{('<div class="wall"><h3>Alumnas de Pilar</h3><div class="wall-g">'+''.join(f'<figure>{IM(n,"Trabajo de "+nm+", alumna de Catta Nails 29")}<figcaption><strong>{nm}</strong><span>{tx}</span></figcaption></figure>' for n,nm,tx in ALUMNAS)+'</div></div>') if ALUMNAS else ''}
+{('<div class="wall"><h3>Alumnas que ya tienen su certificado</h3><div class="wall-g">'+''.join(f'<figure>{IM(n,"Alumna graduada del curso "+cu+" con Pilar")}<figcaption><span>{cu}</span></figcaption></figure>' for n,cu in ALUMNAS)+'</div></div>') if ALUMNAS else ''}
 <div class="dark listcard"><div><span class="eyebrow" style="color:var(--acad-muted)">Lista de próximas fechas</span><h3>¿Aún no es tu momento? <em>Te avisamos del próximo grupo.</em></h3><p>Déjale tu contacto a Pilar y serás de las primeras en saber cuándo abre plazas. Sin compromiso y te borras cuando quieras.</p></div>
 <form id="listaForm" name="lista" method="POST" action="{L('thanks')}" data-netlify="true" netlify-honeypot="bot-field" data-post="/" data-policy="{POLICY_VERSION}" novalidate>
 <input type="hidden" name="form-name" value="lista"><p class="hp" aria-hidden="true"><label>No rellenar este campo <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
@@ -322,7 +371,9 @@ def make(mode):
 </div></section>
 
 <section class="sec" id="preguntas"><div class="wrap" style="max-width:860px"><div class="sec-head"><span class="eyebrow">Preguntas</span><h2>Antes de <em>solicitar tu plaza.</em></h2></div>
-{faq([('¿Necesito experiencia para el curso?','No. Inicio en el mundo de las uñas está pensado para mujeres que quieren empezar desde cero.'),
+{faq([('¿Necesito experiencia para el curso?','Para Inicio en el mundo de las uñas, no: está pensado para empezar desde cero. El curso de Perfeccionamiento es para quien ya hace uñas.'),
+('¿Qué se aprende en Perfeccionamiento?','Gel, Builder Gel, Polygel y Acrílico: estructura, formas y acabados que duran, con la técnica que Pilar usa en el salón.'),
+('¿Dan certificado?','Sí. Al terminar recibes tu certificado firmado por Pilar Navarrete, formadora.'),
 ('¿La formación es presencial?','Sí, es 100 % presencial en Alcantarilla (Murcia).'),
 ('¿Cuánto tarda el formulario y qué piden?','Un minuto. Piden tu nombre y apellidos, tu teléfono y tu Instagram con @. Después, cinco preguntas de un toque: para qué quieres aprender, tu punto de partida, cuándo empezar, si puedes venir y cómo ves la inversión.'),
 ('¿Cuándo empieza, cuánto dura y cuánto cuesta?','Pilar te confirma fechas, duración y precio cuando te contacte, según el grupo que se esté formando.'),
@@ -330,43 +381,46 @@ def make(mode):
 </main>
 {footer()}
 {sticky(('Solicitar plaza', '#solicitar', 'solicitar_click'), ('WhatsApp', wa('Hola Pilar, quiero información sobre el curso.'), 'wa_click') if WAN else ('Instagram', DM, 'dm_click'))}'''
-    t, d = 'Curso de uñas desde cero en Alcantarilla | Catta Nails 29', 'Formación presencial de manicura para mujeres que empiezan desde cero. Aprende con Pilar en Alcantarilla y solicita tu plaza en un minuto.'
+    t, d = 'Cursos de uñas en Alcantarilla | Catta Nails 29', 'Curso de uñas desde cero y Perfeccionamiento en Gel, Builder, Polygel y Acrílico con Pilar en Alcantarilla. Presencial y con certificado.'
+    COURSE = lambda n, dsc, img: {"@type": "Course", "name": n, "description": dsc, "image": DOM + "/img/" + img + ".webp",
+         "provider": {"@type": "Organization", "name": BRAND, "sameAs": IG, "url": DOM + "/"}, "inLanguage": "es-ES", "educationalCredentialAwarded": "Certificado de finalización",
+         "instructor": {"@type": "Person", "name": "Pilar Navarrete"},
+         "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "onsite", "location": {"@type": "Place", "address": {"@type": "PostalAddress", "addressLocality": "Alcantarilla", "addressRegion": "Región de Murcia", "addressCountry": "ES"}}}}
     out['form'] = page('form', t, d, formation, ld={"@context": "https://schema.org", "@graph": [
-        {"@type": "Course", "name": "Inicio en el mundo de las uñas", "description": "Formación presencial de manicura para mujeres que quieren empezar desde cero, aprender una nueva profesión y crear su propio camino.",
-         "provider": {"@type": "Organization", "name": BRAND, "sameAs": IG, "url": DOM + "/"}, "inLanguage": "es-ES",
-         "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "onsite", "location": {"@type": "Place", "address": {"@type": "PostalAddress", "addressLocality": "Alcantarilla", "addressRegion": "Región de Murcia", "addressCountry": "ES"}}}},
+        COURSE("Inicio en el mundo de las uñas", "Curso presencial de uñas para empezar desde cero en Alcantarilla (Murcia), con certificado.", "c5"),
+        COURSE("Perfeccionamiento: Gel, Builder Gel, Polygel y Acrílico", "Curso presencial para técnicas de uñas que quieren perfeccionar Gel, Builder Gel, Polygel y Acrílico.", "c1"),
         crumb([('Inicio', '/'), ('Formación', '/formacion')])]})
 
     # ---------------- SERVICIO LOCAL ----------------
     svc = f'''{header('svc')}
 <main id="main"><div class="wrap"><nav class="crumbs" aria-label="Ruta"><a href="{L('home')}">Inicio</a> › <span>Uñas en Alcantarilla</span></nav>
-<section class="shead"><div><span class="eyebrow">Salón de uñas · Alcantarilla, Murcia</span><h1 style="margin-top:12px">Uñas en Alcantarilla, <em>hechas a mano.</em></h1>
-<p>Manicura y diseños a mano alzada en el salón de Pilar: french, flores, mariposas y acabados que se ven bien y duran. Reserva tu cita en un minuto.</p>
+<section class="shead"><div><h1>Uñas en Alcantarilla, <em>hechas a mano.</em></h1>
+<p>Base Rubber, Soft Gel, Dual Form y nail art a mano alzada en el salón de Pilar. Reserva tu cita en un minuto.</p>
 <div class="ctas"><a class="pill solid glow" href="{L('book')}" data-evt="reserva_click">Reservar cita</a>{wabtn()}<a class="pill" href="{L('form')}">Ver el curso</a></div></div>
-<div class="arch" style="justify-self:center">{IM('n1','Uñas french rojas con flor y pedrería',prio=True)}</div></section></div>
+<div class="arch" style="justify-self:center">{IM('df2',TEC_ALT['df2'],prio=True)}</div></section></div>
 
 <section class="band sec"><div class="wrap"><div class="sec-head rv"><span class="eyebrow">Qué hacemos</span><h2>Servicios <em>del salón.</em></h2><p>El precio depende del diseño. Pilar te lo dice antes de confirmar tu cita.</p></div>
-<div class="svc3 rv"><div class="box" id="manicura"><h3>Manos</h3><p>Semipermanente o con refuerzo de base rubber o builder. Con diseño a mano alzada si quieres: french, flores, mariposas, dorados.</p><span class="price">1 h 30 · precio al consultar</span></div>
-<div class="box" id="diseno"><h3>Extensiones</h3><p>Extensiones de polygel para alargar y dar forma a tu uña, también con diseño.</p><span class="price">Desde 2 h 30 · precio al consultar</span></div>
-<div class="box" id="mantenimiento"><h3>Pies</h3><p>Pedicura tradicional o semipermanente, con el mismo cuidado y acabado que en manos.</p><span class="price">1 h · precio al consultar</span></div></div>
-<p class="punt rv">⏰ Pilar trabaja con horarios justos para que nadie espere: llega a tu hora. Si llegas tarde puede que no pueda atenderte, para no retrasar a la siguiente clienta.</p></div></section>
+<div class="svc3 rv"><div class="box" id="manicura"><h3>Manos</h3><p>Semipermanente o con refuerzo de Base Rubber o builder sobre tu uña natural. Con diseño a mano alzada si quieres: french, flores, mariposas, relieves, pan de oro.</p><span class="price">1 h 30, precio al consultar</span><a class="ulink" href="{bk('Manos con refuerzo (rubber o builder)')}">Reservar manos</a></div>
+<div class="box" id="diseno"><h3>Extensiones</h3><p>Soft Gel o Dual Form con polygel para alargar y dar forma a tu uña: almendra, cuadrada o bailarina, también con diseño.</p><span class="price">Desde 2 h 30, precio al consultar</span><a class="ulink" href="{bk('Extensiones (polygel)')}">Reservar extensiones</a></div>
+<div class="box" id="mantenimiento"><h3>Pies</h3><p>Pedicura tradicional o semipermanente, con el mismo cuidado y acabado que en manos.</p><span class="price">1 h, precio al consultar</span><a class="ulink" href="{bk('Pies')}">Reservar pies</a></div></div>
+<p class="punt rv">Pilar trabaja con horarios justos para que nadie espere: llega a tu hora. Si llegas tarde puede que no pueda atenderte, para no retrasar a la siguiente clienta.</p></div></section>
 
 <section class="sec"><div class="wrap"><div class="sec-head rv"><span class="eyebrow">Cómo reservar</span><h2>Tu cita en <em>tres pasos.</em></h2></div>
 <ol class="steps rv" style="padding:0;margin:0"><li><h3>Elige servicio y día</h3><p>Indica qué quieres hacerte y qué día te viene bien.</p></li><li><h3>Elige tu hora</h3><p>Ves las horas libres y reservas la que prefieras. Pilar te cuenta el precio exacto del diseño.</p></li><li><h3>Ven al salón, puntual</h3><p>Pilar te recuerda la cita el día antes para que confirmes. Llega a tu hora: así nadie espera.</p></li></ol>
 <p style="text-align:center;margin-top:28px"><a class="pill solid" href="{L('book')}" data-evt="reserva_click">Reservar cita</a></p></div></section>
 
-<section class="band sec" style="padding-block:60px"><div class="wrap"><div class="strip rv">{''.join(IM(n,a) for n,a in [('n2','French con mariposa pintada a mano'),('n3','Uñas rojas con detalle dorado'),('n5','Manicura nude natural'),('n4','French con flor verde')])}</div></div></section>
+<section class="band sec" style="padding-block:60px"><div class="wrap"><div class="strip rv">{''.join(IM(n,TEC_ALT[n]) for n in ['br3','sg3','df3','br2'])}</div></div></section>
 
 <section class="sec" id="preguntas"><div class="wrap" style="max-width:860px"><div class="sec-head"><span class="eyebrow">Preguntas</span><h2>Sobre tu <em>cita.</em></h2></div>
-{faq([('¿Dónde está el salón?','En Alcantarilla, Murcia (España). Pilar te da la dirección exacta al confirmar tu cita.'),
+{faq([*TEC_FAQ,('¿Dónde está el salón?','En Alcantarilla, Murcia (España). Pilar te da la dirección exacta al confirmar tu cita.'),
 ('¿Cuánto cuesta?','Depende del diseño. Pilar te da el precio antes de confirmar.'),
 ('¿Puedo llevar una foto de referencia?','Sí. Cuéntalo en la reserva y envíala a Pilar cuando te confirme, para que te diga si puede hacerla y cómo.'),
 ('¿Cómo reservo?',f'Desde la <a href="{L("book")}">página de reservas</a>. Eliges servicio, día y hora libre, y puedes cancelar o cambiar tu cita en línea.'),
-('¿También dan cursos?',f'Sí. Pilar da formación presencial para empezar desde cero: <a href="{L("form")}">mira el curso Inicio en el mundo de las uñas</a>.')])}</div></section>
+('¿También dan cursos?',f'Sí. Pilar da formación presencial desde cero y de perfeccionamiento: <a href="{L("form")}">mira los cursos</a>.')])}</div></section>
 </main>
 {footer()}
 {salon_sticky()}'''
-    t, d = 'Uñas en Alcantarilla: nail art a mano | Catta Nails 29', 'Manicura y uñas con diseño a mano alzada en Alcantarilla, Murcia: french, flores y mariposas. Reserva tu cita en línea con Pilar.'
+    t, d = 'Manicura en Alcantarilla: Soft Gel y Dual Form | Catta Nails', 'Manicura, Base Rubber, extensiones Soft Gel y Dual Form y pedicura en Alcantarilla, Murcia. Precios al consultar y reserva en línea con Pilar.'
     out['svc'] = page('svc', t, d, svc, ld={"@context": "https://schema.org", "@graph": [
         {"@type": "Service", "name": "Manicura y uñas con diseño a mano alzada", "provider": {"@id": DOM + "/#salon"}, "areaServed": {"@type": "City", "name": "Alcantarilla"}},
         crumb([('Inicio', '/'), ('Uñas en Alcantarilla', '/unas-alcantarilla')])]})
@@ -394,7 +448,7 @@ def make(mode):
 <div class="field"><label for="rtelefono">Tu teléfono (mejor si tiene WhatsApp) *</label><input type="tel" id="rtelefono" name="telefono" autocomplete="tel" inputmode="tel" placeholder="+34 600 000 000" required aria-describedby="e-rtelefono"><p class="err" id="e-rtelefono" aria-live="polite"></p></div>
 <fieldset class="field"><legend>¿Has venido antes al salón? <small>(opcional)</small></legend><div class="opts">{radio('cliente','Es mi primera vez')}{radio('cliente','Ya soy clienta')}</div></fieldset>
 <div class="field"><label class="check"><input type="checkbox" id="rconsentimiento" name="consentimiento" value="si" aria-describedby="e-rconsentimiento"><span>He leído el <a href="{L('legal')}#privacidad" target="_blank" rel="noopener">aviso de privacidad</a> y acepto que Catta Nails 29 trate mis datos para gestionar mi cita. *</span></label><p class="err" id="e-rconsentimiento" aria-live="polite"></p></div>
-<p class="hint-s punt2">⏰ Llega puntual: Pilar trabaja con horarios justos y, si llegas tarde, puede que no pueda atenderte. Te recordará la cita el día antes.</p>
+<p class="hint-s punt2">Llega puntual: Pilar trabaja con horarios justos y, si llegas tarde, puede que no pueda atenderte. Te recordará la cita el día antes.</p>
 <div class="actions"><button type="button" class="fbtn ghost" id="rback">Atrás</button><button type="submit" class="fbtn" id="rsend">Reservar mi hora</button></div>
 </div></form>
 <div class="fb-panel" id="rfallback" hidden><h3 id="rfbHead" tabindex="-1" style="font-size:30px">No pudimos enviarla desde aquí</h3>
@@ -428,7 +482,7 @@ def make(mode):
 <p id="okDet" style="font-size:18px;font-weight:600" hidden></p>
 <p id="okCode" style="font-size:15px;color:var(--muted)" hidden>Tu código: <b id="okCodeV"></b></p>
 {('<div class="wastep"><p><b>Último paso:</b> envía tu reserva a Pilar por WhatsApp. El mensaje ya va escrito, solo dale a enviar.</p><a class="pill wa solid big" id="okWa" href="'+wa('Hola Pilar, acabo de reservar una cita en la web.')+'" target="_blank" rel="noopener" data-evt="wa_aviso_reserva">'+WAI+'Enviar mi reserva a Pilar</a></div>') if WAN else ''}
-<div class="ctas" style="justify-content:center"><a class="pill solid" id="okManage" href="{L('manage')}" hidden>Cambiar o cancelar mi cita</a><a class="pill" id="okIcs" href="#" hidden>Añadir al calendario</a><a class="pill" href="{DM}" target="_blank" rel="noopener" data-evt="dm_click">Escribir por Instagram</a><a class="pill" href="{L('home')}">Volver al inicio</a></div></div></div></main>
+<div class="ctas" style="justify-content:center"><a class="pill" id="okCard" href="{L('card')}" hidden>Ver mi tarjeta de sellos</a><a class="pill solid" id="okManage" href="{L('manage')}" hidden>Cambiar o cancelar mi cita</a><a class="pill" id="okIcs" href="#" hidden>Añadir al calendario</a><a class="pill" href="{DM}" target="_blank" rel="noopener" data-evt="dm_click">Escribir por Instagram</a><a class="pill" href="{L('home')}">Volver al inicio</a></div></div></div></main>
 {footer()}"""
     out['bookok'] = page('bookok', 'Reserva recibida | Catta Nails 29', 'Tu reserva de cita en Catta Nails 29: consulta la hora, añádela a tu calendario o cancélala.', bok, noindex=True)
 
@@ -444,6 +498,11 @@ def make(mode):
 {('<a class="pill wa" id="mgWa" href="'+wa('Hola Pilar, necesito cambiar mi cita.')+'" target="_blank" rel="noopener" data-evt="wa_click" hidden>Escribir a Pilar por WhatsApp</a>') if WAN else ''}
 <a class="pill" id="mgIg" href="{DM}" target="_blank" rel="noopener" data-evt="dm_click" hidden>Escribir por Instagram</a></div></div></div></main>
 {footer()}"""
+    card = f"""{header('home')}
+<main id="main"><div class="wrap center"><div id="cardWrap" class="cardpage" aria-live="polite"><h1>Cargando <em>tu tarjeta…</em></h1></div>
+<p class="hint" style="text-align:center;margin-top:28px">Cada cita suma un sello. ¿Dudas? <a href="{wa('Hola Pilar, tengo una pregunta sobre mi tarjeta Catta.') if WAN else DM}" target="_blank" rel="noopener">Escríbele a Pilar</a>.</p></div></main>
+{footer()}"""
+    out['card'] = page('card', 'Mi tarjeta de sellos | Catta Nails 29', 'Tu tarjeta de sellos de Catta Nails 29: cada cita suma un sello y cada amiga que viene con tu enlace, también.', card, noindex=True)
     out['manage'] = page('manage', 'Gestionar mi cita | Catta Nails 29', 'Consulta, cancela o cambia tu cita en Catta Nails 29. Al cancelar, la hora queda libre para otra clienta.', mng, noindex=True)
 
     # ---------------- LEGAL ----------------
@@ -510,7 +569,8 @@ if __name__ == '__main__':
     for d in (dist, art):
         shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
         shutil.copytree(os.path.join(ROOT, 'site', 'img'), os.path.join(d, 'img'))
-    names = {'admin': 'admin.html', 'home': 'index.html', 'form': 'formacion.html', 'svc': 'unas-alcantarilla.html', 'legal': 'aviso-legal-privacidad.html', 'thanks': 'gracias.html', 'book': 'reservar.html', 'bookok': 'reserva-enviada.html', 'manage': 'mi-cita.html', '404': '404.html'}
+        shutil.copytree(os.path.join(ROOT, 'site', 'vid'), os.path.join(d, 'vid'))
+    names = {'admin': 'admin.html', 'home': 'index.html', 'form': 'formacion.html', 'svc': 'unas-alcantarilla.html', 'legal': 'aviso-legal-privacidad.html', 'thanks': 'gracias.html', 'book': 'reservar.html', 'bookok': 'reserva-enviada.html', 'card': 'tarjeta.html', 'manage': 'mi-cita.html', '404': '404.html'}
     for mode, base in (('dist', dist), ('art', art)):
         pages = make(mode)
         write(base, {names[k]: v for k, v in pages.items()})

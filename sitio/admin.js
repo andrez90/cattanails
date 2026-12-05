@@ -19,13 +19,23 @@ var LEADST={nuevo:'Nueva',contactado:'Contactada',interesada:'Interesada',inscri
 var METODOS={efectivo:'Efectivo',tarjeta:'Tarjeta',bizum:'Bizum',transferencia:'Transferencia',otro:'Otro'};
 var CATING={salon:'Salón',curso:'Curso',producto:'Producto',otro:'Otro'};
 var CATGAS={material:'Material',alquiler:'Alquiler',suministros:'Luz, agua, internet',publicidad:'Publicidad',formacion:'Formación',impuestos:'Impuestos',otro:'Otro'};
-var KINDS={confirmacion:'Confirmación de cita',recordatorio:'Recordatorio (24 h antes)',gracias:'Gracias tras la cita',vuelve:'Vuelve a reservar (4 semanas, si no tiene cita)',curso:'Respuesta a solicitud del curso',lista:'Respuesta a lista del curso'};
+var KINDS={confirmacion:'Confirmación de cita',recordatorio:'Recordatorio (24 h antes)',gracias:'Gracias tras la cita',vuelve:'Vuelve a reservar (4 semanas, si no tiene cita)',curso:'Respuesta a solicitud del curso',lista:'Respuesta a lista del curso',sello:'Sello de la tarjeta (tras la cita)',premio:'Tarjeta completa (premio)',referido:'Una amiga vino con su enlace',tarjeta:'Enviar tarjeta y enlace de amigas',canje:'Premio usado',recupera:'Recuperar desertoras (automático)',aviso:'Cancelación por calamidad',campana:'Campañas (texto de cada campaña)'};
 var TPLDEF={confirmacion:'Hola {nombre}, soy Pilar de Catta Nails 29. Tu cita de {servicio} quedó reservada para el {fecha} a las {hora} (código {codigo}). Te pido llegar puntual: trabajo con horarios justos y si llegas tarde puede que no pueda atenderte. Si necesitas cancelar: {enlace}',
   recordatorio:'Hola {nombre} 😊 Te recuerdo tu cita de {servicio} mañana {fecha} a las {hora} en Catta Nails 29. ¿Me confirmas que vienes? Respóndeme SÍ. Recuerda llegar a tu hora. Si no puedes venir, cancélala aquí para liberar la hora: {enlace}',
   gracias:'Gracias por venir, {nombre}. Si te gustó el resultado, me ayudarías mucho dejando tu opinión en Google o etiquetándome en Instagram @catta_nails29.',
   vuelve:'Hola {nombre}, ya va tocando volver a hacerte las uñas 💅 Reserva tu hora aquí: {web}/reservar',
   curso:'Hola {nombre}, soy Pilar de Catta Nails 29. Recibí tu solicitud para el curso de uñas. Te escribo para contarte fechas, duración y precio. ¿Cuándo te viene bien hablar?',
-  lista:'Hola {nombre}, soy Pilar de Catta Nails 29. Te apunté a la lista del curso: te aviso en cuanto abra el próximo grupo.'};
+  lista:'Hola {nombre}, soy Pilar de Catta Nails 29. Te apunté a la lista del curso: te aviso en cuanto abra el próximo grupo.',
+  sello:'Gracias por venir, {nombre} 💖 Sumaste un sello en tu tarjeta Catta: llevas {sellos} de {meta} y al completarla te llevas {premio}. Mírala aquí: {tarjeta} Y si te gustaron tus uñas, me ayudas mucho con tu opinión en Google o etiquetándome en Instagram @catta_nails29.',
+  premio:'¡{nombre}, completaste tu tarjeta Catta! 🎉 Te has ganado {premio}. Díselo a Pilar en tu próxima cita. Reserva aquí: {web}/reservar',
+  referido:'Hola {nombre}, {amiga} vino al salón con tu enlace. ¡Sumaste un sello! Llevas {sellos} de {meta}. Tu tarjeta: {tarjeta}',
+  tarjeta:'Hola {nombre}, esta es tu tarjeta Catta: {tarjeta} Cada cita suma un sello y al llegar a {meta} te llevas {premio}. Si una amiga reserva con tu enlace {ref} y viene, sumas otro sello.',
+  canje:'Hola {nombre}, ya disfrutaste tu premio de la tarjeta Catta. ¡Empiezas una nueva! Gracias por confiar en mí 💖',
+  recupera:'Hola {nombre}, soy Pilar de Catta Nails 29. Hace tiempo que no te veo y te echo de menos en el salón 💅 Para que vuelvas te regalo {oferta}. Reserva aquí: {web}/reservar',
+  aviso:'Hola {nombre}, soy Pilar de Catta Nails 29. Lo siento mucho: por {motivo} no puedo atenderte en tu cita de {servicio} del {fecha} a las {hora}. Elige otra hora aquí y te la guardo con prioridad: {web}/reservar o respóndeme y te busco hueco.',
+  campana:'(cada campaña lleva su propio texto)'};
+/* listas de clientas (se calculan solas con sus citas) */
+var LISTAS={recurrente:['Recurrentes','Vienen seguido: 2 visitas o más y siguen activas.'],nueva:['Nuevas','Una sola visita o su primera cita reservada.'],por_volver:['Por volver','Vinieron pero no han vuelto a reservar.'],desertora:['Desertoras','Hace mucho que no vienen.'],sin_visitas:['Sin visitas','Reservaron pero aún no han venido.']};
 /* Textos de la web que se pueden cambiar sin código (la web los lee al cargar) */
 var TEXTS=[['site.url','Dirección de tu web','Ej.: https://tudominio.com — se usa en los enlaces de los mensajes de WhatsApp.'],['site.aviso','Aviso arriba de todo (promoción, vacaciones…)','Ej.: Del 24 al 26 de diciembre el salón está cerrado. Vacío = no se muestra.'],
   ['site.hero_badge','Etiqueta pequeña del inicio','Ej.: Reserva online · sin llamadas'],
@@ -114,7 +124,7 @@ function start(){
 var TABS=[['inicio','Inicio','M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'],['agenda','Agenda','M7 3v3M17 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z'],
   ['clientas','Clientas','M16 19a4 4 0 0 0-8 0M12 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6z'],['curso','Formación','M3 8l9-4 9 4-9 4zM7 10v5c3 2 7 2 10 0v-5'],
   ['finanzas','Finanzas','M4 19V9M10 19V5M16 19v-7M21 19H3'],['whatsapp','WhatsApp','M12 3C6.9 3 3 6.6 3 11.1c0 2.3 1 4.3 2.7 5.8L5 21l4.3-1.9c.9.2 1.8.3 2.7.3 5.1 0 9-3.6 9-8.1S17.1 3 12 3z'],
-  ['web','Mi web','M4 5h16v12H4zM8 21h8M12 17v4']];
+  ['campanas','Campañas','M3 10v4h3l6 4V6L6 10zM16 9a3 3 0 0 1 0 6M19 6a7 7 0 0 1 0 12'],['web','Mi web','M4 5h16v12H4zM8 21h8M12 17v4']];
 var cur='inicio';
 function shell(){
   app.innerHTML='<div class="shell"><aside class="side"><div class="brand">CATTA <small>Panel</small></div><nav id="nav">'+
@@ -129,7 +139,7 @@ function shell(){
 function go(t){cur=t;try{history.replaceState(null,'','#'+t)}catch(e){}
   $$('#nav [data-tab]').forEach(function(b){b.setAttribute('aria-current',b.getAttribute('data-tab')===t?'page':'false')});
   var v=$('#view');v.innerHTML='<p class="loading">Cargando…</p>';v.focus({preventScroll:true});window.scrollTo(0,0);
-  ({inicio:vInicio,agenda:vAgenda,clientas:vClientas,curso:vCurso,finanzas:vFinanzas,whatsapp:vWa,web:vWeb})[t]().catch(fail);badges()}
+  ({inicio:vInicio,agenda:vAgenda,clientas:vClientas,curso:vCurso,finanzas:vFinanzas,whatsapp:vWa,campanas:vCampanas,web:vWeb})[t]().catch(fail);badges()}
 function badges(){rpc('adm_dashboard').then(function(d){setB('curso',d.leads_nuevos);setB('whatsapp',d.wa_pendientes)}).catch(function(){})}
 function setB(k,n){var b=$('[data-b="'+k+'"]');if(b){b.hidden=!n;b.textContent=n>99?'99+':n}}
 function settings(force){if(SET&&!force)return Promise.resolve(SET);return rpc('adm_settings_get').then(function(s){SET=s;return s})}
@@ -172,16 +182,18 @@ function vInicio(){var tm=iso(addDays(new Date(),1));return Promise.all([rpc('ad
     (d.leads_nuevos?'<button type="button" class="qk hot" data-go="curso"><b>'+d.leads_nuevos+'</b> interesadas nuevas en el curso</button>':'')+
     '<button type="button" class="qk wa" data-sum="0">📲 Resumen de hoy a mi WhatsApp</button><button type="button" class="qk wa" data-sum="1">📲 Resumen de mañana</button><button type="button" class="qk" data-go="agenda"><b>'+(+d.proximas7)+'</b> citas en los próximos 7 días</button><button type="button" class="qk" id="qnew">+ Nueva cita</button><button type="button" class="qk" id="qexp">+ Apuntar un gasto</button></div>'+
     '<section class="card"><h2>Hoy</h2><div id="today">'+(d.hoy.length?d.hoy.map(apptCard).join(''):'<p class="empty">Hoy no tienes citas. Comparte tu enlace de reservas en Instagram para llenar huecos.</p>')+'</div></section>'+
-    '<section class="card"><div class="row"><h2>Mañana: confirma asistencia ('+man.filter(function(a){return a.asistencia}).length+'/'+man.length+')</h2></div><p class="hint">Envía el recordatorio con un toque y marca «Confirmó» cuando te responda.</p><div id="manana">'+
+    '<section class="card"><div class="row"><h2>Mañana: confirma asistencia ('+man.filter(function(a){return a.asistencia}).length+'/'+man.length+')</h2>'+(man.length>1?'<button type="button" class="btn sm wa" id="remall">Recordar a todas en cadena</button>':'')+'</div><p class="hint">Envía el recordatorio con un toque y marca «Confirmó» cuando te responda.</p><div id="manana">'+
       (man.length?man.map(function(a){var p=a.fecha.split('-');var t=(tp.recordatorio||TPLDEF.recordatorio).split('{nombre}').join(first(a.nombre)).split('{servicio}').join(a.servicio).split('{fecha}').join(p[2]+'/'+p[1]).split('{hora}').join(a.hora).split('{enlace}').join(SITE+'/mi-cita').split('{web}').join(SITE);
         return '<div class="li conf"><span><b>'+esc(a.hora)+'</b> '+esc(a.nombre)+' · '+esc(a.servicio)+(a.asistencia?' <span class="tag completada">✓ Confirmó</span>':'')+'</span><span class="acts"><a class="btn sm wa" href="'+esc(waLink(a.telefono,t))+'" target="_blank" rel="noopener">Recordar</a>'+
           (a.asistencia?'<button type="button" class="btn sm ghost" data-conf="'+esc(a.id)+'" data-on="0">Quitar ✓</button>':'<button type="button" class="btn sm" data-conf="'+esc(a.id)+'" data-on="1">Confirmó ✓</button>')+'</span></div>'}).join(''):'<p class="empty sm">Mañana no hay citas.</p>')+'</div></section>');
   $$('[data-go]',v).forEach(function(b){b.onclick=function(){go(b.dataset.go)}});
   $$('[data-sum]',v).forEach(function(b){b.onclick=function(){sendSummary(+b.dataset.sum)}});
   $('#qnew').onclick=function(){newAppt(iso(new Date()),vInicio)};$('#qexp').onclick=function(){newMoney('expense',vInicio)};
+  var ra=$('#remall');if(ra)ra.onclick=function(){chain(man.filter(function(a){return !a.asistencia}).map(function(a){var p=a.fecha.split('-');return {telefono:a.telefono,nombre:a.nombre,tipo:'recordatorio',texto:fillT(tp.recordatorio||TPLDEF.recordatorio,{nombre:first(a.nombre),servicio:a.servicio,fecha:p[2]+'/'+p[1],hora:a.hora,enlace:SITE+'/mi-cita',web:SITE})}}),vInicio)};
   apptActions($('#today'),function(){vInicio();badges()});apptActions($('#manana'),function(){vInicio()});
 })}
 
+function fillT(t,v){Object.keys(v).forEach(function(k){t=t.split('{'+k+'}').join(v[k]==null?'':v[k])});return t}
 /* Resumen del día al propio WhatsApp de Pilar (chat «Mensaje para mí»): sin API, un toque */
 function sendSummary(off){var w=window.open('about:blank','_blank');var d=iso(addDays(new Date(),off));
   Promise.all([rpc('adm_appointments',{p_from:d,p_to:d}),settings()]).then(function(r){var list=r[0].filter(function(a){return a.estado==='confirmada'||a.estado==='completada'}),num=r[1].settings.wa_number;
@@ -222,16 +234,92 @@ function newAppt(day,reload){settings().then(function(s){var sv=s.services.filte
   f.elements.sv.onchange=fill;fill()}).catch(fail)}
 
 /* ---------- CLIENTAS ---------- */
-function vClientas(q){q=q||'';return rpc('adm_customers',{p_q:q}).then(function(list){
-  var v=V('<header class="vh"><h1>Clientas</h1><p>'+list.length+' en tu agenda</p></header><div class="search"><input type="search" id="cq" placeholder="Busca por nombre o teléfono" value="'+esc(q)+'" aria-label="Buscar clienta"></div>'+
-    '<div class="grid" id="cl">'+(list.length?list.map(function(c){return '<article class="cli"><div><strong>'+esc(c.nombre)+'</strong><span>'+esc(c.telefono)+'</span></div>'+
-      '<div class="stats"><span><b>'+(+c.visitas)+'</b> visitas</span><span><b>'+eur(c.gastado)+'</b> gastado</span>'+(c.no_show?'<span class="warn"><b>'+c.no_show+'</b> no vino</span>':'')+'</div>'+
-      (c.proxima?'<p class="hint">Próxima cita: '+esc(new Date(c.proxima).toLocaleString('es-ES',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))+'</p>':c.ultima?'<p class="hint">Última visita: '+esc(new Date(c.ultima).toLocaleDateString('es-ES',{day:'numeric',month:'short'}))+'</p>':'')+
+var cseg='';
+function dots(n,m){n=Math.max(0,+n||0);m=+m||5;var f=Math.min(n,m),o='';for(var i=0;i<m;i++)o+='<i'+(i<f?' class="on"':'')+'></i>';return '<span class="dots" role="img" aria-label="'+n+' sellos de '+m+'">'+o+'</span>'}
+function vClientas(q){q=q||'';return Promise.all([rpc('adm_customers',{p_q:q,p_seg:cseg||null}),rpc('adm_segments')]).then(function(R){var list=R[0],sg=R[1],L=sg.listas||{},meta=+sg.fid.meta||5,tot=Object.keys(L).reduce(function(x,k){return x+ +L[k]},0);
+  var chips='<div class="chips" role="group" aria-label="Listas de clientas"><button type="button" data-seg="" aria-pressed="'+(!cseg)+'">Todas <b>'+tot+'</b></button>'+Object.keys(LISTAS).map(function(k){return '<button type="button" data-seg="'+k+'" aria-pressed="'+(cseg===k)+'" title="'+esc(LISTAS[k][1])+'">'+LISTAS[k][0]+' <b>'+(+L[k]||0)+'</b></button>'}).join('')+'</div>';
+  var v=V('<header class="vh"><h1>Clientas</h1><p>'+(cseg?esc(LISTAS[cseg][1]):'Todas tus clientas, separadas en listas según cuándo vinieron.')+'</p></header>'+chips+
+    '<div class="row tools2"><div class="search"><input type="search" id="cq" placeholder="Busca por nombre o teléfono" value="'+esc(q)+'" aria-label="Buscar clienta"></div>'+
+    '<button type="button" class="btn sm" id="tocamp">Crear campaña para '+(cseg?esc(LISTAS[cseg][0].toLowerCase()):'todas')+'</button></div>'+
+    (sg.premios_listos?'<p class="ok">'+sg.premios_listos+' clienta(s) con la tarjeta completa: canjea su premio en su próxima cita.</p>':'')+
+    '<div class="grid" id="cl">'+(list.length?list.map(function(c){var ls=LISTAS[c.lista]||['',''];return '<article class="cli"><div><strong>'+esc(c.nombre)+'</strong><span>'+esc(c.telefono)+'</span></div>'+
+      '<div class="stats"><span class="tag seg-'+esc(c.lista)+'">'+esc(ls[0])+'</span><span><b>'+(+c.visitas)+'</b> visitas</span><span><b>'+eur(c.gastado)+'</b></span>'+(c.no_show?'<span class="warn"><b>'+c.no_show+'</b> no vino</span>':'')+'</div>'+
+      '<div class="card-fid">'+dots(c.sellos,meta)+'<span><b>'+(+c.sellos)+'</b>/'+meta+' sellos'+(+c.amigas?' · '+c.amigas+' amiga(s) traída(s)':'')+'</span></div>'+
+      (c.proxima?'<p class="hint">Próxima cita: '+esc(new Date(c.proxima).toLocaleString('es-ES',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))+'</p>':c.ultima?'<p class="hint">Última visita: '+esc(new Date(c.ultima).toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'numeric'}))+'</p>':'')+
+      (c.referida_por?'<p class="hint">La trajo: '+esc(c.referida_por)+'</p>':'')+(c.sin_promos?'<p class="warn">No quiere promociones</p>':'')+
       (c.notas?'<p class="note">'+esc(c.notas)+'</p>':'')+
-      '<div class="acts"><a class="btn sm wa" href="'+esc(waLink(c.telefono,'Hola '+first(c.nombre)+', soy Pilar de Catta Nails 29. '))+'" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="btn sm ghost" data-note="'+esc(c.id)+'" data-n="'+esc(c.nombre)+'" data-v="'+esc(c.notas||'')+'">Notas</button></div></article>'}).join(''):'<p class="empty">Todavía no hay clientas. Aparecen solas cuando reservan en la web o cuando apuntas una cita.</p>')+'</div>');
+      '<div class="acts"><a class="btn sm wa" href="'+esc(waLink(c.telefono,'Hola '+first(c.nombre)+', soy Pilar de Catta Nails 29. '))+'" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="btn sm ghost" data-fid="'+esc(c.id)+'">Tarjeta</button><button type="button" class="btn sm ghost" data-note="'+esc(c.id)+'" data-n="'+esc(c.nombre)+'" data-v="'+esc(c.notas||'')+'">Notas</button></div></article>'}).join(''):'<p class="empty">'+(cseg?'No hay clientas en esta lista ahora mismo.':'Todavía no hay clientas. Aparecen solas cuando reservan en la web o cuando apuntas una cita.')+'</p>')+'</div>');
+  $$('[data-seg]',v).forEach(function(b){b.onclick=function(){cseg=b.dataset.seg;vClientas($('#cq').value).catch(fail)}});
+  $('#tocamp').onclick=function(){campForm(cseg?[cseg]:['todas'])};
   var t;$('#cq').oninput=function(e){clearTimeout(t);var x=e.target.value;t=setTimeout(function(){vClientas(x).then(function(){var i=$('#cq');i.focus();i.setSelectionRange(x.length,x.length)}).catch(fail)},350)};
-  $('#cl').onclick=function(e){var b=e.target.closest('[data-note]');if(!b)return;modal('Notas de '+b.dataset.n,'<p class="hint">Gustos, alergias que te cuente, colores favoritos… Solo lo ves tú.</p><textarea name="t" rows="6" maxlength="2000">'+esc(b.dataset.v)+'</textarea>',
+  $('#cl').onclick=function(e){var f=e.target.closest('[data-fid]');if(f){var c=list.filter(function(x){return x.id===f.dataset.fid})[0];if(c)fidModal(c,sg.fid);return}
+    var b=e.target.closest('[data-note]');if(!b)return;modal('Notas de '+b.dataset.n,'<p class="hint">Gustos, alergias que te cuente, colores favoritos… Solo lo ves tú.</p><textarea name="t" rows="6" maxlength="2000">'+esc(b.dataset.v)+'</textarea>',
     function(f){return rpc('adm_customer_note',{p_id:b.dataset.note,p_notes:f.elements.t.value}).then(function(){toast('Notas guardadas');vClientas($('#cq').value)})})};
+})}
+/* tarjeta de fidelidad de una clienta */
+function fidModal(c,fid){var meta=+fid.meta||5;rpc('adm_loyalty',{p_action:'ver',p:{customer_id:c.id}}).then(chk).then(function(r){
+  var H={visita:'Visita',referido:'Amiga traída',ajuste:'Ajuste',canje:'Premio usado'};
+  var f=modal('Tarjeta de '+first(c.nombre),'<div class="card-fid big">'+dots(r.sellos,meta)+'<span><b>'+r.sellos+'</b> de '+meta+' sellos. Premio: '+esc(fid.premio)+'</span></div>'+
+    '<p class="hint">Cada cita marcada como «Hecha» suma un sello sola. Si una amiga reserva con su enlace y viene, también suma.</p>'+
+    '<p class="hint">Su enlace para amigas: <b>'+esc(c.ref)+'</b></p>'+
+    '<div class="acts"><button type="button" class="btn sm" data-a="enviar">Enviarle su tarjeta por WhatsApp</button><button type="button" class="btn sm ghost" data-a="mas">+1 sello</button><button type="button" class="btn sm ghost" data-a="menos">−1 sello</button>'+
+    (r.sellos>=meta?'<button type="button" class="btn sm" data-a="canje">Canjear premio</button>':'')+'</div>'+
+    '<label class="chk"><input type="checkbox" id="promo"'+(c.sin_promos?'':' checked')+'> Acepta recibir promociones y campañas</label>'+
+    '<h4>Historial</h4>'+(r.historial.length?r.historial.map(function(h){return '<div class="li"><span>'+esc(H[h.tipo]||h.tipo)+(h.nota?' · '+esc(h.nota):'')+'</span><small>'+(h.puntos>0?'+':'')+h.puntos+' · '+esc(h.fecha)+'</small></div>'}).join(''):'<p class="empty sm">Sin sellos todavía.</p>'));
+  f.onclick=function(e){var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a,p={customer_id:c.id};
+    var call=a==='mas'?rpc('adm_loyalty',{p_action:'ajuste',p:{customer_id:c.id,points:1,note:'Sello manual'}}):a==='menos'?rpc('adm_loyalty',{p_action:'ajuste',p:{customer_id:c.id,points:-1,note:'Sello quitado'}}):rpc('adm_loyalty',{p_action:a,p:p});
+    call.then(chk).then(function(){toast(a==='enviar'?'Tarjeta lista en WhatsApp → Por enviar':a==='canje'?'Premio canjeado: aviso preparado en WhatsApp':'Sellos actualizados');$('#modal').hidden=true;vClientas($('#cq')?$('#cq').value:'');badges()}).catch(fail)};
+  $('#promo',f).onchange=function(e){rpc('adm_loyalty',{p_action:'promos',p:{customer_id:c.id,on:e.target.checked}}).then(function(){toast(e.target.checked?'Recibirá promociones':'No recibirá promociones')}).catch(fail)};
+}).catch(fail)}
+
+/* ---------- CAMPAÑAS, FIDELIDAD Y CALAMIDAD ---------- */
+var PRESETS=[['Mes especial','Hola {nombre} 💅 Este mes en Catta Nails 29 tenemos {oferta}, válido hasta el {hasta}. Reserva tu hora aquí: {web}/reservar'],
+  ['Día especial','Hola {nombre}, se acerca un día especial y quiero que lo celebres con unas uñas bonitas 💖 {oferta} hasta el {hasta}. Reserva aquí: {web}/reservar'],
+  ['Te echo de menos','Hola {nombre}, soy Pilar de Catta Nails 29. Hace tiempo que no te veo 🥺 Para que vuelvas te regalo {oferta} hasta el {hasta}. Reserva aquí: {web}/reservar'],
+  ['Trae a una amiga','Hola {nombre} 💕 Si una amiga reserva con tu enlace {ref} y viene, sumas un sello en tu tarjeta Catta (llevas {sellos} de {meta}). Y este mes: {oferta}.']];
+function campForm(pre){var segs=pre||['desertora'];
+  var f=modal('Nueva campaña','<label>Nombre (solo lo ves tú)<input name="n" maxlength="80" placeholder="Ej.: Diciembre especial" required></label>'+
+    '<fieldset class="chips2"><legend>¿A qué listas?</legend><label><input type="checkbox" name="s" value="todas"'+(segs.indexOf('todas')>=0?' checked':'')+'> Todas</label>'+Object.keys(LISTAS).map(function(k){return '<label><input type="checkbox" name="s" value="'+k+'"'+(segs.indexOf(k)>=0?' checked':'')+'> '+LISTAS[k][0]+'</label>'}).join('')+'</fieldset>'+
+    '<p class="hint" id="cnt">Calculando…</p>'+
+    '<div class="presets">'+PRESETS.map(function(p,i){return '<button type="button" class="btn sm ghost" data-pre="'+i+'">'+esc(p[0])+'</button>'}).join('')+'</div>'+
+    '<label>Oferta o regalo<input name="o" maxlength="200" placeholder="Ej.: un 15 % en manos con Base Rubber"></label><label>Válida hasta<input name="h" type="date"></label>'+
+    '<label>Mensaje<textarea name="b" rows="5" maxlength="900" required>'+esc(PRESETS[segs.indexOf('desertora')>=0?2:0][1])+'</textarea></label>'+
+    '<p class="hint">Se rellenan solos: {nombre} {oferta} {hasta} {web} {tarjeta} {ref} {sellos} {meta}. Al final se añade «Si prefieres no recibir promociones, respóndeme BAJA». Las clientas que dijeron que no quieren promociones no reciben nada.</p>',
+    function(f){var s=$$('input[name=s]:checked',f).map(function(i){return i.value});if(!s.length){toast('Elige al menos una lista.',true);return false}
+      return rpc('adm_campaign',{p_action:'create',p:{name:val(f,'n')||'Campaña',segments:s,body:f.elements.b.value,offer:val(f,'o'),valid_until:val(f,'h')}}).then(chk).then(function(r){
+        toast(r.total+' mensajes preparados en WhatsApp → Por enviar');badges();if(cur==='campanas')vCampanas()})},'Preparar mensajes');
+  function count(){var s=$$('input[name=s]:checked',f).map(function(i){return i.value});if(!s.length){$('#cnt').textContent='Elige al menos una lista.';return}
+    rpc('adm_campaign',{p_action:'preview',p:{segments:s}}).then(function(r){$('#cnt').textContent=r.total?'Le llegará a '+r.total+' clienta(s): '+r.muestra.map(first).join(', ')+(r.total>r.muestra.length?'…':''):'Ninguna clienta en esas listas ahora mismo.'}).catch(function(){})}
+  f.onchange=function(e){if(e.target.name==='s')count()};count();
+  f.onclick=function(e){var b=e.target.closest('[data-pre]');if(b)f.elements.b.value=PRESETS[+b.dataset.pre][1]}}
+function vCampanas(){return Promise.all([rpc('adm_campaign',{p_action:'list',p:{}}),rpc('adm_segments')]).then(function(R){var C=R[0].campanas,sg=R[1],fid=sg.fid,au=sg.auto,cfg=sg.cfg,L=sg.listas||{};
+  var v=V('<header class="vh"><h1>Campañas</h1><p>Promociones por lista, recuperar desertoras, tarjeta de sellos y cancelaciones de emergencia.</p></header>'+
+    '<div class="kpis">'+Object.keys(LISTAS).map(function(k){return '<button type="button" class="kpi lk" data-l="'+k+'"><span>'+LISTAS[k][0]+'</span><b>'+(+L[k]||0)+'</b></button>'}).join('')+'</div>'+
+    '<section class="card"><div class="row"><h2>Campañas</h2><button type="button" class="btn sm" id="nc">+ Nueva campaña</button></div><p class="hint">Elige listas, escribe la oferta y se prepara un mensaje personalizado para cada clienta. Salen desde WhatsApp → «Enviar en cadena» (un toque por clienta) o solas cuando actives la API oficial.</p>'+
+      (C.length?C.map(function(c){return '<div class="li camp"><span><b>'+esc(c.nombre)+'</b> · '+esc(c.listas.map(function(x){return x==='todas'?'Todas':(LISTAS[x]||[x])[0]}).join(', '))+(c.oferta?' · '+esc(c.oferta):'')+'</span><small>'+esc(c.fecha)+' · '+c.enviados+'/'+c.total+' enviados · '+c.volvieron+' reservaron después'+(c.pendientes?' · <button type="button" class="lnk" data-cx="'+esc(c.id)+'">Anular '+c.pendientes+' pendientes</button>':'')+'</small></div>'}).join(''):'<p class="empty sm">Aún no has creado campañas.</p>')+'</section>'+
+    '<section class="card"><h2>Recuperar desertoras automáticamente</h2><p class="hint">Cada mañana se prepara un mensaje con tu oferta para las clientas que llevan más de '+cfg.desertora_dias+' días sin venir. A cada una solo una vez cada 90 días, y nunca a quien no quiere promociones.</p>'+
+      '<form id="auf2"><label class="chk"><input type="checkbox" name="on"'+(au.activo?' checked':'')+'> Activado</label><label>Oferta<input name="o" maxlength="200" value="'+esc(au.oferta||'')+'"></label>'+
+      '<label>Mensaje (vacío = el de siempre)<textarea name="t" rows="3" maxlength="900" placeholder="'+esc(TPLDEF.recupera)+'">'+esc(au.texto||'')+'</textarea></label><label>Máximo por día<input name="pd" type="number" min="1" max="50" value="'+esc(au.por_dia||15)+'"></label><button class="btn">Guardar</button></form></section>'+
+    '<section class="card"><h2>Tarjeta de sellos y amigas</h2><p class="hint">Cada cita hecha suma un sello. Si una amiga reserva con su enlace y viene a su cita, la clienta suma otro sello. Cada clienta recibe su tarjeta y su enlace por WhatsApp.</p>'+
+      '<form id="fidf"><label class="chk"><input type="checkbox" name="on"'+(fid.activo?' checked':'')+'> Tarjeta activada</label><label>Sellos para el premio<input name="m" type="number" min="3" max="12" value="'+esc(fid.meta)+'"></label>'+
+      '<label>Premio<input name="p" maxlength="120" value="'+esc(fid.premio)+'" placeholder="Ej.: una manicura semipermanente gratis"></label><label class="chk"><input type="checkbox" name="r"'+(fid.referidos?' checked':'')+'> Las amigas que vienen suman un sello</label><button class="btn">Guardar tarjeta</button></form></section>'+
+    '<section class="card"><h2>Listas: cuándo cambia cada clienta</h2><form id="segf" class="row2"><label>Pasa a «Por volver» después de (días sin venir)<input name="r" type="number" min="15" max="120" value="'+esc(cfg.recurrente_dias)+'"></label><label>Pasa a «Desertora» después de (días)<input name="d" type="number" min="30" max="365" value="'+esc(cfg.desertora_dias)+'"></label><button class="btn">Guardar</button></form></section>'+
+    '<section class="card danger"><h2>Calamidad: cancelar citas y avisar</h2><p class="hint">Para enfermedad, urgencia o cierre imprevisto. Cancela todas las citas del rango, prepara un aviso con disculpa para cada clienta y bloquea esas horas en la web.</p>'+
+      '<form id="calf"><div class="row2"><label>Desde<input name="fd" type="date" required value="'+iso(new Date())+'"></label><label>Hora<input name="ft" type="time" value="00:00"></label><label>Hasta<input name="td" type="date" required value="'+iso(new Date())+'"></label><label>Hora<input name="tt" type="time" value="23:59"></label></div>'+
+      '<label>Motivo (sale en el mensaje)<input name="m" maxlength="150" placeholder="un problema de salud" required></label><label>Mensaje (vacío = el de siempre)<textarea name="t" rows="3" maxlength="900" placeholder="'+esc(TPLDEF.aviso)+'"></textarea></label>'+
+      '<label class="chk"><input type="checkbox" name="b" checked> Bloquear esas horas para que nadie reserve</label><button class="btn danger">Ver citas afectadas</button></form></section>');
+  $$('[data-l]',v).forEach(function(b){b.onclick=function(){cseg=b.dataset.l;go('clientas')}});
+  $('#nc').onclick=function(){campForm()};
+  v.onclick=function(e){var b=e.target.closest('[data-cx]');if(b)rpc('adm_campaign',{p_action:'cancel',p:{id:b.dataset.cx}}).then(function(r){toast(r.anulados+' mensajes anulados');vCampanas();badges()}).catch(fail)};
+  $('#auf2').onsubmit=function(e){e.preventDefault();var f=e.target;rpc('adm_content_set',{p_key:'auto.desertoras',p_value:{activo:f.elements.on.checked,oferta:val(f,'o'),texto:f.elements.t.value.trim(),por_dia:+val(f,'pd')||15}}).then(function(){toast('Guardado')}).catch(fail)};
+  $('#fidf').onsubmit=function(e){e.preventDefault();var f=e.target;rpc('adm_content_set',{p_key:'fid.config',p_value:{activo:f.elements.on.checked,meta:Math.max(3,Math.min(12,+val(f,'m')||5)),premio:val(f,'p')||fid.premio,referidos:f.elements.r.checked}}).then(function(){toast('Tarjeta guardada')}).catch(fail)};
+  $('#segf').onsubmit=function(e){e.preventDefault();var f=e.target,r=+val(f,'r'),d=+val(f,'d');if(d<=r){toast('Los días de «Desertora» deben ser más que los de «Por volver».',true);return}
+    rpc('adm_content_set',{p_key:'seg.config',p_value:{recurrente_dias:r,desertora_dias:d}}).then(function(){toast('Listas actualizadas');vCampanas()}).catch(fail)};
+  $('#calf').onsubmit=function(e){e.preventDefault();var f=e.target,p={from_date:val(f,'fd'),from_time:val(f,'ft'),to_date:val(f,'td'),to_time:val(f,'tt'),reason:val(f,'m'),message:f.elements.t.value.trim(),block:f.elements.b.checked};
+    if(!p.reason){toast('Escribe el motivo.',true);return}
+    rpc('adm_calamity',{p_action:'preview',p:p}).then(chk).then(function(r){
+      modal(r.citas.length?'Se cancelarán '+r.citas.length+' cita(s)':'No hay citas en ese rango',(r.citas.length?r.citas.map(function(a){return '<div class="li"><span><b>'+esc(a.fecha.slice(8)+'/'+a.fecha.slice(5,7))+' '+esc(a.hora)+'</b> '+esc(a.nombre)+'</span><small>'+esc(a.servicio)+'</small></div>'}).join('')+'<p class="hint">Cada clienta recibe un aviso con disculpa y el enlace para elegir otra hora. No se puede deshacer.</p>':'<p>'+(p.block?'Solo se bloquearán esas horas en la web.':'No hay nada que cancelar.')+'</p>'),
+        r.citas.length||p.block?function(){return rpc('adm_calamity',{p_action:'run',p:p}).then(chk).then(function(x){toast(x.canceladas+' citas canceladas. Avisos listos en WhatsApp');badges();go('whatsapp')})}:null,r.citas.length?'Cancelar y avisar':'Bloquear horas')}).catch(fail)};
 })}
 
 /* ---------- FORMACIÓN (inscritas) ---------- */
@@ -294,9 +382,17 @@ function newMoney(kind,reload,pre){pre=pre||{};var t=iso(new Date());
       return rpc('adm_money',{p_action:kind,p:p}).then(function(){toast(kind==='pay'?'Ingreso apuntado':'Gasto apuntado');reload()})},'Guardar')}
 
 /* ---------- WHATSAPP ---------- */
+/* Enviar en cadena: un toque por mensaje (WhatsApp no permite envíos masivos desde la app sin la API oficial) */
+function chain(msgs,done){var i=0;if(!msgs.length){toast('No hay mensajes por enviar.');return}
+  function show(){var m=msgs[i];var f=modal('Enviar en cadena · '+(i+1)+' de '+msgs.length,'<p><b>'+esc(m.nombre||m.telefono)+'</b> · '+esc(KINDS[m.tipo]||'Mensaje')+'</p><p class="msgtxt">'+esc(m.texto)+'</p>'+
+      '<div class="acts"><a class="btn wa big" id="chgo" href="'+esc(waLink(m.telefono,m.texto))+'" target="_blank" rel="noopener">Abrir WhatsApp y pasar a la siguiente</a><button type="button" class="btn ghost" id="chskip">Saltar</button></div><p class="hint">Se marca como enviado al abrirlo. Vuelve a esta pestaña después de darle a enviar.</p>');
+    $('#chgo',f).onclick=function(){if(m.id)rpc('adm_wa',{p_action:'mark',p:{id:m.id,status:'manual'}}).catch(function(){});next()};
+    $('#chskip',f).onclick=next}
+  function next(){i++;if(i<msgs.length)setTimeout(show,250);else{$('#modal').hidden=true;toast('¡Listo! Cadena terminada.');if(done)done()}}
+  show()}
 function vWa(){return Promise.all([rpc('adm_wa',{p_action:'list',p:{}}),settings(true)]).then(function(r){var d=r[0],c=r[1].content,tp=c['wa.templates']||{},auto=c['wa.cloud']||{activo:false,plantillas:{}};
   var v=V('<header class="vh"><h1>WhatsApp</h1><p>Mensajes que la agenda prepara sola: confirmaciones, recordatorios, gracias y respuestas al curso.</p></header>'+
-    '<section class="card"><div class="row"><h2>Por enviar ('+d.pendientes.length+')</h2><button type="button" class="btn sm ghost" id="free">+ Mensaje nuevo</button></div>'+
+    '<section class="card"><div class="row"><h2>Por enviar ('+d.pendientes.length+')</h2><span class="acts">'+(d.pendientes.length>1?'<button type="button" class="btn sm wa" id="chain">Enviar en cadena ('+d.pendientes.length+')</button>':'')+'<button type="button" class="btn sm ghost" id="free">+ Mensaje nuevo</button></span></div>'+
       (auto.activo?'<p class="ok">Envío automático activado: los mensajes con plantilla aprobada salen solos cada 5 minutos.</p>':'<p class="hint">Toca «Enviar» y se abre tu WhatsApp con el mensaje escrito; solo tienes que darle a enviar. Cuando actives el envío automático, saldrán solos.</p>')+
       '<div id="pend">'+(d.pendientes.length?d.pendientes.map(function(m){return '<article class="msg"><div class="mh"><strong>'+esc(m.nombre||m.telefono)+'</strong><span>'+esc(KINDS[m.tipo]||'Mensaje')+' · '+esc(m.cuando)+'</span></div><p>'+esc(m.texto)+'</p>'+(m.error?'<p class="warn">Error del envío automático: '+esc(m.error)+'</p>':'')+
         '<div class="acts"><a class="btn sm wa" href="'+esc(waLink(m.telefono,m.texto))+'" target="_blank" rel="noopener" data-sent="'+esc(m.id)+'">Enviar</a><button type="button" class="btn sm ghost" data-skip="'+esc(m.id)+'">Descartar</button></div></article>'}).join(''):'<p class="empty">Todo al día. No hay mensajes pendientes.</p>')+'</div></section>'+
@@ -312,6 +408,7 @@ function vWa(){return Promise.all([rpc('adm_wa',{p_action:'list',p:{}}),settings
     rpc('adm_content_set',{p_key:'wa.templates',p_value:Object.keys(o).length?o:null}).then(function(){toast('Textos guardados');settings(true)}).catch(fail)};
   $('#auf').onsubmit=function(e){e.preventDefault();var f=e.target,pl={};Object.keys(KINDS).forEach(function(k){var n=f.elements['n_'+k].value.trim();if(n)pl[k]={nombre:n,idioma:'es',variables:f.elements['v_'+k].value.split(',').map(function(x){return x.trim().replace(/[{}]/g,'')}).filter(Boolean)}});
     rpc('adm_content_set',{p_key:'wa.cloud',p_value:{activo:f.elements.on.checked,plantillas:pl}}).then(function(){toast('Guardado');settings(true)}).catch(fail)};
+  var chb=$('#chain');if(chb)chb.onclick=function(){var n=new Date(),k=iso(n)+' '+pad(n.getHours())+':'+pad(n.getMinutes());var ya=d.pendientes.filter(function(m){return m.cuando<=k});chain(ya.length?ya:d.pendientes,function(){vWa();badges()})};
   $('#free').onclick=function(){modal('Mensaje nuevo','<label>Teléfono<input name="ph" type="tel" inputmode="tel" placeholder="612 345 678" required></label><label>Mensaje<textarea name="t" rows="4" maxlength="900">Hola, soy Pilar de Catta Nails 29. </textarea></label>',
     function(f){var ph=val(f,'ph').replace(/[^0-9+]/g,'');if(/^[67]\d{8}$/.test(ph))ph='34'+ph;if(ph.replace(/\D/g,'').length<9){toast('Revisa el teléfono.',true);return false}window.open(waLink(ph,f.elements.t.value),'_blank','noopener')},'Abrir WhatsApp')};
 })}

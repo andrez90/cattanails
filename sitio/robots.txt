@@ -1,5 +1,30 @@
 User-agent: *
 Allow: /
 Disallow: /admin
+Disallow: /mi-cita
+Disallow: /reserva-enviada
+Disallow: /gracias
+Disallow: /tarjeta
+Disallow: /r/
+
+# Buscadores con IA: permitidos para que puedan recomendar el salón y los cursos
+User-agent: GPTBot
+Allow: /
+Disallow: /admin
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin
 
 Sitemap: https://cattanails.netlify.app/sitemap.xml
