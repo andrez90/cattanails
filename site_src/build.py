@@ -199,6 +199,10 @@ def make(mode):
                 *TEC_FAQ,
                 ('¿Dónde está el salón?', 'En Alcantarilla, Murcia (España). Te damos la dirección exacta al confirmar tu cita.'),
                 ('¿Necesito experiencia para el curso?', f'No. El curso <a href="{L("form")}">Inicio en el mundo de las uñas</a> está pensado para empezar desde cero. Si ya trabajas, tienes el curso de Perfeccionamiento.')]
+    SCENES = [('portada', 'NAIL ART', 'Nail art a mano', 'Uñas almendra con nail art negro, french y pedrería hechas por Pilar', 'Manos semipermanente'),
+              ('br1', 'RUBBER', 'Base Rubber', 'Base Rubber con french y flor rosa pintada a mano', 'Manos con refuerzo (rubber o builder)'),
+              ('sg1', 'SOFT GEL', 'Soft Gel', 'Soft Gel almendra en vino con flor pintada', 'Extensiones (polygel)'),
+              ('df2', 'DUAL FORM', 'Dual Form', 'Dual Form con french rojo, flor y pan de oro', 'Extensiones (polygel)')]
     STAMP = '<svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="stp" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#stp">Reserva tu hora ✦ Hecho a mano ✦ </textPath></text></svg>'
     def tec_block(i, t):
         k, nm, sv, who, what, ph = t
@@ -211,7 +215,7 @@ def make(mode):
 <a class="ulink" href="{bk(sv, nm)}" data-evt="reserva_click">Reservar con {nm}</a></div></article>'''
     home = f'''{header('home')}
 <main id="main">
-<section class="hx"><span class="aur aur1" aria-hidden="true"></span><span class="aur aur2" aria-hidden="true"></span><div class="wrap hx-grid">
+<section class="hx" id="hx"><svg class="goo-defs" aria-hidden="true" focusable="false"><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="10" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10"/></filter></svg><div class="hx-pin"><div class="wrap hx-grid">
 <div class="hx-copy">
 <p class="hx-brand" aria-hidden="true"><i>C</i><i>A</i><i>T</i><i>T</i><i>A</i><small>Nails 29</small></p>
 <h1><span class="w">Uñas</span> <span class="w">que</span> <span class="w">duran,</span> <em><span class="w">hechas</span> <span class="w">a</span> <span class="w">mano.</span></em></h1>
@@ -219,11 +223,17 @@ def make(mode):
 <div class="ctas"><a class="pill solid big" href="{L('book')}" data-evt="reserva_click">Reservar mi hora</a>{wabtn('WhatsApp')}</div>
 <div class="hslots" id="heroSlots" aria-live="polite"><p>Próximas horas libres</p><div class="days"><a href="{L('book')}" data-evt="reserva_click">Ver horas libres</a></div></div>
 </div>
-<figure class="hx-photo">{IM('portada', 'Uñas almendra con nail art negro, french y pedrería hechas por Pilar', prio=True)}
+<div class="hx-stage" id="hxStage">
+<div class="hx-words" aria-hidden="true">{''.join(f'<span>{w}</span>' for _,w,_,_,_ in SCENES)}</div>
+<div class="goo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="gc"></i></div>
+<div class="hx-pics">{''.join(f'<figure class="hx-pic">{IM(n, alt, prio=(i==0))}</figure>' for i,(n,_,_,alt,_) in enumerate(SCENES))}</div>
+<div class="hx-parts" aria-hidden="true">{''.join(f'<i class="pt pt{k%4}" style="--x:{x}%;--y:{y}%;--s:{sp}"></i>' for k,(x,y,sp) in enumerate([(6,12,1.4),(88,8,-1.1),(14,70,.9),(92,58,1.6),(30,4,-.7),(72,92,1.2),(2,42,-1.5),(60,2,.8),(96,32,-.9),(40,96,1.5),(20,30,1.1),(80,78,-1.3)]))}</div>
 <a class="stamp" href="{L('book')}" data-evt="reserva_click" aria-label="Reservar cita">{STAMP}<b>→</b></a>
-<figcaption>Hecho por Pilar, en el salón</figcaption></figure>
+<ol class="hx-sel" aria-label="Técnicas">{''.join(f'<li><a href="{bk(sv, nm)}" data-evt="reserva_click"><span class="th">{IM(n, "")}</span><span>{nm}</span></a></li>' for n,_,nm,_,sv in SCENES)}</ol>
+</div>
 </div>
 <div class="ticker" aria-hidden="true"><div>{''.join(f'<span>{t}</span>' for t in 2*['Base Rubber','Soft Gel','Dual Form','French bien hecho','Nail art a mano alzada','Formación presencial','Alcantarilla, Murcia'])}</div></div>
+</div>
 </section>
 
 <section class="sec tecs" id="tecnicas"><div class="wrap">
@@ -247,7 +257,8 @@ def make(mode):
 
 <section class="sec" id="galeria"><div class="wrap"><div class="sec-head"><h2>Elige tu diseño <em>y reserva tu hora.</em></h2><p>Fotos reales de uñas hechas por Pilar. Toca «Quiero este» y tu reserva ya lleva el diseño anotado.</p></div>
 <div class="gfil" role="group" aria-label="Filtrar trabajos por técnica">{''.join(f'<button type="button" aria-pressed="{"true" if k=="todo" else "false"}" data-f="{k}">{lab}</button>' for k,lab in GCATS)}</div>
-<div class="gal" id="gal">{''.join(f'<figure data-c="{c}">{IM(n,galt(n,nm,c))}<figcaption><span class="gt">{GNAME[c]}</span><strong>{nm}</strong><a class="pill" href="{bk(TECSERV[c], nm + " (" + GNAME[c] + ")")}" data-evt="diseno_click">Quiero este</a></figcaption></figure>' for n,nm,c in GALLERY)}</div>
+<div class="gal" id="gal">{''.join(f'<figure data-c="{c}">{IM(n,galt(n,nm,c))}<button type="button" class="fav" aria-pressed="false" aria-label="Guardar {nm} en favoritos" data-fav="{nm}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9.2-8.6C1.3 8.4 3.2 5 6.5 5c2 0 3.6 1.1 4.5 2.6C11.9 6.1 13.5 5 15.5 5 18.8 5 20.7 8.4 19.2 11.4 17 15.6 12 20 12 20z"/></svg></button><figcaption><span class="gt">{GNAME[c]}</span><strong>{nm}</strong><a class="pill" href="{bk(TECSERV[c], nm + " (" + GNAME[c] + ")")}" data-evt="diseno_click">Quiero este</a></figcaption></figure>' for n,nm,c in GALLERY)}</div>
+<p class="favbar" id="favBar" hidden aria-live="polite"><span id="favTxt"></span> <a class="pill solid" id="favGo" href="{L('book')}" data-evt="diseno_click">Reservar con mis favoritos</a></p>
 <p class="gal-empty" id="galEmpty" hidden>Aún no hay fotos de este estilo aquí. <a href="{IG}" target="_blank" rel="noopener">Mira más en Instagram</a>.</p>
 <div class="ctas" style="justify-content:center;margin-top:26px"><a class="pill solid" href="{L('book')}" data-evt="reserva_click">Reservar con otro diseño</a><a class="ulink" href="{IG}" target="_blank" rel="noopener" data-evt="ig_click">Ver más en @catta_nails29</a></div></div></section>
 
@@ -258,7 +269,7 @@ def make(mode):
 <ul><li>Base Rubber, Soft Gel y Dual Form</li><li>Nail art a mano alzada: flores, mariposas, relieves</li><li>Formación presencial desde cero y de perfeccionamiento</li></ul>
 <div class="ctas" style="margin-top:22px"><a class="pill solid" href="{L('book')}" data-evt="reserva_click">Reservar con Pilar</a><a class="ulink" href="{IG}" target="_blank" rel="noopener">Ver su Instagram</a></div></div></div></section>
 
-<section class="band sec"><div class="wrap"><div class="sec-head" style="margin-bottom:10px"><h2>Mi inicio, mi trayectoria, <em>mi carrera.</em></h2></div></div>
+<section class="band sec"><div class="wrap"><div class="sec-head" style="margin-bottom:10px"><h2>Mi inicio, mi trayectoria, <em>mi carrera.</em></h2><p>La historia de Pilar en tres fotos. Toca cada una y conócela.</p></div></div>
 <div class="line-track" id="line"></div><p class="hint">Toca una foto para verla más grande</p></section>
 
 <section class="learn band" aria-label="Formación"><div id="floaters"></div><div class="wrap">
@@ -316,41 +327,42 @@ def make(mode):
 <p class="alt">¿Prefieres el formulario original de Pilar? <a href="{TALLY}" target="_blank" rel="noopener" data-evt="tally_click">Rellénalo en Tally</a>.</p>'''
     formation = f'''{header('form', 'Solicitar plaza', '#solicitar', 'solicitar_click')}
 <main id="main">
-<section class="dark"><div class="wrap fhero"><div>
-<h1>Aprende uñas con Pilar <em>en Alcantarilla.</em></h1>
-<p>Dos cursos presenciales: uno para empezar desde cero y otro para perfeccionar Gel, Builder Gel, Polygel y Acrílico. Grupos pequeños, tu propio puesto y una formadora que trabaja cada día en su salón.</p>
+<section class="dark fhx"><div class="fhx-parts" aria-hidden="true">{''.join(f'<i class="pt pt{k%4}" data-par="{sp}" style="--x:{x}%;--y:{y}%"></i>' for k,(x,y,sp) in enumerate([(48,10,.3),(92,14,-.25),(56,86,.4),(4,92,-.2),(70,48,.35),(40,60,-.3),(86,92,.25),(98,56,-.35)]))}</div><div class="wrap fhero"><div class="fhx-copy">
+<h1><span class="w">De</span> <span class="w">cero</span> <span class="w">a</span> <em><span class="w">vivir</span> <span class="w">de</span> <span class="w">tus</span> <span class="w">manos.</span></em></h1>
+<p>Aprende con Pilar Navarrete, Master Aplicador y Future Instructor, en su propio salón de Alcantarilla. La misma técnica que sus clientas pagan cada mes, enseñada paso a paso, en grupos pequeños y con certificado al terminar.</p>
 <p class="cinfo" data-k="site.curso_info" hidden></p>
 <div class="chips"><span>100 % presencial</span><span>Certificado al terminar</span><span>Tu puesto con torno</span><a href="#cursos">Ver los dos cursos</a></div>
 <div class="ctas"><a class="pill solid glow" href="#solicitar" data-evt="solicitar_click">Solicitar mi plaza</a><a class="pill" href="{wa('Hola Pilar, quiero información sobre el curso.') if WAN else DM}" target="_blank" rel="noopener" data-evt="{'wa_click' if WAN else 'dm_click'}">Hablar con Pilar</a></div></div>
-<div class="arch">{IM('c3','Dos alumnas practicando en sus puestos durante un curso de Catta Nails 29',prio=True)}</div></div></section>
+<div class="fcol"><a class="stamp fstamp" href="#solicitar" data-evt="solicitar_click" aria-label="Solicitar plaza"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="stp2" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#stp2">Formación presencial ✦ Certificado ✦ </textPath></text></svg><b>→</b></a><div class="fc fc1" data-par="-.08">{IM('c3','Dos alumnas practicando en sus puestos durante un curso de Catta Nails 29',prio=True)}</div><div class="fc fc2" data-par=".14">{IM('c6','Alumna con su certificado del curso Inicio en el mundo de las uñas')}</div><div class="fc fc3" data-par="-.2">{IM('c4','Puesto de alumna con torno y manual del curso')}</div></div></div></section>
 
 <section class="sec" id="cursos"><div class="wrap"><div class="sec-head rv"><h2>Dos cursos, <em>según dónde estés hoy.</em></h2><p>Fechas, duración y precio te los confirma Pilar cuando te contacte.</p></div>
-<div class="courses"><article class="course rv">{IM('c5','Alumna recién graduada del curso Inicio en el mundo de las uñas junto a Pilar')}<div><h3>Inicio en el mundo de las uñas</h3><p class="tec-who">Para empezar desde cero.</p><p>Aprendes el oficio desde la base: preparación de la uña, herramientas, higiene y tus primeros trabajos completos, con Pilar a tu lado.</p><a class="pill solid" href="#solicitar" data-curso="Inicio en el mundo de las uñas" data-evt="solicitar_click">Quiero este curso</a></div></article><article class="course rv">{IM('c1','Alumna con su certificado de Perfeccionamiento en Gel, Builder Gel, Polygel y Acrílico')}<div><h3>Perfeccionamiento</h3><p class="tec-who">Para quien ya hace uñas y quiere subir de nivel.</p><p>Gel, Builder Gel, Polygel y Acrílico: estructura, formas y acabados que aguantan, con la técnica que Pilar usa cada día en el salón.</p><a class="pill solid" href="#solicitar" data-curso="Perfeccionamiento: Gel, Builder Gel, Polygel y Acrílico" data-evt="solicitar_click">Quiero este curso</a></div></article></div></div></section>
+<div class="courses"><article class="course rv">{IM('c5','Alumna recién graduada del curso Inicio en el mundo de las uñas junto a Pilar')}<div><h3>Inicio en el mundo de las uñas</h3><p class="tec-who">Para empezar desde cero.</p><p>Del miedo a la primera clienta: preparación de la uña, herramientas, higiene y tus primeros trabajos completos, con Pilar corrigiendo tu mano en cada paso.</p><a class="pill solid" href="#solicitar" data-curso="Inicio en el mundo de las uñas" data-evt="solicitar_click">Quiero este curso</a></div></article><article class="course rv">{IM('c1','Alumna con su certificado de Perfeccionamiento en Gel, Builder Gel, Polygel y Acrílico')}<div><h3>Perfeccionamiento</h3><p class="tec-who">Para quien ya hace uñas y quiere subir de nivel.</p><p>Gel, Builder Gel, Polygel y Acrílico: estructura, formas y acabados que aguantan, con la técnica que Pilar usa cada día en el salón.</p><a class="pill solid" href="#solicitar" data-curso="Perfeccionamiento: Gel, Builder Gel, Polygel y Acrílico" data-evt="solicitar_click">Quiero este curso</a></div></article></div></div></section>
 
-<section class="band sec"><div class="wrap"><div class="sec-head rv"><h2>Así son <em>las clases.</em></h2><p>Fotos reales de los cursos en el salón de Pilar.</p></div>
-<div class="clases rv">{IM('c7','Aula de formación: mesa con dos puestos, tornos, manuales del curso y aro de luz','cl-big')}{IM('c4','Puesto de alumna con torno, manual Inicio en el mundo de las uñas y bolsa del curso')}{IM('c8','Certificados de Perfeccionamiento listos para entregar a las alumnas')}{IM('c9','Pilar preparando el contenido de una clase')}</div></div></section>
+<section class="band hrz" id="clases"><div class="hrz-pin"><div class="wrap hrz-head"><h2>Así son <em>las clases.</em></h2><p>Fotos reales de los cursos en el salón de Pilar. Sigue bajando.</p></div>
+<div class="hrz-track">{''.join(f'<figure class="hrz-card">{IM(n,a)}<figcaption>{c}</figcaption></figure>' for n,a,c in [('c7','Aula de formación: mesa con dos puestos, tornos, manuales del curso y aro de luz','Tu puesto, tu torno y tu manual'),('c3','Dos alumnas practicando en sus puestos','Práctica real desde el primer día'),('c9','Pilar preparando el contenido de una clase','Cada clase, preparada por Pilar'),('c8','Certificados de Perfeccionamiento listos para entregar','Certificado al terminar'),('c2','Alumna con su certificado de Perfeccionamiento junto a Pilar','Perfeccionamiento'),('c5','Alumna recién graduada del curso Inicio en el mundo de las uñas','Inicio en el mundo de las uñas')])}</div>
+<div class="wrap"><div class="hrz-bar"><i id="hrzBar"></i></div></div></div></section>
 
-<section class="sec"><div class="wrap"><div class="sec-head rv"><span class="eyebrow">Para quién es</span><h2>Este curso es para ti <em>si quieres…</em></h2></div>
-<div class="for rv"><div><h3>Empezar desde cero</h3><p>No necesitas experiencia previa. Aprendes el oficio desde el principio, con alguien que te acompaña.</p></div>
-<div><h3>Una nueva profesión</h3><p>Aprender uñas como oficio, con técnicas reales de salón y con la guía de una profesional que tiene su propio negocio.</p></div>
-<div><h3>Libertad económica</h3><p>Crear tu propio camino y tener la opción de vivir de lo que sabes hacer.</p></div></div></div></section>
+<section class="sec"><div class="wrap"><div class="sec-head rv"><span class="eyebrow">Para quién es</span><h2>Esto es para ti <em>si quieres…</em></h2></div>
+<div class="for rv"><div><h3>Empezar aunque nunca hayas cogido una lima</h3><p>No necesitas experiencia: necesitas ganas. Empiezas por la base y sales haciendo trabajos completos, de los que una clienta paga.</p></div>
+<div><h3>Un oficio que se pide de verdad</h3><p>Base Rubber, Soft Gel, Dual Form, Polygel: aprendes lo que hoy reservan las clientas, con alguien que lo trabaja cada día en su salón.</p></div>
+<div><h3>Decidir tú cómo y cuándo trabajas</h3><p>En un salón, en tu propio local o atendiendo a tus clientas: el oficio te da opciones, y con ellas, la libertad de elegir tu camino.</p></div></div></div></section>
 
 <section class="band sec"><div class="wrap about">
 <div class="pic rv">{IM('pilar2','Pilar Navarrete, formadora, con su certificado de Future Instructor detrás')}</div>
-<div class="rv"><span class="eyebrow">Quién te enseña</span><h2 style="margin:12px 0 18px">Pilar pasó de no tener nada <em>a su propio salón.</em></h2>
-<p>De Colombia a España, Pilar construyó su salón de uñas en Alcantarilla. Está certificada como Master Aplicador y como Future Instructor, y quiere que tú también logres vivir de este oficio.</p>
-<ul><li>Formación 100 % presencial</li><li>Acompañamiento paso a paso</li><li>Las mismas técnicas que usa con sus clientas: Base Rubber, Soft Gel, Dual Form</li></ul></div></div></section>
+<div class="rv"><span class="eyebrow">Quién te enseña</span><h2 style="margin:0 0 18px">Aprende de quien <em>ya lo hizo.</em></h2>
+<p>Pilar llegó de Colombia a España sin nada y hoy tiene su propio salón en Alcantarilla, con clientas que reservan el mes siguiente antes de salir por la puerta. No te enseña teoría de libro: te enseña exactamente lo que a ella le funcionó.</p>
+<ul><li>Certificada como Master Aplicador y como Future Instructor</li><li>Trabaja cada día lo que enseña: Base Rubber, Soft Gel y Dual Form</li><li>Clases presenciales, en grupo pequeño, corrigiendo tu mano en directo</li></ul></div></div></section>
 
 <section class="sec"><div class="wrap"><div class="sec-head rv"><span class="eyebrow">Cómo entrar al curso</span><h2>Tres pasos, <em>sin compromiso.</em></h2><p>Fechas, duración y precio te los confirma Pilar cuando te contacte.</p></div>
 <ol class="steps rv" style="padding:0;margin:0"><li><h3>Rellena el formulario</h3><p>Son pocos datos y casi todo se responde con un toque. Tardas un minuto.</p></li>
 <li><h3>Pilar te conoce</h3><p>Tus respuestas le ayudan a saber si este curso es para ti y a prepararse para hablar contigo.</p></li>
-<li><h3>Empiezas tu camino</h3><p>Si estás lista para un cambio real, Pilar te acompaña paso a paso.</p></li></ol></div></section>
+<li><h3>Empiezas tu camino</h3><p>Llegas a tu puesto, coges el torno y Pilar te acompaña hasta que tu trabajo hable por ti.</p></li></ol></div></section>
 
 <section class="band sec" style="padding-block:60px"><div class="wrap"><div class="strip rv">{''.join(IM(n,TEC_ALT[n]) for n in ['df2','br1','sg2','df3'])}</div>
 <p class="hint" style="padding-top:14px">Esto es lo que vas a aprender a hacer: trabajos de Pilar en el salón.</p></div></section>
 
 <section class="dark formsec" id="solicitar"><div class="wrap formgrid">
-<div class="side rv"><span class="eyebrow" style="color:var(--acad-muted)">Solicita tu plaza</span><h2 style="margin:12px 0 16px">¿Empezamos? <em>Cuéntale a Pilar quién eres.</em></h2>
+<div class="side rv"><span class="eyebrow" style="color:var(--acad-muted)">Solicita tu plaza</span><h2 style="margin:0 0 16px">Tu primer paso <em>cabe en un minuto.</em></h2>
 <p>Cinco preguntas rápidas le ayudan a Pilar a saber si el curso es para ti y a prepararse para hablar contigo.</p>
 <ul><li>Tardas un minuto: casi todo se responde con un toque</li><li>Pilar revisa tu solicitud y te contacta</li><li>Sin pagos en este paso</li></ul></div>
 <div class="fcard rv">{form}</div></div></section>

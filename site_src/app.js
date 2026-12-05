@@ -28,7 +28,7 @@ function onScroll(){
 if(!reduce&&'IntersectionObserver' in window){
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('rv-in');e.target.classList.remove('rv-pre');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
   /* revelado suave para secciones que aún no tenían animación (mismo observador, solo transform/opacity) */
-  var extra=$$('.sec-head,.three>.box,.svc3>.box,.steps>li,.fgrid,details,.fcard,.formgrid>.side,.ctaband,.sumline');
+  var extra=$$('.sec-head,.three>.box,.svc3>.box,.steps>li,.fgrid,details,.fcard,.formgrid>.side,.ctaband,.sumline,.tec-tx,.tec-ph,.pro>li,.gal>figure,.course,.clases>img,.wall-g>figure,.svc-list>li,.strip>img');
   var seen=new Map();
   extra.forEach(function(el){if(el.classList.contains('rv')||(el.parentNode.closest&&el.parentNode.closest('.rv')))return;
     var n=(seen.get(el.parentNode)||0);seen.set(el.parentNode,n+1);el.style.transitionDelay=Math.min(n,5)*70+'ms';el.classList.add('rv')});
@@ -40,12 +40,14 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 /* ---------- polaroids (inicio) ---------- */
 var line=$('#line');
 if(line){
-  var P=[['c9',560,560,'Mi inicio','De Colombia a España, sin tener nada, preparando cada paso.'],['puesto',640,708,'Mi trayectoria','Hasta abrir su propio salón en Alcantarilla.'],['c5',560,738,'Mi carrera','Hoy forma a mujeres que salen con su certificado y su oficio.']];
+  var P=[['c9',560,560,'Mi inicio','Llegó sin nada. Se fue con un oficio.','Pilar aterrizó en España desde Colombia sin contactos, sin clientas y sin un salón donde trabajar. Tenía sus manos y una decisión: vivir de su talento. Practicó cada técnica hasta que el resultado aguantara semanas, no días, porque entendió muy pronto que una clienta vuelve cuando su manicura dura.',['De Colombia a España','Desde cero','Constancia diaria'],'Quiero empezar como ella','form'],
+    ['puesto',640,708,'Mi trayectoria','De sus primeras clientas a su propio salón.','Se formó con profesionales del sector hasta certificarse como Master Aplicador y como Future Instructor, y convirtió todo ese esfuerzo en su propio salón en Alcantarilla. Hoy sus clientas reservan la cita del mes siguiente antes de salir por la puerta: la mejor prueba de que su trabajo cumple lo que promete.',['Master Aplicador','Future Instructor','Salón propio en Alcantarilla'],'Reservar con Pilar','book'],
+    ['c5',560,738,'Mi carrera','Ahora abre el camino a otras mujeres.','Pilar enseña lo que a ella le habría gustado que alguien le enseñara al empezar: técnica real de salón, cómo cuidar a una clienta para que vuelva y cómo convertir las uñas en tu profesión. Sus alumnas salen con su certificado, sus primeros trabajos completos y la confianza de saber hacerlo.',['Dos cursos presenciales','Certificado al terminar','Alumnas graduadas'],'Ver los cursos','form']];
   var ROT=[-2.4,1.6,-1.4];
   line.innerHTML=P.map(function(p,i){return '<button type="button" class="pol" data-i="'+i+'" style="transform:rotate('+ROT[i]+'deg)" aria-label="Ver foto: '+p[3]+'">'+img(p[0],p[1],p[2],p[3],'loading="lazy"')+'<em>'+p[3]+'</em></button>'}).join('');
   var modal=$('#modal');
   line.addEventListener('click',function(e){var b=e.target.closest('.pol');if(!b)return;var p=P[+b.dataset.i];
-    modal.innerHTML='<div class="box">'+img(p[0],p[1],p[2],p[3])+'<div class="txt"><button type="button" class="x" aria-label="Cerrar">✕</button><h3>'+p[3]+'</h3><p style="color:var(--muted);margin:0">'+p[4]+'</p><a class="pill solid" style="justify-self:start" href="'+meta('formacion-url')+'">Quiero aprender con Pilar</a></div></div>';
+    modal.innerHTML='<div class="box story">'+img(p[0],p[1],p[2],p[3])+'<div class="txt"><button type="button" class="x" aria-label="Cerrar">✕</button><span class="st-k">'+p[3]+'</span><h3>'+p[4]+'</h3><p>'+p[5]+'</p><ul class="st-chips">'+p[6].map(function(c){return '<li>'+c+'</li>'}).join('')+'</ul><a class="pill solid" href="'+(p[8]==='book'?(meta('book-url')||'reservar'):meta('formacion-url'))+'" data-evt="'+(p[8]==='book'?'reserva_click':'curso_click')+'">'+p[7]+'</a></div></div>';
     modal.hidden=false;modal.querySelector('.x').focus()});
   modal.addEventListener('click',function(e){if(e.target===modal||e.target.closest('.x'))modal.hidden=true});
   addEventListener('keydown',function(e){if(e.key==='Escape')modal.hidden=true});
@@ -524,4 +526,63 @@ if(cw){
     var cp=$('#cpRef');if(cp)cp.onclick=function(){var ok=$('#cpOk');(navigator.clipboard?navigator.clipboard.writeText(c.enlace):Promise.reject()).then(function(){ok.textContent='Enlace copiado.'},function(){ok.textContent=c.enlace})};
   }).catch(fail0);
 }
+
+/* ---------- text reveal: los titulares se revelan palabra a palabra al entrar en pantalla ---------- */
+if(!reduce&&'IntersectionObserver' in window){
+  var tio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('tr-in');tio.unobserve(e.target)}})},{rootMargin:'0px 0px -12% 0px'});
+  $$('main h2').forEach(function(h){if(h.getBoundingClientRect().top<innerHeight*.9||h.closest('.hx'))return;var k=0;
+    (function walk(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType===3){var f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(w){if(!w)return;if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(w));return}
+      var sp=document.createElement('span');sp.className='tw';sp.style.transitionDelay=(k++*55)+'ms';sp.textContent=w;f.appendChild(sp)});c.parentNode.replaceChild(f,c)}else if(c.nodeType===1)walk(c)})})(h);
+    h.classList.add('tr');tio.observe(h)});
+}
+
+/* ---------- gooey blob del hero: una gota sigue el cursor (solo con ratón y sin «reducir movimiento») ---------- */
+var goo=$('.goo');
+if(goo&&!reduce&&matchMedia('(pointer:fine)').matches){var gc=$('.gc',goo),hx=$('.hx'),gx=0,gy=0,tx=0,ty=0,raf=0;
+  var loop=function(){gx+=(tx-gx)*.12;gy+=(ty-gy)*.12;gc.style.transform='translate('+gx+'px,'+gy+'px)';raf=Math.abs(tx-gx)+Math.abs(ty-gy)>.5?requestAnimationFrame(loop):0};
+  hx.addEventListener('pointermove',function(e){var r=goo.getBoundingClientRect(),cx=e.clientX-r.left-r.width/2,cy=e.clientY-r.top-r.height/2,d=Math.hypot(cx,cy)||1,m=Math.min(d,r.width*.55);tx=cx/d*m;ty=cy/d*m;if(!raf)raf=requestAnimationFrame(loop)});
+  hx.addEventListener('pointerleave',function(){tx=0;ty=0;if(!raf)raf=requestAnimationFrame(loop)})}
+
+/* ---------- ink fill: la tinta del botón nace desde donde entra el puntero ---------- */
+$$('.pill.solid,.pill.wa,.gal .pill,.hslots a').forEach(function(b){b.classList.add('ink');
+  var set=function(e){var r=b.getBoundingClientRect();b.style.setProperty('--ix',(e.clientX-r.left)+'px');b.style.setProperty('--iy',(e.clientY-r.top)+'px')};
+  b.addEventListener('pointerenter',set);b.addEventListener('pointerleave',set)});
+
+/* ---------- todo se mueve con el scroll: escena del hero, mazos de técnicas, galería, collage y carril de clases ---------- */
+var clamp=function(v,a,b){return Math.max(a,Math.min(b,v))};
+var wide=matchMedia('(min-width:900px)');
+/* progreso 0..1 de un elemento: fijado (sticky) o mientras cruza la pantalla */
+function pinP(sec){var r=sec.getBoundingClientRect(),t=sec.offsetHeight-innerHeight;return t>0?clamp(-r.top/t,0,1):0}
+function passP(el){var r=el.getBoundingClientRect();return clamp((innerHeight-r.top)/(innerHeight+r.height),0,1)}
+var hx=$('#hx'),stage=$('#hxStage'),scenes=[],words=[],sel=[],parts=[],curS=-1;
+if(stage){scenes=$$('.hx-pic',stage);words=$$('.hx-words span',stage);sel=$$('.hx-sel li',stage);parts=$$('.pt',stage);
+  sel.forEach(function(li,i){li.addEventListener('click',function(e){if(reduce)return;if(!wide.matches)return;e.preventDefault();var t=hx.offsetTop+(hx.offsetHeight-innerHeight)*(i+.5)/scenes.length;scrollTo({top:t,behavior:'smooth'})})})}
+var decks=$$('.tec-ph').filter(function(ph){return $$('img.tp',ph).length>1});decks.forEach(function(ph){ph.classList.add('deck')});
+var gal=$('#gal'),pars=$$('[data-par]'),hrz=$('.hrz'),trk=$('.hrz-track'),bar=$('#hrzBar');
+function frame(){
+  if(stage){var N=scenes.length,p=wide.matches?pinP(hx):passP(stage),f=p*(N-1)*1.08;f=clamp(f,0,N-1);
+    scenes.forEach(function(sc,i){var d=i-f,ad=Math.abs(d);sc.style.transform='translate3d('+(d*22)+'%,'+(d*8)+'%,0) rotate('+(d*-9)+'deg) scale('+(1-Math.min(ad,1)*.22)+')';sc.style.opacity=clamp(1-ad*1.6,0,1);sc.style.zIndex=String(10-Math.round(ad*5))});
+    words.forEach(function(w,i){var d=i-f;w.style.transform='translate3d('+(d*-60)+'%,-50%,0)';w.style.opacity=clamp(1-Math.abs(d)*1.8,0,1)});
+    var k=Math.round(f);if(k!==curS){curS=k;sel.forEach(function(li,i){li.classList.toggle('on',i===k)});hx.setAttribute('data-s',k)}
+    parts.forEach(function(pt){var sp=+pt.style.getPropertyValue('--s')||1;pt.style.transform='translate3d(0,'+(-p*260*sp)+'px,0) rotate('+(p*360*sp)+'deg)'})}
+  decks.forEach(function(ph){var cs=$$('img.tp',ph),n=cs.length,p=passP(ph),f=clamp((p-.2)/.6,0,1)*(n-1),rr=ph.getBoundingClientRect(),dir=(rr.left+rr.width/2<innerWidth/2||!wide.matches)?1:-1;
+    cs.forEach(function(c,i){var d=i-f;if(d<0){c.style.transform='translate3d('+(d*120*dir)+'%,'+(d*20)+'%,0) rotate('+(d*24*dir)+'deg)';c.style.opacity=clamp(1+d*1.2,0,1)}
+      else{c.style.transform='translate3d('+(d*16)+'px,'+(d*12)+'px,0) rotate('+(d*5)+'deg) scale('+(1-d*.05)+')';c.style.opacity=1}c.style.zIndex=String(20-Math.round(Math.abs(d)*3))})});
+  if(gal&&wide.matches){var r=gal.getBoundingClientRect(),c=clamp((r.top+r.height/2-innerHeight/2)/innerHeight,-1,1),k=0;
+    $$('figure',gal).forEach(function(fg){if(fg.hidden)return;var col=k++%3;fg.style.translate='0 '+(col===1?c*70:col===2?c*-40:c*20)+'px'})}
+  pars.forEach(function(el){var r=el.getBoundingClientRect(),c=r.top+r.height/2-innerHeight/2;el.style.transform='translate3d(0,'+(c*(+el.dataset.par))+'px,0)'});
+  if(hrz&&trk){var p2=pinP(hrz),mx=trk.scrollWidth-innerWidth+40;trk.style.transform='translate3d('+(-p2*Math.max(0,mx))+'px,0,0)';if(bar)bar.style.transform='scaleX('+p2+')'}
+}
+if(!reduce){var tick=false;addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(function(){tick=false;frame()})}},{passive:true});addEventListener('resize',frame);frame();
+  if(hrz&&trk){var setH=function(){hrz.style.height=(innerHeight+Math.max(0,trk.scrollWidth-innerWidth+40))+'px';frame()};setH();addEventListener('resize',setH);addEventListener('load',setH)}}
+else document.documentElement.classList.add('rm');
+
+/* ---------- microinteracción: corazón para guardar diseños favoritos y reservar con ellos ---------- */
+var FK='catta-favs',favs=[];try{favs=JSON.parse(localStorage.getItem(FK))||[]}catch(e){}
+function favUI(){$$('.fav').forEach(function(b){b.setAttribute('aria-pressed',favs.indexOf(b.dataset.fav)>=0?'true':'false')});
+  var fb=$('#favBar');if(!fb)return;fb.hidden=!favs.length;$('#favTxt').textContent=favs.length===1?'Guardaste 1 diseño.':'Guardaste '+favs.length+' diseños.';
+  var g=$('#favGo');g.href=g.getAttribute('href').split('#')[0]+'#d='+encodeURIComponent(favs.join(', ').slice(0,80))}
+$$('.fav').forEach(function(b){b.addEventListener('click',function(){var n=b.dataset.fav,i=favs.indexOf(n);if(i>=0)favs.splice(i,1);else{favs.push(n);b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
+  try{localStorage.setItem(FK,JSON.stringify(favs))}catch(e){}favUI();track('favorito')})});
+favUI();
 })();
