@@ -587,8 +587,8 @@ $$('.fav').forEach(function(b){b.addEventListener('click',function(){var n=b.dat
 favUI();
 /* ---------- asistente de chat (responde dudas, ayuda a reservar y deriva a Pilar) ---------- */
 (function(){
-if(!SBU||/\/admin/.test(location.pathname)||$('#cw'))return;
-var FN=SBU.replace(/\/$/,'')+'/functions/v1/catta-chat',KEY='catta-chat-v1',st={sid:'',msgs:[],open:false,cfg:null,bk:{}},busy=false;
+if(/\/admin/.test(location.pathname)||$('#cw'))return;
+var FN=(SBU||'').replace(/\/$/,'')+'/functions/v1/catta-chat',KEY='catta-chat-v1',st={sid:'',msgs:[],open:false,cfg:null,bk:{}},busy=false;
 try{var sv=JSON.parse(sessionStorage.getItem(KEY)||'{}');if(sv.sid){st.sid=sv.sid;st.msgs=sv.msgs||[]}}catch(e){}
 if(!st.sid)st.sid=(window.crypto&&crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2)).replace(/[^a-z0-9-]/gi,'').slice(0,40);
 function save(){try{sessionStorage.setItem(KEY,JSON.stringify({sid:st.sid,msgs:st.msgs.slice(-30)}))}catch(e){}}
@@ -602,7 +602,8 @@ root.innerHTML='<button type="button" class="cw-fab" id="cwFab" aria-label="Abri
 '<p class="cw-note">No escribas datos personales aquí. Guardamos la conversación 90 días para atenderte mejor. <a href="'+esc(pageUrl('legal-url','/aviso-legal-privacidad'))+'">Privacidad</a></p></section>';
 document.body.appendChild(root);
 var fab=$('#cwFab'),panel=$('#cwPanel'),log=$('#cwLog'),chips=$('#cwChips'),inp=$('#cwIn'),nudge=$('#cwNudge');
-function post(b){b.sid=st.sid;return fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){if(!r.ok)throw new Error('http');return r.json()})}
+function demoReply(b){if(b.mode==='init')return Promise.resolve({enabled:true,saludo:'Hola, ¿en qué te ayudo? (vista de ejemplo)'});var t=(b.text||'').toLowerCase(),cur=/curso|formaci|aprender|clase/.test(t),pr=/precio|cuest|cuanto/.test(t);return Promise.resolve({reply:cur?'Pilar da dos cursos presenciales en Alcantarilla: uno para empezar desde cero y otro de perfeccionamiento. Te dejo el acceso a la información.':pr?'El precio depende del diseño y Pilar te lo confirma antes de empezar. ¿Reservamos?':'Te ayudo a reservar tu cita aquí mismo. Elige el servicio y te enseño las horas libres.',actions:[cur?{t:'curso',label:'Quiero información del curso'}:{t:'book',label:'Reservar mi cita'}],ai:false})}
+function post(b){b.sid=st.sid;if(!SBU)return demoReply(b);return fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){if(!r.ok)throw new Error('http');return r.json()})}
 function scroll(){log.scrollTop=log.scrollHeight}
 function add(role,html,plain){var d=document.createElement('div');d.className='cw-m '+role;d.innerHTML=html;log.appendChild(d);scroll();if(plain!=null){st.msgs.push({r:role==='u'?'u':'b',t:plain});save()}return d}
 function say(t){return add('b','<p>'+esc(t)+'</p>',t)}

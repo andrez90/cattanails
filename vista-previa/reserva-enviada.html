@@ -875,6 +875,50 @@ body{font-size:17px}
 }
 @media(max-width:380px){.hx-sel a{font-size:11.5px}.hx-sel .th{width:50px;height:50px}.logo small{display:none}}
 
+/* ===== v10: el hero cabe siempre en la pantalla (marco, botones y lista de estilos sobre el banner) ===== */
+@media(min-width:900px){
+  .hx-pin{display:flex;flex-direction:column}
+  .hx-pin .hx-grid{flex:1;min-height:0;padding-block:12px}
+  .hx-copy{gap:clamp(8px,1.8svh,18px);min-height:0}
+  .hx h1{font-size:clamp(38px,min(6.4vw,10.5svh),92px)}
+  .hx .lead{font-size:clamp(17px,2.6svh,20px)}
+  .hx-brand{font-size:clamp(22px,4svh,34px)}
+  .hx-stage{height:100%;min-height:0;container-type:size;display:flex;flex-direction:column;justify-content:flex-end}
+  .hx-sel{position:relative;left:auto;right:auto;bottom:auto;margin-top:auto;padding-bottom:6px}
+  .hx-sel .th{width:clamp(56px,10svh,84px);height:clamp(56px,10svh,84px)}
+  .hx-sel a{font-size:clamp(14px,2.2svh,17px)}
+  .hx-pics{height:calc(100cqh - clamp(56px,10svh,84px) - 82px);width:auto;aspect-ratio:4/5;top:calc((100cqh - clamp(56px,10svh,84px) - 70px)/2 + 4px);max-width:94%}
+  .hx-stage .goo{height:calc((100cqh - clamp(56px,10svh,84px) - 82px)*1.2);width:auto;aspect-ratio:.83;top:calc((100cqh - clamp(56px,10svh,84px) - 70px)/2 + 4px)}
+  .hx-words span{top:calc((100cqh - 140px)/2 - 10%)}
+  .hx-stage .stamp{bottom:auto;top:46%;left:0}
+}
+@media(min-width:900px) and (max-height:700px){.hx-brand{display:none}.hx .hslots{padding-top:10px}.hx .hslots p{display:none}}
+
+/* ===== v11: sin marco en arco; la foto ocupa todo el espacio y la lista de estilos va encima, abajo ===== */
+.hx-pic{border-radius:22px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.hx-pic img{object-position:50% 40%}
+.hx-stage .goo{opacity:.4;filter:url(#goo) blur(6px)}
+@media(min-width:900px){
+  .hx-stage{display:block}
+  .hx-pics{height:calc(100cqh - 16px);width:auto;aspect-ratio:1/1.1;max-width:100%;top:50%;translate:-50% -50%;left:50%}
+  .hx-stage .goo{height:calc((100cqh - 16px)*1.45);width:auto;aspect-ratio:.9;top:50%;left:50%}
+  .hx-words span{top:6%}
+  .hx-sel{position:absolute;left:50%;right:auto;bottom:calc(8px + 2cqh);translate:-50% 0;margin:0;padding:8px 14px 6px;gap:clamp(8px,1.4vw,20px);border-radius:20px;background:rgba(22,6,13,.62);backdrop-filter:blur(8px);z-index:6}
+  .hx-sel .th{width:clamp(44px,8svh,72px);height:clamp(44px,8svh,72px)}
+  .hx-sel a{font-size:clamp(13px,2svh,16px);min-width:0;gap:5px}
+  .hx-sel a span:last-child{background:none;padding:0}
+  .hx-sel li.on a span:last-child{background:none;color:#ff9db8}
+  .hx-stage .stamp{top:52%;left:-4%;z-index:7}
+}
+@media(max-width:899px){
+  .hx-pics{width:min(90vw,460px);aspect-ratio:1/1.1;top:44%}
+  .hx-pic{border-radius:20px}
+  .hx-stage{height:min(640px,150vw)}
+  .hx-stage .goo{width:min(120vw,560px);top:44%}
+  .hx-sel a span:last-child{background:none}
+  .hx-sel li.on a span:last-child{background:none;color:#ff9db8}
+}
+
 h1 .mark,h1 .sub{display:block}
 h1 .sub{font-family:var(--sans);font-weight:400}
 .crumbs{font-size:13px;color:var(--muted);padding-top:22px}
@@ -1694,8 +1738,8 @@ $$('.fav').forEach(function(b){b.addEventListener('click',function(){var n=b.dat
 favUI();
 /* ---------- asistente de chat (responde dudas, ayuda a reservar y deriva a Pilar) ---------- */
 (function(){
-if(!SBU||/\/admin/.test(location.pathname)||$('#cw'))return;
-var FN=SBU.replace(/\/$/,'')+'/functions/v1/catta-chat',KEY='catta-chat-v1',st={sid:'',msgs:[],open:false,cfg:null,bk:{}},busy=false;
+if(/\/admin/.test(location.pathname)||$('#cw'))return;
+var FN=(SBU||'').replace(/\/$/,'')+'/functions/v1/catta-chat',KEY='catta-chat-v1',st={sid:'',msgs:[],open:false,cfg:null,bk:{}},busy=false;
 try{var sv=JSON.parse(sessionStorage.getItem(KEY)||'{}');if(sv.sid){st.sid=sv.sid;st.msgs=sv.msgs||[]}}catch(e){}
 if(!st.sid)st.sid=(window.crypto&&crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2)).replace(/[^a-z0-9-]/gi,'').slice(0,40);
 function save(){try{sessionStorage.setItem(KEY,JSON.stringify({sid:st.sid,msgs:st.msgs.slice(-30)}))}catch(e){}}
@@ -1709,7 +1753,8 @@ root.innerHTML='<button type="button" class="cw-fab" id="cwFab" aria-label="Abri
 '<p class="cw-note">No escribas datos personales aquí. Guardamos la conversación 90 días para atenderte mejor. <a href="'+esc(pageUrl('legal-url','/aviso-legal-privacidad'))+'">Privacidad</a></p></section>';
 document.body.appendChild(root);
 var fab=$('#cwFab'),panel=$('#cwPanel'),log=$('#cwLog'),chips=$('#cwChips'),inp=$('#cwIn'),nudge=$('#cwNudge');
-function post(b){b.sid=st.sid;return fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){if(!r.ok)throw new Error('http');return r.json()})}
+function demoReply(b){if(b.mode==='init')return Promise.resolve({enabled:true,saludo:'Hola, ¿en qué te ayudo? (vista de ejemplo)'});var t=(b.text||'').toLowerCase(),cur=/curso|formaci|aprender|clase/.test(t),pr=/precio|cuest|cuanto/.test(t);return Promise.resolve({reply:cur?'Pilar da dos cursos presenciales en Alcantarilla: uno para empezar desde cero y otro de perfeccionamiento. Te dejo el acceso a la información.':pr?'El precio depende del diseño y Pilar te lo confirma antes de empezar. ¿Reservamos?':'Te ayudo a reservar tu cita aquí mismo. Elige el servicio y te enseño las horas libres.',actions:[cur?{t:'curso',label:'Quiero información del curso'}:{t:'book',label:'Reservar mi cita'}],ai:false})}
+function post(b){b.sid=st.sid;if(!SBU)return demoReply(b);return fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){if(!r.ok)throw new Error('http');return r.json()})}
 function scroll(){log.scrollTop=log.scrollHeight}
 function add(role,html,plain){var d=document.createElement('div');d.className='cw-m '+role;d.innerHTML=html;log.appendChild(d);scroll();if(plain!=null){st.msgs.push({r:role==='u'?'u':'b',t:plain});save()}return d}
 function say(t){return add('b','<p>'+esc(t)+'</p>',t)}
