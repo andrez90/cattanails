@@ -585,4 +585,88 @@ function favUI(){$$('.fav').forEach(function(b){b.setAttribute('aria-pressed',fa
 $$('.fav').forEach(function(b){b.addEventListener('click',function(){var n=b.dataset.fav,i=favs.indexOf(n);if(i>=0)favs.splice(i,1);else{favs.push(n);b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
   try{localStorage.setItem(FK,JSON.stringify(favs))}catch(e){}favUI();track('favorito')})});
 favUI();
+/* ---------- asistente de chat (responde dudas, ayuda a reservar y deriva a Pilar) ---------- */
+(function(){
+if(!SBU||/\/admin/.test(location.pathname)||$('#cw'))return;
+var FN=SBU.replace(/\/$/,'')+'/functions/v1/catta-chat',KEY='catta-chat-v1',st={sid:'',msgs:[],open:false,cfg:null,bk:{}},busy=false;
+try{var sv=JSON.parse(sessionStorage.getItem(KEY)||'{}');if(sv.sid){st.sid=sv.sid;st.msgs=sv.msgs||[]}}catch(e){}
+if(!st.sid)st.sid=(window.crypto&&crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2)).replace(/[^a-z0-9-]/gi,'').slice(0,40);
+function save(){try{sessionStorage.setItem(KEY,JSON.stringify({sid:st.sid,msgs:st.msgs.slice(-30)}))}catch(e){}}
+var pageUrl=function(n,d){return meta(n)||d};
+var root=document.createElement('div');root.id='cw';
+root.innerHTML='<button type="button" class="cw-fab" id="cwFab" aria-label="Abrir el chat de Catta Nails" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.5-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg><span>¿Te ayudo?</span></button>'+
+'<div class="cw-nudge" id="cwNudge" hidden>Hola, ¿quieres reservar o te cuento de los cursos?<button type="button" aria-label="Cerrar aviso">✕</button></div>'+
+'<section class="cw-panel" id="cwPanel" role="dialog" aria-label="Chat con el asistente de Catta Nails" hidden><header><div class="cw-av" aria-hidden="true">C</div><div><b>Asistente de Catta Nails</b><small>Reserva y dudas, al momento</small></div><button type="button" class="cw-x" id="cwX" aria-label="Cerrar el chat">✕</button></header>'+
+'<div class="cw-log" id="cwLog" aria-live="polite"></div><div class="cw-chips" id="cwChips"></div>'+
+'<form class="cw-in" id="cwForm" autocomplete="off"><input id="cwIn" maxlength="500" placeholder="Escribe tu pregunta…" aria-label="Tu mensaje"><button class="cw-send" aria-label="Enviar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>'+
+'<p class="cw-note">No escribas datos personales aquí. Guardamos la conversación 90 días para atenderte mejor. <a href="'+esc(pageUrl('legal-url','/aviso-legal-privacidad'))+'">Privacidad</a></p></section>';
+document.body.appendChild(root);
+var fab=$('#cwFab'),panel=$('#cwPanel'),log=$('#cwLog'),chips=$('#cwChips'),inp=$('#cwIn'),nudge=$('#cwNudge');
+function post(b){b.sid=st.sid;return fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){if(!r.ok)throw new Error('http');return r.json()})}
+function scroll(){log.scrollTop=log.scrollHeight}
+function add(role,html,plain){var d=document.createElement('div');d.className='cw-m '+role;d.innerHTML=html;log.appendChild(d);scroll();if(plain!=null){st.msgs.push({r:role==='u'?'u':'b',t:plain});save()}return d}
+function say(t){return add('b','<p>'+esc(t)+'</p>',t)}
+function mine(t){return add('u','<p>'+esc(t)+'</p>',t)}
+function typing(){return add('b t','<i></i><i></i><i></i>')}
+function evt(e){try{rpc('catta_chat_event',{p_sid:st.sid,p_ev:e}).catch(function(){})}catch(x){}}
+function setChips(list){chips.innerHTML='';list.forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c[0];b.addEventListener('click',c[1]);chips.appendChild(b)});setTimeout(scroll,40)}
+function home(){setChips([['Reservar cita',startBook],['Ver cursos',function(){ask('Quiero información de los cursos')}],['Horarios',function(){ask('¿Qué horario tenéis?')}],['Técnicas',function(){ask('¿Qué técnicas hacéis?')}]]);setTimeout(scroll,40)}
+function actions(list){(list||[]).slice(0,3).forEach(function(a){
+  var d=document.createElement('div');d.className='cw-act';
+  var b=document.createElement('a');b.className='pill solid';b.textContent=a.label||'Abrir';
+  if(a.t==='book'){b.href='#';b.addEventListener('click',function(e){e.preventDefault();startBook()})}
+  else if(a.t==='curso'){b.href=pageUrl('formacion-url','/formacion')+'#solicitar';b.addEventListener('click',function(){evt('curso')})}
+  else if(a.t==='wa'){b.className='pill wa solid';b.href=a.href||'#';b.target='_blank';b.rel='noopener';b.addEventListener('click',function(){evt('wa');track('wa_click')})}
+  else{b.href=a.href||'#';if(/^https?:/.test(b.href)&&b.href.indexOf(location.origin)!==0){b.target='_blank';b.rel='noopener'}}
+  d.appendChild(b);log.appendChild(d)});scroll()}
+function ask(t){if(busy||!t)return;t=t.trim().slice(0,500);if(!t)return;mine(t);inp.value='';busy=true;var ty=typing();
+  var hist=st.msgs.slice(-9,-1);
+  post({text:t,history:hist}).then(function(r){ty.remove();say(r.reply||'Cuéntame un poco más.');actions(r.actions);if((r.actions||[]).some(function(a){return a.t==='wa'}))evt('wa')})
+  .catch(function(){ty.remove();say('Ahora no puedo responder. Escribe a Pilar y te atiende ella.');var w=document.querySelector('a[href^="https://wa.me/"]');actions([{t:'wa',label:'Hablar con Pilar por WhatsApp',href:w?w.href:'https://ig.me/m/catta_nails29'}])})
+  .then(function(){busy=false})}
+/* ---- reserva dentro del chat (la agenda real; el servidor decide qué horas hay) ---- */
+var pd=function(n){return (n<10?'0':'')+n},isoD=function(d){return d.getFullYear()+'-'+pd(d.getMonth()+1)+'-'+pd(d.getDate())};
+function startBook(){mine('Quiero reservar una cita');var ty=typing();evt('book_start');
+  rpc('catta_services').then(function(list){ty.remove();list=list||[];
+    if(!list.length){say('Ahora mismo las reservas en línea están pausadas. Escribe a Pilar y te busca hueco.');return}
+    say('Perfecto. ¿Qué te quieres hacer?');
+    setChips(list.slice(0,8).map(function(s){return [s.name,function(){pickSvc(s)}]}))}).catch(function(){ty.remove();say('No consigo ver la agenda ahora. Puedes reservar en la página de reservas.');actions([{t:'link',label:'Ir a reservar',href:pageUrl('book-url','/reservar')}])})}
+function pickSvc(s){mine(s.name);st.bk={svc:s};var ty=typing(),days=[],t=new Date();for(var i=0;i<12;i++){var d=new Date(t.getFullYear(),t.getMonth(),t.getDate()+i);days.push(isoD(d))}
+  Promise.all(days.map(function(x){return rpc('catta_slots',{p_service:s.id,p_date:x}).then(function(h){return {d:x,h:h||[]}},function(){return {d:x,h:[]}})})).then(function(res){ty.remove();
+    var ok=res.filter(function(x){return x.h.length});
+    if(!ok.length){say('No veo horas libres en los próximos días para eso. Pilar te busca hueco por WhatsApp.');setChips([]);actions([{t:'wa',label:'Hablar con Pilar por WhatsApp',href:(document.querySelector('a[href^="https://wa.me/"]')||{}).href||'https://ig.me/m/catta_nails29'}]);return}
+    st.bk.days=ok;say('Estos son los próximos días con hueco. ¿Cuál te viene bien?');
+    setChips(ok.slice(0,6).map(function(x){var p=x.d.split('-'),dt=new Date(+p[0],+p[1]-1,+p[2]);var l=dt.toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'});return [l.charAt(0).toUpperCase()+l.slice(1)+' · '+x.h.length+' h',function(){pickDay(x)}]}))})}
+function pickDay(x){mine(fmtDay(x.d));st.bk.date=x.d;say('Estas son las horas libres:');
+  setChips(x.h.slice(0,12).map(function(h){var hh=typeof h==='string'?h:(h.time||h.hora||String(h));return [hh,function(){pickHour(hh)}]}))}
+function pickHour(h){mine(h);st.bk.time=h;setChips([]);
+  var f=document.createElement('form');f.className='cw-bk';f.innerHTML='<p><b>'+esc(st.bk.svc.name)+'</b><br>'+esc(fmtDay(st.bk.date))+' · '+esc(h)+'</p><label>Tu nombre<input name="n" required maxlength="80" autocomplete="name"></label><label>Tu teléfono<input name="t" required inputmode="tel" maxlength="20" autocomplete="tel"></label><label class="chk"><input type="checkbox" name="c" required> <span>Acepto que Catta Nails use mis datos para gestionar mi cita (<a href="'+esc(pageUrl('legal-url','/aviso-legal-privacidad'))+'" target="_blank" rel="noopener">política de privacidad</a>).</span></label><p class="cw-err" hidden></p><button class="pill solid">Confirmar mi cita</button>';
+  var w=document.createElement('div');w.className='cw-m b form';w.appendChild(f);log.appendChild(w);scroll();f.elements.n.focus();
+  f.addEventListener('submit',function(ev){ev.preventDefault();var er=$('.cw-err',f),bt=$('button',f);
+    if(!/^[+\d][\d\s().-]{7,18}$/.test(f.elements.t.value.trim())){er.hidden=false;er.textContent='Revisa el teléfono (con prefijo si es de fuera de España).';return}
+    bt.disabled=true;bt.textContent='Reservando…';var ref='';try{ref=sessionStorage.getItem('catta-ref')||''}catch(e){}
+    rpc('catta_book',{p:{service_id:st.bk.svc.id,date:st.bk.date,time:st.bk.time,name:f.elements.n.value.trim(),phone:f.elements.t.value.trim(),consent:true,note:'Reservada desde el chat de la web',ref:ref,policy_version:meta('policy-v')||'v1-2026-11',consent_text:f.querySelector('.chk').textContent.replace(/\s+/g,' ').trim()}})
+    .then(function(r){
+      if(!r||!r.ok){bt.disabled=false;bt.textContent='Confirmar mi cita';er.hidden=false;er.textContent=(r&&r.error==='slot_unavailable')?'Esa hora acaba de ocuparse. Elige otra.':'No pudimos completar la reserva. Inténtalo otra vez o escribe a Pilar.';if(r&&r.error==='slot_unavailable')pickSvc(st.bk.svc);return}
+      w.remove();evt('book');track('reserva_submit');try{if(r.card)sessionStorage.setItem('catta-card',r.card)}catch(e){}
+      if(typeof netlify==='function')netlify({codigo:r.code,hora_reservada:r.date+' '+r.time,servicio:r.service}).catch(function(){});
+      say('¡Listo! Tu cita está reservada: '+r.service+', '+fmtDay(r.date)+' a las '+r.time+'. Tu código es '+r.code+'.');
+      actions([{t:'link',label:'Ver o cambiar mi cita',href:pageUrl('manage-url','/mi-cita')+'#c='+encodeURIComponent(r.code)+'&t='+encodeURIComponent(r.token)},r.card&&/^https?:/.test(r.card)?{t:'link',label:'Mi tarjeta de sellos',href:r.card}:null].filter(Boolean));
+      st.bk={};home()}).catch(function(){bt.disabled=false;bt.textContent='Confirmar mi cita';er.hidden=false;er.textContent='No pudimos conectar. Inténtalo otra vez o escribe a Pilar.'})})}
+/* ---- abrir / cerrar ---- */
+function open(){st.open=true;panel.hidden=false;fab.setAttribute('aria-expanded','true');nudge.hidden=true;root.classList.add('on');
+  if(!log.childElementCount){
+    if(st.msgs.length)st.msgs.forEach(function(m){add(m.r==='u'?'u':'b','<p>'+esc(m.t)+'</p>')});
+    else{post({mode:'init'}).then(function(c){st.cfg=c;if(c&&c.enabled===false){say('El asistente está descansando. Escribe a Pilar y te atiende ella.');return}say(c.saludo||'Hola, ¿en qué te ayudo?')}).catch(function(){say('Hola, soy el asistente de Catta Nails. ¿Reservamos tu cita o te cuento de los cursos?')})}
+    home()}
+  setTimeout(function(){inp.focus({preventScroll:true})},50);track('chat_open')}
+function close(){st.open=false;panel.hidden=true;fab.setAttribute('aria-expanded','false');root.classList.remove('on');fab.focus()}
+fab.addEventListener('click',function(){st.open?close():open()});$('#cwX').addEventListener('click',close);
+addEventListener('keydown',function(e){if(e.key==='Escape'&&st.open)close()});
+$('#cwForm').addEventListener('submit',function(e){e.preventDefault();ask(inp.value)});
+$('button',nudge).addEventListener('click',function(){nudge.hidden=true;try{sessionStorage.setItem('catta-nudge','1')}catch(e){}});
+nudge.addEventListener('click',function(e){if(e.target.tagName!=='BUTTON')open()});
+try{if(!sessionStorage.getItem('catta-nudge')&&!/reservar|reserva-enviada|gracias|mi-cita|tarjeta/.test(location.pathname)){setTimeout(function(){if(!st.open){nudge.hidden=false;sessionStorage.setItem('catta-nudge','1')}},15000)}}catch(e){}
+})();
+
 })();

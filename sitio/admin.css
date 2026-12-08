@@ -165,3 +165,17 @@ fieldset.next{display:grid;gap:10px;padding:12px;border:1px solid var(--line);bo
 .kpi.lk{text-align:left;cursor:pointer;font:inherit;color:inherit}.kpi.lk:hover{border-color:var(--accent)}
 .li.camp small{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 h4{margin:6px 0 0;font-size:14px}
+
+/* asistente */
+.subtabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 12px}
+.subtabs button{min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:600 14px var(--sans);cursor:pointer}
+.subtabs button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.chatl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.chatl button{width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:inherit;cursor:pointer;font:inherit}
+.chatl button:hover{border-color:var(--accent)}.chatl .q{flex:1 1 100%;font-weight:600}.chatl .m{font-size:12.5px;color:var(--muted);margin-right:auto}
+.chatl i.tag{font-style:normal}
+.thr{display:grid;gap:8px;max-height:60vh;overflow:auto}.thr p{margin:0;padding:9px 12px;border-radius:12px;background:var(--bg);font-size:14px}.thr .tu{background:var(--line)}.thr b{display:block;font-size:11.5px;color:var(--muted);text-transform:none}
+.asbox{display:flex;flex-direction:column;gap:8px;min-height:160px;max-height:50vh;overflow:auto;margin-bottom:10px}
+.asm{max-width:92%;padding:10px 13px;border-radius:14px;font-size:14.5px}.asm p{margin:0}.asm.b{background:var(--bg);border:1px solid var(--line);align-self:flex-start}.asm.u{background:var(--accent);color:#fff;align-self:flex-end}
+.asch{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:grid;gap:4px}.asch .was{color:var(--muted);margin:0}.asch .now{margin:0;font-weight:600}
+.asin{display:flex;gap:8px}.asin input{flex:1;min-width:0;min-height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:15px var(--sans)}

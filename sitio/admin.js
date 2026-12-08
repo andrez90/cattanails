@@ -124,7 +124,7 @@ function start(){
 var TABS=[['inicio','Inicio','M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'],['agenda','Agenda','M7 3v3M17 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z'],
   ['clientas','Clientas','M16 19a4 4 0 0 0-8 0M12 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6z'],['curso','Formación','M3 8l9-4 9 4-9 4zM7 10v5c3 2 7 2 10 0v-5'],
   ['finanzas','Finanzas','M4 19V9M10 19V5M16 19v-7M21 19H3'],['whatsapp','WhatsApp','M12 3C6.9 3 3 6.6 3 11.1c0 2.3 1 4.3 2.7 5.8L5 21l4.3-1.9c.9.2 1.8.3 2.7.3 5.1 0 9-3.6 9-8.1S17.1 3 12 3z'],
-  ['campanas','Campañas','M3 10v4h3l6 4V6L6 10zM16 9a3 3 0 0 1 0 6M19 6a7 7 0 0 1 0 12'],['web','Mi web','M4 5h16v12H4zM8 21h8M12 17v4']];
+  ['campanas','Campañas','M3 10v4h3l6 4V6L6 10zM16 9a3 3 0 0 1 0 6M19 6a7 7 0 0 1 0 12'],['asistente','Asistente','M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.5-4.6A8 8 0 1 1 21 12zM8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01'],['web','Mi web','M4 5h16v12H4zM8 21h8M12 17v4']];
 var cur='inicio';
 function shell(){
   app.innerHTML='<div class="shell"><aside class="side"><div class="brand">CATTA <small>Panel</small></div><nav id="nav">'+
@@ -139,7 +139,7 @@ function shell(){
 function go(t){cur=t;try{history.replaceState(null,'','#'+t)}catch(e){}
   $$('#nav [data-tab]').forEach(function(b){b.setAttribute('aria-current',b.getAttribute('data-tab')===t?'page':'false')});
   var v=$('#view');v.innerHTML='<p class="loading">Cargando…</p>';v.focus({preventScroll:true});window.scrollTo(0,0);
-  ({inicio:vInicio,agenda:vAgenda,clientas:vClientas,curso:vCurso,finanzas:vFinanzas,whatsapp:vWa,campanas:vCampanas,web:vWeb})[t]().catch(fail);badges()}
+  ({inicio:vInicio,agenda:vAgenda,clientas:vClientas,curso:vCurso,finanzas:vFinanzas,whatsapp:vWa,campanas:vCampanas,asistente:vAsistente,web:vWeb})[t]().catch(fail);badges()}
 function badges(){rpc('adm_dashboard').then(function(d){setB('curso',d.leads_nuevos);setB('whatsapp',d.wa_pendientes)}).catch(function(){})}
 function setB(k,n){var b=$('[data-b="'+k+'"]');if(b){b.hidden=!n;b.textContent=n>99?'99+':n}}
 function settings(force){if(SET&&!force)return Promise.resolve(SET);return rpc('adm_settings_get').then(function(s){SET=s;return s})}
@@ -457,4 +457,48 @@ function upload(blob){if(DEMO)return new Promise(function(res){var r=new FileRea
     .then(function(r){if(!r.ok)throw new Error('No se pudo subir la foto ('+r.status+').');return SBU+'/storage/v1/object/public/media/'+path})}
 
 start();
+/* ---------- ASISTENTE (chat de la web + ayudante del panel) ---------- */
+var ASF=function(){return SBU.replace(/\/$/,'')+'/functions/v1/catta-chat'};
+function costEst(m){var tin=(m&&m.tin)||0,tout=(m&&m.tout)||0;return tin/1e6*0.54+tout/1e6*4.5}
+function vAsistente(){
+  return Promise.all([settings(true),rpc('adm_chat_usage'),rpc('adm_chat_sessions',{p_limit:60})]).then(function(R){
+    var s=R[0],c=s.content||{},u=R[1]||{},ses=R[2]||[],cfg=c['chat.config']||{},hoy=u.hoy||{},mes=u.mes||{};
+    var cap=+cfg.daily_max||300,on=cfg.enabled!==false;
+    function kpi(n,l,h){return '<div class="kpi"><b>'+n+'</b><span>'+esc(l)+'</span>'+(h?'<small>'+esc(h)+'</small>':'')+'</div>'}
+    var v=V('<header class="vh"><h1>Asistente</h1><p>El chat de tu web atiende dudas, reserva citas y manda a Pilar por WhatsApp lo que no sabe. Aquí ves qué pasa, qué sabe y cuánto gasta.</p></header>'+
+      '<section class="kpis">'+kpi(u.chats30||0,'Conversaciones (30 días)')+kpi(u.reservas30||0,'Reservas desde el chat')+kpi(u.wa30||0,'Derivadas a WhatsApp')+kpi((hoy.calls||0)+' / '+cap,'Respuestas con IA hoy','Tope diario: al llegar, solo responde con reglas')+'</section>'+
+      '<nav class="subtabs" id="asT"><button type="button" data-t="chats" aria-pressed="true">Conversaciones</button><button type="button" data-t="sabe" aria-pressed="false">Lo que sabe</button><button type="button" data-t="pide" aria-pressed="false">Pídele cambios</button><button type="button" data-t="ajustes" aria-pressed="false">Gasto y topes</button></nav>'+
+      '<section class="card as-p" data-p="chats"><h2>Conversaciones</h2>'+(ses.length?'<ul class="chatl">'+ses.map(function(x){return '<li><button type="button" data-sid="'+esc(x.sid)+'"><span class="q">'+esc((x.primera||'(sin texto)').slice(0,90))+'</span><span class="m">'+esc(new Date(x.ultimo).toLocaleString('es-ES',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))+' · '+x.n+' mensajes</span>'+(x.reserva?'<i class="tag completada">Reservó</i>':'')+(x.curso?'<i class="tag confirmada">Curso</i>':'')+(x.wa?'<i class="tag pendiente">WhatsApp</i>':'')+'</button></li>'}).join('')+'</ul>':'<p class="hint">Todavía no hay conversaciones. Cuando alguien use el chat de tu web, aparecerá aquí (se borran a los 90 días).</p>')+'</section>'+
+      '<section class="card as-p" data-p="sabe" hidden><h2>Lo que sabe el asistente</h2><p class="hint">Es lo único que el asistente usa para responder. No dará precios ni inventará datos que no estén aquí: si falta algo, manda a la clienta a Pilar.</p><form id="kbf">'+
+        '<label>Sobre el salón y los cursos<textarea name="kb.negocio" rows="12" maxlength="4000">'+esc(typeof c['kb.negocio']==='string'?c['kb.negocio']:'')+'</textarea><small>Servicios, técnicas, políticas, cursos. Escríbelo como se lo contarías a una clienta.</small></label>'+
+        '<label>Novedades y avisos para el chat<textarea name="kb.extra" rows="4" maxlength="800">'+esc(typeof c['kb.extra']==='string'?c['kb.extra']:'')+'</textarea><small>Ej.: «Esta semana hay descuento en retoques» o «Del 24 al 26 cerramos». Si lo dejas vacío, no se menciona nada.</small></label><button class="btn">Guardar lo que sabe</button></form></section>'+
+      '<section class="card as-p" data-p="pide" hidden><h2>Pídele cambios a tu web</h2><p class="hint">Dile qué texto quieres cambiar. Te enseña el antes y el después y <b>solo se guarda si pulsas «Aplicar»</b>. Puedes deshacerlo.</p><div class="asbox" id="asLog"></div><form id="asF" class="asin"><input name="q" maxlength="500" placeholder="Ej.: pon en la frase del inicio algo más cercano para mujeres de Alcantarilla" aria-label="Qué quieres cambiar"><button class="btn">Pedir</button></form></section>'+
+      '<section class="card as-p" data-p="ajustes" hidden><h2>Gasto y topes</h2>'+
+        '<div class="kpis"><div class="kpi"><b>'+(mes.calls||0)+'</b><span>Respuestas con IA (30 días)</span></div><div class="kpi"><b>'+(mes.rules||0)+'</b><span>Respuestas gratis por reglas</span></div><div class="kpi"><b>'+(costEst(mes)).toFixed(2)+' US$</b><span>Gasto estimado (30 días)</span><small>Estimación con tarifa de referencia de un modelo Flash-Lite. Tu factura real está en tu cuenta de Google AI Studio.</small></div></div>'+
+        '<form id="cfF"><label class="chk"><input type="checkbox" name="enabled"'+(on?' checked':'')+'> Chat encendido en la web</label>'+
+        '<div class="row3"><label>Respuestas con IA al día (tope)<input type="number" name="daily" min="0" max="5000" value="'+cap+'"></label><label>Mensajes por visitante y hora<input type="number" name="hour" min="3" max="100" value="'+(+cfg.per_hour||20)+'"></label></div>'+
+        '<label>Saludo inicial<input name="saludo" maxlength="200" value="'+esc(cfg.saludo||'')+'"></label>'+
+        '<p class="hint">Al llegar al tope diario el chat sigue respondiendo con reglas (horarios, cursos, reservas) y sin gastar nada. Para activar la IA, tu desarrollador añade la clave en el servidor; recomendamos poner un límite de gasto en esa cuenta.</p><button class="btn">Guardar ajustes</button></form></section>');
+    $('#asT').onclick=function(e){var b=e.target.closest('button');if(!b)return;$$('#asT button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});$$('.as-p').forEach(function(p){p.hidden=p.getAttribute('data-p')!==b.dataset.t})};
+    $$('[data-sid]',v).forEach(function(b){b.onclick=function(){rpc('adm_chat_thread',{p_sid:b.dataset.sid}).then(function(t){modal('Conversación','<div class="thr">'+(t||[]).filter(function(m){return !/^\[(book|curso|wa|book_start)\]$/.test(m.body)}).map(function(m){return '<p class="'+(m.role==='user'?'tu':'tb')+'"><b>'+(m.role==='user'?'Clienta':'Asistente')+'</b> '+esc(m.body)+'</p>'}).join('')+'</div>')}).catch(fail)}});
+    $('#kbf').onsubmit=function(e){e.preventDefault();var f=e.target,kb=f.elements['kb.negocio'].value.trim();if(kb.length<80)return toast('Cuéntale al asistente algo más sobre el salón (mínimo unas líneas).',true);
+      Promise.all([rpc('adm_content_set',{p_key:'kb.negocio',p_value:kb}),rpc('adm_content_set',{p_key:'kb.extra',p_value:f.elements['kb.extra'].value.trim()||null})]).then(function(){toast('Guardado. El chat ya lo usa.');SET=null}).catch(fail)};
+    $('#cfF').onsubmit=function(e){e.preventDefault();var f=e.target,n=Object.assign({},cfg,{enabled:f.elements.enabled.checked,daily_max:Math.max(0,+f.elements.daily.value||0),per_hour:Math.max(3,+f.elements.hour.value||20),saludo:f.elements.saludo.value.trim()||cfg.saludo});
+      rpc('adm_content_set',{p_key:'chat.config',p_value:n}).then(function(){toast('Ajustes guardados');SET=null}).catch(fail)};
+    /* ayudante: propone, nunca aplica solo */
+    var log=$('#asLog');function bub(cl,html){var d=document.createElement('div');d.className='asm '+cl;d.innerHTML=html;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+    bub('b','<p>Dime qué quieres cambiar o pregúntame por tu negocio. Por ejemplo: «cambia el horario de la visita a lunes a viernes de 10 a 14».</p>');
+    var FIELDS=TEXTS.filter(function(t){return t[0]!=='site.url'}).map(function(t){return {key:t[0],label:t[1],actual:typeof c[t[0]]==='string'?c[t[0]]:''}}).concat([{key:'kb.extra',label:'Novedades y avisos para el chat',actual:typeof c['kb.extra']==='string'?c['kb.extra']:''}]);
+    $('#asF').onsubmit=function(e){e.preventDefault();var inp=e.target.elements.q,q=inp.value.trim();if(!q)return;inp.value='';bub('u','<p>'+esc(q)+'</p>');
+      if(DEMO){bub('b','<p>En la demostración el ayudante no está conectado. En tu panel real sí lo está.</p>');return}
+      var w=bub('b','<p>Pensando…</p>');
+      token().then(function(t){return fetch(ASF(),{method:'POST',headers:{'Content-Type':'application/json',apikey:SBK,Authorization:'Bearer '+t},body:JSON.stringify({mode:'admin',text:q,fields:FIELDS})})}).then(function(r){return r.json()}).then(function(r){
+        w.innerHTML='<p>'+esc(r.reply||'Listo.')+'</p>';
+        (r.cambios||[]).forEach(function(ch){var fl=FIELDS.filter(function(x){return x.key===ch.key})[0]||{label:ch.key};
+          var d=document.createElement('div');d.className='asch';d.innerHTML='<b>'+esc(fl.label)+'</b><p class="was"><s>'+esc(ch.antes||'(vacío)')+'</s></p><p class="now">'+esc(ch.nuevo)+'</p><button type="button" class="btn sm">Aplicar</button>';
+          $('button',d).onclick=function(){var b=this;b.disabled=true;rpc('adm_content_set',{p_key:ch.key,p_value:ch.nuevo}).then(function(){SET=null;c[ch.key]=ch.nuevo;d.innerHTML='<b>'+esc(fl.label)+'</b><p class="now">'+esc(ch.nuevo)+'</p><span class="tag completada">Aplicado</span> <button type="button" class="btn sm ghost">Deshacer</button>';
+            $('button',d).onclick=function(){rpc('adm_content_set',{p_key:ch.key,p_value:ch.antes||null}).then(function(){SET=null;c[ch.key]=ch.antes||'';d.innerHTML='<b>'+esc(fl.label)+'</b><span class="tag">Deshecho</span>'}).catch(fail)}}).catch(function(x){b.disabled=false;fail(x)})};
+          w.appendChild(d)});log.scrollTop=log.scrollHeight}).catch(function(){w.innerHTML='<p>No pude consultar el ayudante ahora. Edita el texto directamente en «Mi web».</p>'})};
+  })}
+
 })();

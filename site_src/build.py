@@ -82,7 +82,7 @@ def make(mode):
              f'<meta property="og:image" content="{DOM}/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">',
              '<meta name="twitter:card" content="summary_large_image">',
              f'<meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{desc}"><meta name="twitter:image" content="{DOM}/img/og.jpg">',
-             f'<meta name="img-base" content="{IMGP}"><meta name="formacion-url" content="{L("form")}"><meta name="ga-id" content=""><meta name="sb-url" content="{SB_URL}"><meta name="sb-key" content="{SB_KEY}"><meta name="book-url" content="{L("book")}">']
+             f'<meta name="img-base" content="{IMGP}"><meta name="formacion-url" content="{L("form")}"><meta name="ga-id" content=""><meta name="sb-url" content="{SB_URL}"><meta name="sb-key" content="{SB_KEY}"><meta name="legal-url" content="{L("legal")}"><meta name="manage-url" content="{L("manage")}"><meta name="card-url" content="{L("card")}"><meta name="policy-v" content="{POLICY_VERSION}"><meta name="book-url" content="{L("book")}">']
         if not art:
             h += ['<link rel="icon" href="/favicon.svg" type="image/svg+xml">', '<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">',
                   '<link rel="manifest" href="/site.webmanifest">']
@@ -101,7 +101,7 @@ def make(mode):
         ext = ' target="_blank" rel="noopener"' if book_href.startswith('http') else ''
         return f'''<a class="skip" href="#main">Saltar al contenido</a><div id="prog" aria-hidden="true"></div><p class="aviso" data-k="site.aviso" role="status" hidden></p>
 <header class="top"><div class="wrap bar">
-<a class="logo" href="{L('home')}" aria-label="Catta Nails 29, inicio">CATTA<small>NAILS 29</small></a>
+<a class="logo" href="{L('home')}" aria-label="Catta Nails, inicio">CATTA<small>NAILS</small></a>
 <nav class="tabs" aria-label="Secciones del sitio">{tab('home','Salón')}<a class="tab-x" href="{L('home')}#galeria">Trabajos</a>{tab('form','Formación')}</nav>
 <div class="tools"><button type="button" class="icon-btn" id="theme" aria-label="Cambiar entre tema claro y oscuro">◐</button>
 <a class="book-sm" href="{book_href}"{ext} data-evt="{book_evt}">{book_label}</a></div></div></header>'''
@@ -128,7 +128,7 @@ def make(mode):
 
     def footer():
         return f'''<div class="wrap"><footer class="foot">
-<div class="fgrid"><div><a class="logo" href="{L('home')}">CATTA<small>NAILS 29</small></a><p style="color:var(--muted);margin:10px 0 0;max-width:34ch;font-size:14px">Base Rubber, Soft Gel, Dual Form y cursos de uñas en Alcantarilla, Murcia.</p></div>
+<div class="fgrid"><div><a class="logo" href="{L('home')}">CATTA<small>NAILS</small></a><p style="color:var(--muted);margin:10px 0 0;max-width:34ch;font-size:14px">Base Rubber, Soft Gel, Dual Form y cursos de uñas en Alcantarilla, Murcia.</p></div>
 <nav class="flinks" aria-label="Pie de página"><a href="{L('home')}">Salón</a><a href="{L('form')}">Formación</a><a href="{L('book')}">Reservar cita</a><a href="{L('svc')}">Uñas en Alcantarilla</a><a href="{IG}" target="_blank" rel="noopener">Instagram</a><a href="{L('legal')}">Aviso legal y privacidad</a><a href="{L('legal')}#cookies">Cookies</a><a href="{L('admin')}" rel="nofollow">Acceso Pilar</a></nav></div>
 <small>© <span data-year>2026</span> Catta Nails 29, Alcantarilla, Murcia (España)</small></footer></div>
 <div class="consent" id="consent" hidden role="dialog" aria-label="Preferencias de cookies"><p>Usamos cookies de analítica solo si las aceptas. Puedes rechazarlas y seguir navegando igual.</p><div class="row"><button type="button" id="cAcc">Aceptar</button><button type="button" id="cRej">Rechazar</button><button type="button" id="cCfg">Solo necesarias</button></div></div>'''
@@ -217,7 +217,7 @@ def make(mode):
 <main id="main">
 <section class="hx" id="hx"><svg class="goo-defs" aria-hidden="true" focusable="false"><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="10" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10"/></filter></svg><div class="hx-pin"><div class="wrap hx-grid">
 <div class="hx-copy">
-<p class="hx-brand" aria-hidden="true"><i>C</i><i>A</i><i>T</i><i>T</i><i>A</i><small>Nails 29</small></p>
+<p class="hx-brand" aria-hidden="true"><i>C</i><i>A</i><i>T</i><i>T</i><i>A</i><small>Nails</small></p>
 <h1><span class="w">Uñas</span> <span class="w">que</span> <span class="w">duran,</span> <em><span class="w">hechas</span> <span class="w">a</span> <span class="w">mano.</span></em></h1>
 <p class="lead" data-k="site.hero_lead">Base Rubber, Soft Gel y Dual Form con Pilar en Alcantarilla.</p>
 <div class="ctas"><a class="pill solid big" href="{L('book')}" data-evt="reserva_click">Reservar mi hora</a>{wabtn('WhatsApp')}</div>

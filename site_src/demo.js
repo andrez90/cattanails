@@ -108,6 +108,10 @@ var F={
   adm_settings_set:function(b){var s=st(),p=b.p;['booking_enabled','min_notice_minutes','max_advance_days','slot_step_minutes','cancel_limit_hours','working_hours','wa_number'].forEach(function(k){if(p[k]!=null&&p[k]!=='')s.settings[k]=k==='wa_number'?String(p[k]).replace(/\D/g,''):p[k]});save(s);return ok()},
   adm_service_save:function(b){var s=st(),p=b.p,x=p.id?svc(s,p.id):null;if(!x){x={id:uid(),sort:99};s.services.push(x)}
     x.name=p.name;x.duration_min=+p.duration_min;x.buffer_min=+p.buffer_min||0;x.price=+p.price||0;x.active=p.active!==false;if(p.sort!=null)x.sort=+p.sort;save(s);return ok({id:x.id})},
+  adm_chat_usage:function(){return {hoy:{calls:0,rules:3},mes:{calls:0,tin:0,tout:0,rules:12},chats30:5,wa30:1,reservas30:2}},
+  adm_chat_sessions:function(){var n=Date.now();return [{sid:'d1',inicio:new Date(n-3600e3).toISOString(),ultimo:new Date(n-3500e3).toISOString(),n:6,reserva:true,curso:false,wa:false,primera:'Quiero una cita para extensiones (ejemplo)'},{sid:'d2',inicio:new Date(n-86400e3).toISOString(),ultimo:new Date(n-86300e3).toISOString(),n:4,reserva:false,curso:true,wa:true,primera:'¿Cuándo empieza el próximo curso? (ejemplo)'}]},
+  adm_chat_thread:function(b){return [{role:'user',body:'Quiero una cita para extensiones (ejemplo)'},{role:'bot',body:'Perfecto, te ayudo a reservar aquí mismo. Elige el servicio y te enseño las horas libres.'}]},
+  catta_chat_event:function(){return null},
   adm_content_set:function(b){var s=st();if(b.p_value==null||b.p_value==='')delete s.content[b.p_key];else s.content[b.p_key]=b.p_value;save(s);return ok()},
   adm_invite:function(b){var s=st();s.invites=s.invites||[];var e=String(b.p_email).toLowerCase().trim();if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(e))return {ok:false,error:'bad_email'};
     if(b.p_remove){s.invites=s.invites.filter(function(x){return x!==e});s.admins=s.admins.filter(function(x){return x!==e})}else if(s.invites.indexOf(e)<0)s.invites.push(e);save(s);return ok()},

@@ -313,3 +313,8 @@ revoke all on function queue_msg(text,uuid,jsonb,uuid,timestamptz,text,uuid), cu
 revoke all on function customer_segment(uuid), cust_stamps(uuid), fid_cfg(), seg_cfg(), auto_cfg() from public, anon;
 
 select cron.schedule('catta-recupera-desertoras','0 9 * * *','select public.queue_winback()');
+
+-- permisos finales (aplicados aparte)
+revoke all on function loyalty_on_status(), customers_codes() from public, anon, authenticated;
+alter function fill(text, jsonb) set search_path = public;
+alter function promo_footer(text) set search_path = public;
