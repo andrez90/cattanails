@@ -20,3 +20,14 @@ Tablas nuevas: `chat_msgs`, `chat_usage` (RLS, sin acceso directo). RPC: `adm_ch
 
 ## Pendiente del dueño
 Clave Gemini y límite de gasto; revisar «Lo que sabe»; precios reales si Pilar quiere que el bot los diga (hoy no da cifras).
+
+## Qué necesitas para encender el asistente con IA
+1. Clave de Gemini (gratis para empezar): aistudio.google.com/apikey → crear clave.
+2. Supabase → proyecto catta-nails → Edge Functions → Secrets → añadir `GEMINI_API_KEY` (opcional `GEMINI_MODEL`, `SITE_URL`). Nunca pegues la clave en el chat.
+3. En Google Cloud pon un límite de gasto para la clave.
+4. Panel → Asistente → «Lo que sabe»: revisa precios y datos reales.
+5. Publica la web nueva en Netlify para que aparezca la burbuja.
+Sin clave el asistente ya responde con reglas (coste 0).
+
+## Clientas: agregar, importar, exportar
+Panel → Clientas: «+ Agregar clienta», «Importar lista» (.vcf/.csv de los contactos del móvil, o pegar «Nombre, teléfono») y «Exportar (Excel)». Lo importado queda sin promociones salvo que se marque el permiso (RGPD/LSSI). SQL: `supabase/sql/04_clientas_importar.sql`.

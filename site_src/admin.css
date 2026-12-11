@@ -179,3 +179,8 @@ h4{margin:6px 0 0;font-size:14px}
 .asm{max-width:92%;padding:10px 13px;border-radius:14px;font-size:14.5px}.asm p{margin:0}.asm.b{background:var(--bg);border:1px solid var(--line);align-self:flex-start}.asm.u{background:var(--accent);color:#fff;align-self:flex-end}
 .asch{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:grid;gap:4px}.asch .was{color:var(--muted);margin:0}.asch .now{margin:0;font-weight:600}
 .asin{display:flex;gap:8px}.asin input{flex:1;min-width:0;min-height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:15px var(--sans)}
+
+.tpi{margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--line,#eadde0)}
+.tpi:last-of-type{border-bottom:0}
+.tpv{margin:8px 0 10px;padding:10px 12px;border-radius:12px;background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.28);font-size:.92em;white-space:pre-wrap;word-break:break-word}
+.tpi .acts{display:flex;gap:8px;flex-wrap:wrap}

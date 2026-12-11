@@ -901,3 +901,33 @@ body{font-size:17px}
   .hx-sel a span:last-child{background:none}
   .hx-sel li.on a span:last-child{background:none;color:#ff9db8}
 }
+
+/* ===== v12 (dic 2026): iPhone/Safari, mazos que se deslizan, giro del hero visible en móvil ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+img,video,svg{max-width:100%}
+/* Safari/iPhone no aplica bien filter:url(#goo) a HTML: se usa solo desenfoque suave y se recorta lo que sobresale */
+@supports (-webkit-touch-callout:none){.goo{filter:blur(10px)!important;opacity:.45}}
+@media(max-width:899px){
+  .goo{filter:blur(10px)!important;opacity:.45}
+  .hx{clip-path:inset(0)}
+  .hx-stage{clip-path:inset(0);overflow:hidden}
+  .hx-pics{max-width:88vw}
+  .hx-words{max-width:100%;overflow:hidden}
+}
+.tec{clip-path:inset(0 0 -40px 0)}
+.hrz-pin,.reel-sticky{max-width:100vw}
+/* mazo deslizable */
+.tec-ph.deck{touch-action:pan-y;cursor:grab;-webkit-tap-highlight-color:transparent;outline-offset:6px}
+.tec-ph.deck.snap img.tp{transition:transform .38s cubic-bezier(.2,.7,.2,1),opacity .38s ease}
+.tec-ph.deck img.tp{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.deck-dots{position:absolute;left:0;right:0;bottom:-30px;display:flex;justify-content:center;gap:8px;z-index:25}
+.deck-dots button{width:10px;height:10px;padding:0;border-radius:50%;border:0;background:rgba(140,20,58,.28);cursor:pointer;position:relative;transition:transform .2s,background .2s}
+.deck-dots button::after{content:"";position:absolute;inset:-12px}
+.deck-dots button.on{background:var(--cherry,#b3123f);transform:scale(1.35)}
+.tec-ph.deck .deck-next{display:none}
+.tec-ph.deck::after{content:"Desliza ←  →";position:absolute;left:12px;top:12px;z-index:24;padding:5px 11px;border-radius:999px;background:rgba(22,6,13,.62);color:#fff;font-size:12px;letter-spacing:.04em;pointer-events:none;opacity:.9}
+.tec-ph.deck.used::after{display:none}
+.tec{padding-bottom:max(32px,var(--pb,0px))}
+.tec-ph.deck{margin-bottom:34px}
+/* giro del hero: indicación de que se puede deslizar */
+@media(max-width:899px){.hx-sel{overflow-x:auto;justify-content:safe center;padding-inline:14px;scrollbar-width:none}.hx-sel::-webkit-scrollbar{display:none}.hx-sel li{flex:0 0 auto}}

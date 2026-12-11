@@ -99,12 +99,12 @@ function showLogin(msg,mode){
     '<p class="lalt">'+(mode==='in'?'<a href="#" data-m="rec">Olvidé mi contraseña</a> · <a href="#" data-m="up">Primera vez: crear acceso</a>':'<a href="#" data-m="in">Volver a entrar</a>')+'</p>'+
     '<p class="lfine">Solo pueden entrar los correos autorizados. Si te invitaron, crea tu acceso con ese correo.</p></div></div>';
   $$('[data-m]').forEach(function(a){a.onclick=function(e){e.preventDefault();showLogin('',a.getAttribute('data-m'))}});
-  $('#lf').onsubmit=function(e){e.preventDefault();var f=e.target,b=$('button',f),em=val(f,'email'),pw=f.elements.pw?f.elements.pw.value:'';
+  $('#lf').onsubmit=function(e){e.preventDefault();var f=e.target,b=$('button',f),em=val(f,'email').toLowerCase(),pw=f.elements.pw?f.elements.pw.value:'';
     if(mode!=='pw'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return showErr('Escribe un correo válido.');
     if(mode!=='rec'&&pw.length<6)return showErr('La contraseña debe tener al menos 6 caracteres.');
     b.disabled=true;var back=location.origin+location.pathname;
     var p=mode==='in'?auth('token?grant_type=password',{email:em,password:pw}).then(function(j){keep(j);start()}):
-      mode==='up'?auth('signup?redirect_to='+encodeURIComponent(back),{email:em,password:pw}).then(function(j){if(j.access_token){keep(j);start()}else showLogin('Te enviamos un correo para confirmar tu acceso. Ábrelo y luego entra aquí.','in')}):
+      mode==='up'?auth('signup?redirect_to='+encodeURIComponent(back),{email:em,password:pw}).then(function(j){if(j.access_token){keep(j);start()}else if(j.identities&&!j.identities.length)showLogin('Ese correo ya tiene acceso creado. Escribe tu contraseña para entrar o toca «Olvidé mi contraseña».','in');else showLogin('Te enviamos un correo para confirmar tu acceso. Ábrelo y luego entra aquí.','in')}):
       mode==='rec'?auth('recover?redirect_to='+encodeURIComponent(back),{email:em}).then(function(){showLogin('Si ese correo tiene acceso, te llegará un enlace para crear una contraseña nueva.','in')}):
       auth('user',{password:pw},'PUT',S&&S.at).then(function(){toast('Contraseña guardada');start()});
     p.catch(function(err){b.disabled=false;showErr(err.message)})};
@@ -240,7 +240,7 @@ function vClientas(q){q=q||'';return Promise.all([rpc('adm_customers',{p_q:q,p_s
   var chips='<div class="chips" role="group" aria-label="Listas de clientas"><button type="button" data-seg="" aria-pressed="'+(!cseg)+'">Todas <b>'+tot+'</b></button>'+Object.keys(LISTAS).map(function(k){return '<button type="button" data-seg="'+k+'" aria-pressed="'+(cseg===k)+'" title="'+esc(LISTAS[k][1])+'">'+LISTAS[k][0]+' <b>'+(+L[k]||0)+'</b></button>'}).join('')+'</div>';
   var v=V('<header class="vh"><h1>Clientas</h1><p>'+(cseg?esc(LISTAS[cseg][1]):'Todas tus clientas, separadas en listas según cuándo vinieron.')+'</p></header>'+chips+
     '<div class="row tools2"><div class="search"><input type="search" id="cq" placeholder="Busca por nombre o teléfono" value="'+esc(q)+'" aria-label="Buscar clienta"></div>'+
-    '<button type="button" class="btn sm" id="tocamp">Crear campaña para '+(cseg?esc(LISTAS[cseg][0].toLowerCase()):'todas')+'</button></div>'+
+    '<button type="button" class="btn sm" id="tocamp">Crear campaña para '+(cseg?esc(LISTAS[cseg][0].toLowerCase()):'todas')+'</button><button type="button" class="btn sm ghost" id="cadd">+ Agregar clienta</button><button type="button" class="btn sm ghost" id="cimp">Importar lista</button><button type="button" class="btn sm ghost" id="cexp">Exportar (Excel)</button></div>'+
     (sg.premios_listos?'<p class="ok">'+sg.premios_listos+' clienta(s) con la tarjeta completa: canjea su premio en su próxima cita.</p>':'')+
     '<div class="grid" id="cl">'+(list.length?list.map(function(c){var ls=LISTAS[c.lista]||['',''];return '<article class="cli"><div><strong>'+esc(c.nombre)+'</strong><span>'+esc(c.telefono)+'</span></div>'+
       '<div class="stats"><span class="tag seg-'+esc(c.lista)+'">'+esc(ls[0])+'</span><span><b>'+(+c.visitas)+'</b> visitas</span><span><b>'+eur(c.gastado)+'</b></span>'+(c.no_show?'<span class="warn"><b>'+c.no_show+'</b> no vino</span>':'')+'</div>'+
@@ -251,11 +251,51 @@ function vClientas(q){q=q||'';return Promise.all([rpc('adm_customers',{p_q:q,p_s
       '<div class="acts"><a class="btn sm wa" href="'+esc(waLink(c.telefono,'Hola '+first(c.nombre)+', soy Pilar de Catta Nails 29. '))+'" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="btn sm ghost" data-fid="'+esc(c.id)+'">Tarjeta</button><button type="button" class="btn sm ghost" data-note="'+esc(c.id)+'" data-n="'+esc(c.nombre)+'" data-v="'+esc(c.notas||'')+'">Notas</button></div></article>'}).join(''):'<p class="empty">'+(cseg?'No hay clientas en esta lista ahora mismo.':'Todavía no hay clientas. Aparecen solas cuando reservan en la web o cuando apuntas una cita.')+'</p>')+'</div>');
   $$('[data-seg]',v).forEach(function(b){b.onclick=function(){cseg=b.dataset.seg;vClientas($('#cq').value).catch(fail)}});
   $('#tocamp').onclick=function(){campForm(cseg?[cseg]:['todas'])};
+  $('#cadd').onclick=function(){addCliente()};
+  $('#cimp').onclick=function(){importClientas()};
+  $('#cexp').onclick=function(){exportClientas(list)};
   var t;$('#cq').oninput=function(e){clearTimeout(t);var x=e.target.value;t=setTimeout(function(){vClientas(x).then(function(){var i=$('#cq');i.focus();i.setSelectionRange(x.length,x.length)}).catch(fail)},350)};
   $('#cl').onclick=function(e){var f=e.target.closest('[data-fid]');if(f){var c=list.filter(function(x){return x.id===f.dataset.fid})[0];if(c)fidModal(c,sg.fid);return}
     var b=e.target.closest('[data-note]');if(!b)return;modal('Notas de '+b.dataset.n,'<p class="hint">Gustos, alergias que te cuente, colores favoritos… Solo lo ves tú.</p><textarea name="t" rows="6" maxlength="2000">'+esc(b.dataset.v)+'</textarea>',
     function(f){return rpc('adm_customer_note',{p_id:b.dataset.note,p_notes:f.elements.t.value}).then(function(){toast('Notas guardadas');vClientas($('#cq').value)})})};
 })}
+
+/* ---------- clientas: agregar, importar (CSV / contactos .vcf / pegar lista) y exportar ---------- */
+function csvRows(t){var rows=[],row=[],c='',q=false,i,ch;t=String(t||'').replace(/^﻿/,'');
+  for(i=0;i<t.length;i++){ch=t[i];
+    if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}
+    else if(ch==='"')q=true;else if(ch===','||ch===';'||ch==='\t'){row.push(c);c=''}
+    else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;row.push(c);c='';if(row.some(function(x){return x.trim()}))rows.push(row);row=[]}
+    else c+=ch}
+  row.push(c);if(row.some(function(x){return x.trim()}))rows.push(row);return rows}
+function isPhone(x){return String(x||'').replace(/\D/g,'').length>=9&&/^[+\d][\d\s().\-+]*$/.test(String(x).trim())}
+function parseContacts(txt){var out=[],t=String(txt||'');
+  if(/BEGIN:VCARD/i.test(t)){t.split(/BEGIN:VCARD/i).slice(1).forEach(function(card){var fn=(card.match(/^FN[^:\n]*:(.+)$/mi)||[])[1],nn=(card.match(/^N[^:\n]*:(.+)$/mi)||[])[1],tels=card.match(/^(?:item\d+\.)?TEL[^:\n]*:(.+)$/gmi)||[];
+      var nm=(fn||(nn?nn.split(';').reverse().join(' '):'')||'').replace(/\\,/g,',').trim();
+      tels.forEach(function(l){var p=l.replace(/^[^:]*:/,'').trim();if(isPhone(p))out.push({nombre:nm,telefono:p})})});return out}
+  var rows=csvRows(t);if(!rows.length)return out;
+  var h=rows[0].map(function(x){return x.toLowerCase().trim()}),hasH=!rows[0].some(isPhone),start=hasH?1:0,pc=-1,nc=[];
+  if(hasH){h.forEach(function(x,i){if(pc<0&&/(tel|phone|m[oó]vil|mobile|whatsapp|celular)/.test(x))pc=i;if(/(^name$|nombre|first name|given|last name|family|apellido|^fn$)/.test(x))nc.push(i)});}
+  rows.slice(start).forEach(function(r){var p=pc>=0&&isPhone(r[pc])?r[pc]:null;if(!p)for(var i=0;i<r.length;i++){if(isPhone(r[i])){p=r[i];break}}
+    if(!p)return;var nm=(nc.length?nc.map(function(i){return r[i]||''}):r.filter(function(x){return x.trim()&&!isPhone(x)&&!/@/.test(x)})).join(' ').replace(/\s+/g,' ').trim();out.push({nombre:nm,telefono:p})});
+  return out}
+function addCliente(){modal('Agregar clienta','<label>Nombre<input name="n" required maxlength="80" autocomplete="off"></label><label>Teléfono (con WhatsApp)<input name="t" type="tel" inputmode="tel" required placeholder="612 345 678"></label><label>Nota (opcional)<input name="no" maxlength="200" placeholder="Ej.: le gusta el french"></label>'+
+  '<label class="chk"><input type="checkbox" name="pr"> Me ha dado permiso para enviarle promociones</label><p class="hint">Sin ese permiso solo recibirá mensajes de sus citas (confirmación, recordatorio…). Puedes cambiarlo luego.</p>',
+  function(f){return rpc('adm_customer_add',{p:{nombre:val(f,'n'),telefono:val(f,'t'),notas:val(f,'no'),promos:f.elements.pr.checked}}).then(function(r){if(!r||!r.ok){toast(r&&r.error==='telefono'?'Revisa el teléfono.':r&&r.error==='sin_nombre'?'Falta el nombre.':'No se pudo guardar.',true);return false}toast(r.nueva?'Clienta agregada':'Esa clienta ya estaba en tu lista');vClientas().catch(fail)})},'Agregar')}
+function importClientas(){var f=modal('Importar lista de clientas','<p class="hint"><b>Desde tu móvil:</b> en Contactos (o Google Contactos) exporta tus contactos como <b>.vcf</b> o <b>.csv</b> y súbelo aquí. WhatsApp no deja exportar su lista, pero usa los contactos de tu teléfono. También puedes pegar una lista: un nombre y un teléfono por línea.</p>'+
+  '<label>Archivo (.vcf, .csv, .txt)<input type="file" name="fl" accept=".vcf,.csv,.txt,text/vcard,text/csv,text/plain"></label><label>…o pega aquí<textarea name="tx" rows="5" placeholder="Laura Gómez, 612 345 678&#10;Marta, 698 111 222"></textarea></label>'+
+  '<p class="hint" id="impn">Todavía no hay nada que importar.</p><label class="chk"><input type="checkbox" name="pr"> Me han dado permiso para enviarles promociones</label><p class="hint">Si no lo marcas, quedan «sin promociones»: solo recibirán mensajes de sus citas. Las que ya existen no se tocan.</p>',
+  function(f){var rows=parseContacts(f.elements.tx.value);if(!rows.length){toast('No encuentro teléfonos en lo que pegaste o subiste.',true);return false}
+    return rpc('adm_customers_import',{p_rows:rows,p_promos:f.elements.pr.checked}).then(function(r){if(!r||!r.ok){toast('No se pudo importar.',true);return false}toast(r.nuevas+' nuevas · '+r.repetidas+' ya estaban · '+r.invalidas+' sin teléfono válido');vClientas().catch(fail)})},'Importar');
+  function upd(){var n=parseContacts(f.elements.tx.value).length;$('#impn').textContent=n?'Se van a importar '+n+' contacto'+(n===1?'':'s')+'.':'Todavía no hay nada que importar.'}
+  f.elements.tx.addEventListener('input',upd);
+  f.elements.fl.addEventListener('change',function(){var fl=f.elements.fl.files[0];if(!fl)return;if(fl.size>3e6){toast('El archivo es muy grande (máx. 3 MB).',true);return}var r=new FileReader();r.onload=function(){f.elements.tx.value=String(r.result||'');upd()};r.readAsText(fl)})}
+function exportClientas(list){if(!list||!list.length){toast('No hay clientas que exportar.',true);return}
+  var q=function(x){x=String(x==null?'':x);return /[",;\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x};
+  var L=[['Nombre','Teléfono','Lista','Visitas','Última visita','Sellos','Acepta promociones','Notas']];
+  list.forEach(function(c){L.push([c.nombre,c.telefono,(LISTAS[c.lista]||[''])[0],c.visitas,c.ultima?String(c.ultima).slice(0,10):'',c.sellos,c.sin_promos?'No':'Sí',c.notas||''])});
+  var blob=new Blob(['﻿'+L.map(function(r){return r.map(q).join(';')}).join('\r\n')],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download='clientas-catta-nails-'+iso(new Date())+'.csv';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);toast('Lista descargada: ábrela con Excel o Google Hojas')}
 /* tarjeta de fidelidad de una clienta */
 function fidModal(c,fid){var meta=+fid.meta||5;rpc('adm_loyalty',{p_action:'ver',p:{customer_id:c.id}}).then(chk).then(function(r){
   var H={visita:'Visita',referido:'Amiga traída',ajuste:'Ajuste',canje:'Premio usado'};
@@ -396,7 +436,7 @@ function vWa(){return Promise.all([rpc('adm_wa',{p_action:'list',p:{}}),settings
       (auto.activo?'<p class="ok">Envío automático activado: los mensajes con plantilla aprobada salen solos cada 5 minutos.</p>':'<p class="hint">Toca «Enviar» y se abre tu WhatsApp con el mensaje escrito; solo tienes que darle a enviar. Cuando actives el envío automático, saldrán solos.</p>')+
       '<div id="pend">'+(d.pendientes.length?d.pendientes.map(function(m){return '<article class="msg"><div class="mh"><strong>'+esc(m.nombre||m.telefono)+'</strong><span>'+esc(KINDS[m.tipo]||'Mensaje')+' · '+esc(m.cuando)+'</span></div><p>'+esc(m.texto)+'</p>'+(m.error?'<p class="warn">Error del envío automático: '+esc(m.error)+'</p>':'')+
         '<div class="acts"><a class="btn sm wa" href="'+esc(waLink(m.telefono,m.texto))+'" target="_blank" rel="noopener" data-sent="'+esc(m.id)+'">Enviar</a><button type="button" class="btn sm ghost" data-skip="'+esc(m.id)+'">Descartar</button></div></article>'}).join(''):'<p class="empty">Todo al día. No hay mensajes pendientes.</p>')+'</div></section>'+
-    '<section class="card"><h2>Textos de los mensajes</h2><p class="hint">Puedes usar: {nombre} {servicio} {fecha} {hora} {codigo} {enlace} {web}. Se rellenan solos.</p><form id="tpf">'+Object.keys(KINDS).map(function(k){return '<label>'+esc(KINDS[k])+'<textarea name="'+k+'" rows="3" maxlength="900">'+esc(tp[k]||TPLDEF[k])+'</textarea></label>'}).join('')+'<button class="btn">Guardar textos</button></form></section>'+
+    '<section class="card"><h2>Textos de los mensajes</h2><p class="hint">Ya vienen con un ejemplo listo para usar. Debajo de cada uno ves cómo le llegaría a una clienta de prueba (Laura). Puedes cambiarlo cuando quieras; se rellenan solos: {nombre} {servicio} {fecha} {hora} {codigo} {enlace} {web}.</p><form id="tpf">'+Object.keys(KINDS).map(function(k){return '<div class="tpi"><label>'+esc(KINDS[k])+'<textarea name="'+k+'" rows="3" maxlength="900">'+esc(tp[k]||TPLDEF[k])+'</textarea></label><p class="tpv" data-pv="'+k+'" aria-live="polite"></p><span class="acts"><button type="button" class="btn sm ghost" data-test="'+k+'">Probar en mi WhatsApp</button><button type="button" class="btn sm ghost" data-reset="'+k+'">Volver al ejemplo</button></span></div>'}).join('')+'<button class="btn">Guardar textos</button></form></section>'+
     '<section class="card"><h2>Envío automático (API oficial de WhatsApp)</h2><p class="hint">Para que salgan solos sin tocar nada, WhatsApp exige su API oficial de Meta y plantillas aprobadas. Los pasos están en «docs/WHATSAPP.md». Cuando tengas las plantillas aprobadas, escribe aquí su nombre exacto.</p>'+
       '<form id="auf"><label class="chk"><input type="checkbox" name="on"'+(auto.activo?' checked':'')+'> Activar envío automático</label>'+Object.keys(KINDS).map(function(k){var p=(auto.plantillas||{})[k]||{};
         return '<div class="row2"><label>Plantilla para «'+esc(KINDS[k])+'»<input name="n_'+k+'" value="'+esc(p.nombre||'')+'" placeholder="nombre_en_meta (vacío = manual)"></label><label>Variables en orden<input name="v_'+k+'" value="'+esc((p.variables||[]).join(', '))+'" placeholder="nombre, servicio, fecha, hora"></label></div>'}).join('')+'<button class="btn">Guardar envío automático</button></form></section>'+
@@ -404,6 +444,13 @@ function vWa(){return Promise.all([rpc('adm_wa',{p_action:'list',p:{}}),settings
   $('#pend').onclick=function(e){var a=e.target.closest('[data-sent]'),s=e.target.closest('[data-skip]');
     if(a)setTimeout(function(){rpc('adm_wa',{p_action:'mark',p:{id:a.dataset.sent,status:'manual'}}).then(function(){vWa();badges()}).catch(fail)},400);
     if(s)rpc('adm_wa',{p_action:'mark',p:{id:s.dataset.skip,status:'anulado'}}).then(function(){toast('Descartado');vWa();badges()}).catch(fail)};
+  var WEB=(c['site.url']||location.origin).replace(/\/$/,''),MYN=r[1].settings.wa_number;
+  function sample(t){return String(t||'').replace(/\{nombre\}/g,'Laura').replace(/\{servicio\}/g,'Soft Gel').replace(/\{fecha\}/g,'sábado 14 de diciembre').replace(/\{hora\}/g,'11:30').replace(/\{codigo\}/g,'CN-4821').replace(/\{enlace\}/g,WEB+'/mi-cita#t=ejemplo').replace(/\{web\}/g,WEB)}
+  function pv(k){var el=$('[data-pv="'+k+'"]'),ta=$('#tpf').elements[k];if(el&&ta)el.textContent='Así lo recibe Laura: '+sample(ta.value)}
+  Object.keys(KINDS).forEach(function(k){pv(k);$('#tpf').elements[k].addEventListener('input',function(){pv(k)})});
+  $('#tpf').addEventListener('click',function(e){var t=e.target.closest('[data-test]'),r2=e.target.closest('[data-reset]');
+    if(t){window.open(waLink(MYN,'[PRUEBA] '+sample($('#tpf').elements[t.dataset.test].value)),'_blank','noopener')}
+    if(r2){var k=r2.dataset.reset;$('#tpf').elements[k].value=TPLDEF[k];pv(k);toast('Texto de ejemplo restaurado (pulsa «Guardar textos» para dejarlo)')}});
   $('#tpf').onsubmit=function(e){e.preventDefault();var o={};Object.keys(KINDS).forEach(function(k){var x=e.target.elements[k].value.trim();if(x&&x!==TPLDEF[k])o[k]=x});
     rpc('adm_content_set',{p_key:'wa.templates',p_value:Object.keys(o).length?o:null}).then(function(){toast('Textos guardados');settings(true)}).catch(fail)};
   $('#auf').onsubmit=function(e){e.preventDefault();var f=e.target,pl={};Object.keys(KINDS).forEach(function(k){var n=f.elements['n_'+k].value.trim();if(n)pl[k]={nombre:n,idioma:'es',variables:f.elements['v_'+k].value.split(',').map(function(x){return x.trim().replace(/[{}]/g,'')}).filter(Boolean)}});
