@@ -199,11 +199,10 @@ def make(mode):
                 *TEC_FAQ,
                 ('¿Dónde está el salón?', 'En Alcantarilla, Murcia (España). Te damos la dirección exacta al confirmar tu cita.'),
                 ('¿Necesito experiencia para el curso?', f'No. El curso <a href="{L("form")}">Inicio en el mundo de las uñas</a> está pensado para empezar desde cero. Si ya trabajas, tienes el curso de Perfeccionamiento.')]
-    SCENES = [('portada', 'NAIL ART', 'Nail art a mano', 'Uñas almendra con nail art negro, french y pedrería hechas por Pilar', 'Manos semipermanente'),
-              ('br1', 'RUBBER', 'Base Rubber', 'Base Rubber con french y flor rosa pintada a mano', 'Manos con refuerzo (rubber o builder)'),
-              ('sg1', 'SOFT GEL', 'Soft Gel', 'Soft Gel almendra en vino con flor pintada', 'Extensiones (polygel)'),
-              ('df2', 'DUAL FORM', 'Dual Form', 'Dual Form con french rojo, flor y pan de oro', 'Extensiones (polygel)')]
-    STAMP = '<svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="stp" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#stp">Reserva tu hora ✦ Hecho a mano ✦ </textPath></text></svg>'
+    HSCENES = [('portada', 'Nail art a mano', 'Uñas almendra con nail art negro, french y pedrería hechas por Pilar', 'Manos semipermanente'),
+               ('br1', 'Base Rubber', 'Base Rubber con french y flor rosa pintada a mano', 'Manos con refuerzo (rubber o builder)'),
+               ('sg1', 'Soft Gel', 'Soft Gel almendra en vino con flor pintada', 'Extensiones (polygel)'),
+               ('df2', 'Dual Form', 'Dual Form con french rojo, flor y pan de oro', 'Extensiones (polygel)')]
     def tec_block(i, t):
         k, nm, sv, who, what, ph = t
         vid = ''
@@ -215,26 +214,29 @@ def make(mode):
 <a class="ulink" href="{bk(sv, nm)}" data-evt="reserva_click">Reservar con {nm}</a></div></article>'''
     home = f'''{header('home')}
 <main id="main">
-<section class="hx" id="hx"><svg class="goo-defs" aria-hidden="true" focusable="false"><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="10" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10"/></filter></svg><div class="hx-pin"><div class="wrap hx-grid">
-<div class="hx-copy">
-<p class="hx-brand" aria-hidden="true"><i>C</i><i>A</i><i>T</i><i>T</i><i>A</i><small>Nails</small></p>
-<h1><span class="w">Uñas</span> <span class="w">que</span> <span class="w">duran,</span> <em><span class="w">hechas</span> <span class="w">a</span> <span class="w">mano.</span></em></h1>
-<p class="lead" data-k="site.hero_lead">Base Rubber, Soft Gel y Dual Form con Pilar en Alcantarilla.</p>
-<div class="ctas"><a class="pill solid big" href="{L('book')}" data-evt="reserva_click">Reservar mi hora</a>{wabtn('WhatsApp')}</div>
-<div class="hslots" id="heroSlots" aria-live="polite"><p>Próximas horas libres</p><div class="days"><a href="{L('book')}" data-evt="reserva_click">Ver horas libres</a></div></div>
-</div>
-<div class="hx-stage" id="hxStage">
-<div class="hx-words" aria-hidden="true">{''.join(f'<span>{w}</span>' for _,w,_,_,_ in SCENES)}</div>
-<div class="goo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="gc"></i></div>
-<div class="hx-pics">{''.join(f'<figure class="hx-pic">{IM(n, alt, prio=(i==0))}</figure>' for i,(n,_,_,alt,_) in enumerate(SCENES))}</div>
-<div class="hx-parts" aria-hidden="true">{''.join(f'<i class="pt pt{k%4}" style="--x:{x}%;--y:{y}%;--s:{sp}"></i>' for k,(x,y,sp) in enumerate([(6,12,1.4),(88,8,-1.1),(14,70,.9),(92,58,1.6),(30,4,-.7),(72,92,1.2),(2,42,-1.5),(60,2,.8),(96,32,-.9),(40,96,1.5),(20,30,1.1),(80,78,-1.3)]))}</div>
-<a class="stamp" href="{L('book')}" data-evt="reserva_click" aria-label="Reservar cita">{STAMP}<b>→</b></a>
-<ol class="hx-sel" aria-label="Técnicas">{''.join(f'<li><a href="{bk(sv, nm)}" data-evt="reserva_click"><span class="th">{IM(n, "")}</span><span>{nm}</span></a></li>' for n,_,nm,_,sv in SCENES)}</ol>
-</div>
-</div>
-<div class="ticker" aria-hidden="true"><div>{''.join(f'<span>{t}</span>' for t in 2*['Base Rubber','Soft Gel','Dual Form','French bien hecho','Nail art a mano alzada','Formación presencial','Alcantarilla, Murcia'])}</div></div>
+<section class="hsc" id="hsc" aria-label="Catta Nails, uñas hechas a mano">
+<div class="hsc-bar" id="hscBar" aria-hidden="true"></div>
+<div class="hsc-pin">
+<div class="hsc-vwrap" id="hscV"><video id="hscVid" src="{'vid/' if art else '/vid/'}hero-scrub.mp4" poster="{IMGP}hero-poster.webp" muted playsinline preload="auto" tabindex="-1" aria-hidden="true"></video></div>
+<div class="hsc-shade"></div>
+<div class="hsc-ch" data-i="0"><p class="hsc-k">Salón de uñas y formación · Alcantarilla, Murcia</p><h1>Cada uña es una pieza única</h1><p>Diseños hechos a mano, con acabados que duran. Mira cómo se hacen.</p></div>
+<div class="hsc-ch" data-i="1"><p class="hsc-k">Base Rubber</p><h2>Flores hechas a mano, una por una</h2><p>Pétalos en relieve, centros dorados y un largo almendrado que se nota.</p></div>
+<div class="hsc-ch" data-i="2"><p class="hsc-k">Soft Gel</p><h2>Negro, cristal y dorado</h2><p>Brillo de espejo, líneas limpias y piedras que atrapan la luz.</p></div>
+<div class="hsc-ch" data-i="3"><p class="hsc-k">Dual Form</p><h2>¿Cuál será la tuya?</h2><p>Elige tu hora en un minuto. Si cambias de planes, cancelas y se libera.</p>
+<div class="ctas"><a class="pill solid big" href="{L('book')}" data-evt="reserva_click">Reservar mi cita</a>{wabtn('WhatsApp')}</div>
+<div class="hslots" id="heroSlots" aria-live="polite"><p>Próximas horas libres</p><div class="days"><a href="{L('book')}" data-evt="reserva_click">Ver horas libres</a></div></div></div>
+<div class="hsc-pics" aria-hidden="true">{''.join(f'<figure class="hsc-pic">{IM(n, alt, prio=(i==0))}</figure>' for i, (n, _, alt, _) in enumerate(HSCENES))}</div>
+<ol class="hsc-sel" id="hscSel" aria-label="Técnicas">{''.join(f'<li><button type="button" data-i="{i}"><span class="th">{IM(n, "")}</span><span>{nm}</span></button></li>' for i, (n, nm, _, _) in enumerate(HSCENES))}</ol>
+<div class="hsc-hint" id="hscHint" aria-hidden="true">Desliza<i></i></div>
+<div class="hsc-dots" id="hscDots" aria-hidden="true"><b class="on"></b><b></b><b></b><b></b></div>
 </div>
 </section>
+
+<section class="sec tzs" id="tecnicas-rapido" aria-labelledby="tzh"><div class="wrap">
+<div class="tzs-head"><h2 id="tzh">Elige tu técnica, <em>reserva tu hora.</em></h2><div class="tzs-nav"><button type="button" class="tzs-b" data-d="-1" aria-label="Técnica anterior">&#8249;</button><button type="button" class="tzs-b" data-d="1" aria-label="Técnica siguiente">&#8250;</button></div></div>
+<div class="tzs-track" id="tzsTrack" role="list" tabindex="0" aria-label="Técnicas de uñas, desliza para ver más">
+{''.join(f'<article class="tz" role="listitem">{IM(t[5][0], TEC_ALT[t[5][0]], "tz-i")}<div class="tz-tx"><span class="tec-n">0{i + 1}</span><h3>{t[1]}</h3><p class="tec-who">{t[3]}</p><p>{t[4]}</p><div class="tz-act"><a class="pill solid" href="{bk(t[2], t[1])}" data-evt="reserva_click">Reservar con {t[1]}</a><a class="ulink" href="#{t[0]}">Ver más fotos</a></div></div></article>' for i, t in enumerate(TECS))}
+</div></div></section>
 
 <section class="sec tecs" id="tecnicas"><div class="wrap">
 <div class="tecs-head"><h2>Más allá del <em>french de siempre.</em></h2><p>Pilar trabaja tres técnicas profesionales. Elige la tuya o pregúntale cuál le va mejor a tu uña.</p></div>
