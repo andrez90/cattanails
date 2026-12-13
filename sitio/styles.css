@@ -294,6 +294,8 @@ footer.foot{padding-block:44px 52px;border-top:1px solid var(--line);display:gri
 .flinks a{color:var(--muted);text-decoration:none}
 .flinks a:hover{color:var(--fg)}
 .foot small{color:var(--muted)}
+.foot small a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.foot small a:hover{color:var(--fg)}
 
 /* animación de entrada: solo transform+opacity, el contenido arranca visible */
 .rv-pre{opacity:0;transform:translateY(22px)}
