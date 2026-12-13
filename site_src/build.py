@@ -219,14 +219,12 @@ def make(mode):
 <div class="hsc-pin">
 <div class="hsc-vwrap" id="hscV"><video id="hscVid" src="{'vid/' if art else '/vid/'}hero-scrub.mp4" poster="{IMGP}hero-poster.webp" muted playsinline preload="auto" tabindex="-1" aria-hidden="true"></video></div>
 <div class="hsc-shade"></div>
-<div class="hsc-ch" data-i="0"><p class="hsc-k">Salón de uñas y formación · Alcantarilla, Murcia</p><h1>Cada uña es una pieza única</h1><p>Diseños hechos a mano, con acabados que duran. Mira cómo se hacen.</p></div>
-<div class="hsc-ch" data-i="1"><p class="hsc-k">Base Rubber</p><h2>Flores hechas a mano, una por una</h2><p>Pétalos en relieve, centros dorados y un largo almendrado que se nota.</p></div>
-<div class="hsc-ch" data-i="2"><p class="hsc-k">Soft Gel</p><h2>Negro, cristal y dorado</h2><p>Brillo de espejo, líneas limpias y piedras que atrapan la luz.</p></div>
-<div class="hsc-ch" data-i="3"><p class="hsc-k">Dual Form</p><h2>¿Cuál será la tuya?</h2><p>Elige tu hora en un minuto. Si cambias de planes, cancelas y se libera.</p>
+<div class="hsc-ch" data-i="0"><p class="hsc-k">Salón de uñas y formación · Alcantarilla, Murcia</p><h1>Uñas en Alcantarilla: Base Rubber, Soft Gel y Dual Form</h1><p>Uñas hechas a mano por Pilar, con acabados que duran, y cursos de uñas en Murcia.</p></div>
+<div class="hsc-ch" data-i="1"><p class="hsc-k">Base Rubber</p><h2>Base Rubber en Alcantarilla</h2><p>Refuerzo para uñas naturales: más fuertes, con nail art y flores hechas a mano.</p></div>
+<div class="hsc-ch" data-i="2"><p class="hsc-k">Soft Gel</p><h2>Extensiones Soft Gel</h2><p>Largo almendrado natural y ligero, con brillo de espejo y pedrería.</p></div>
+<div class="hsc-ch" data-i="3"><p class="hsc-k">Dual Form</p><h2>Dual Form y cursos de uñas en Murcia</h2><p>Reserva tu cita en un minuto o fórmate con Pilar. Si cambias de planes, cancelas y se libera.</p>
 <div class="ctas"><a class="pill solid big" href="{L('book')}" data-evt="reserva_click">Reservar mi cita</a>{wabtn('WhatsApp')}</div>
 <div class="hslots" id="heroSlots" aria-live="polite"><p>Próximas horas libres</p><div class="days"><a href="{L('book')}" data-evt="reserva_click">Ver horas libres</a></div></div></div>
-<div class="hsc-pics" aria-hidden="true">{''.join(f'<figure class="hsc-pic">{IM(n, alt, prio=(i==0))}</figure>' for i, (n, _, alt, _) in enumerate(HSCENES))}</div>
-<ol class="hsc-sel" id="hscSel" aria-label="Técnicas">{''.join(f'<li><button type="button" data-i="{i}"><span class="th">{IM(n, "")}</span><span>{nm}</span></button></li>' for i, (n, nm, _, _) in enumerate(HSCENES))}</ol>
 <div class="hsc-hint" id="hscHint" aria-hidden="true">Desliza<i></i></div>
 <div class="hsc-dots" id="hscDots" aria-hidden="true"><b class="on"></b><b></b><b></b><b></b></div>
 </div>

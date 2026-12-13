@@ -975,23 +975,5 @@ img,video,svg{max-width:100%}
 .tz-tx p{margin:0;line-height:1.5}
 .tz-act{margin-top:auto;padding-top:10px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
 @media(min-width:900px){.tz{flex-basis:calc((100% - 32px)/3)}.tzs-track{overflow-x:visible}.tzs-nav{display:none}}
-
-/* ===== v15: hero con scroll, fotos por técnica y selector (como el hero anterior) ===== */
-.hsc-pics{position:absolute;right:clamp(20px,5vw,72px);top:50%;transform:translateY(-54%);width:min(34vw,430px);aspect-ratio:4/5;pointer-events:none}
-.hsc-pic{position:absolute;inset:0;margin:0;border-radius:24px;overflow:hidden;opacity:0;transform:translate3d(0,18px,0) scale(.97);transition:opacity .5s,transform .6s;box-shadow:0 24px 60px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.3)}
-.hsc-pic.on{opacity:1;transform:none}
-.hsc-pic img{width:100%;height:100%;object-fit:cover;display:block}
-.hsc-sel{position:absolute;left:50%;transform:translateX(-50%);bottom:22px;margin:0;padding:6px;list-style:none;display:flex;gap:6px;border-radius:999px;background:rgba(22,6,13,.55);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.22);max-width:calc(100% - 40px);overflow-x:auto;scrollbar-width:none}
-.hsc-sel button{display:flex;align-items:center;gap:8px;border:0;border-radius:999px;background:transparent;color:#fff;font:500 13px var(--sans,inherit);padding:4px 14px 4px 4px;cursor:pointer;white-space:nowrap;min-height:44px}
-.hsc-sel .th{width:34px;height:34px;border-radius:50%;overflow:hidden;flex:none;border:2px solid transparent}
-.hsc-sel .th img{width:100%;height:100%;object-fit:cover;display:block}
-.hsc-sel button.on{background:rgba(255,255,255,.16)}.hsc-sel button.on .th{border-color:var(--acad-gold)}
 .hsc-hint{right:auto;left:clamp(20px,5vw,72px);bottom:48px}
-@media(max-width:899px){
- .hsc-pics{right:50%;transform:translate(50%,0);top:18px;width:min(44vw,210px)}
- .hsc-sel{left:16px;transform:none;bottom:calc(84px + env(safe-area-inset-bottom,0px));width:max-content}
- .hsc-sel button span:last-child{display:none}.hsc-sel button{padding:4px}
- .hsc-dots{display:none}
- .hsc-ch{bottom:calc(150px + env(safe-area-inset-bottom,0px))}}
-@media(max-width:899px) and (max-height:700px){.hsc-pics{display:none}}
-.rm .hsc-pics,.rm .hsc-sel{display:none}
+@media(max-width:899px){.hsc-ch{bottom:calc(196px + env(safe-area-inset-bottom,0px))}.hsc-dots{bottom:84px}}

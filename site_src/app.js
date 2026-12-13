@@ -553,13 +553,10 @@ function passP(el){var r=el.getBoundingClientRect();return clamp((innerHeight-r.
   tr.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();tr.scrollBy({left:(e.key==='ArrowRight'?1:-1)*(tr.querySelector('.tz').offsetWidth+16),behavior:'smooth'})}})})();
 
 /* ---------- hero con scroll: el vídeo avanza con el desplazamiento (hscVid), 4 capítulos de texto, puntos y barra ---------- */
-var hPics=$$('.hsc-pic'),hSelB=$$('#hscSel button');
 var hsc=$('#hsc'),hVid=$('#hscVid'),hV=$('#hscV'),hChs=$$('.hsc-ch'),hDots=$$('#hscDots b'),hHint=$('#hscHint'),hBar=$('#hscBar'),hDur=0,hCur=0,hTgt=0,hRun=false;
 if(hsc&&hVid){
   if(reduce){hVid.loop=true;hVid.setAttribute('autoplay','');var pl=hVid.play&&hVid.play();if(pl&&pl.catch)pl.catch(function(){});hChs[0].style.opacity=1}
   else{hVid.addEventListener('loadedmetadata',function(){hDur=hVid.duration||10;frame()});if(hVid.readyState>=1){hDur=hVid.duration||10}}}
-hSelB.forEach(function(b){b.addEventListener('click',function(){var i=+b.dataset.i;if(reduce)return;var r=hsc.getBoundingClientRect(),t=hsc.offsetHeight-innerHeight;
-  window.scrollTo({top:scrollY+r.top+t*((i+.5)/hChs.length),behavior:'smooth'})})});
 function hLoop(){hRun=false;if(!hDur)return;hCur+=(hTgt-hCur)*.18;
   if(Math.abs(hTgt-hCur)>.004){if(Math.abs(hVid.currentTime-hCur)>.02&&!hVid.seeking)hVid.currentTime=hCur;hRun=true;requestAnimationFrame(hLoop)}
   else if(!hVid.seeking)hVid.currentTime=hTgt}
@@ -572,7 +569,6 @@ function heroFrame(){
     if(i===0&&sp<seg*.5)a=1;if(i===n-1&&sp>m)a=1;
     c.style.opacity=a.toFixed(3);c.style.transform='translate3d(0,'+(d*36).toFixed(1)+'px,0)';c.style.pointerEvents=a>.6?'auto':'none';c.classList.toggle('on',a>.6);
     hDots[i].className=i===act?'on':''});
-  hPics.forEach(function(f,i){f.classList.toggle('on',i===act)});hSelB.forEach(function(x,i){x.classList.toggle('on',i===act)});
   hHint.style.opacity=sp<.04?1:0;hBar.style.transform='scaleX('+sp.toFixed(4)+')';
   if(!hRun&&hDur){hRun=true;requestAnimationFrame(hLoop)}}
 var decks=$$('.tec-ph').filter(function(ph){return $$('img.tp',ph).length>1});
