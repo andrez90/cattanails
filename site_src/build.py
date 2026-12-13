@@ -8,6 +8,16 @@ SRC = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(SRC)
 DIMS = json.load(open(os.path.join(ROOT, 'site', 'dims.json')))
 CSS = open(os.path.join(SRC, 'styles.css')).read()
+
+# Fuentes alojadas en el propio sitio (site/fonts, subconjunto latino, variables): sin pedir nada a Google
+# antes del permiso (RGPD) y sin abrir conexiones a otros dominios. Se precargan las dos que pinta la primera pantalla.
+LATIN = 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD'
+FONTFILES = [('Cormorant Garamond', 'normal', '300 700', 'cormorant'), ('Cormorant Garamond', 'italic', '300 700', 'cormorant-italic'),
+             ('DM Sans', 'normal', '100 1000', 'dmsans'), ('Marcellus', 'normal', '400', 'marcellus')]
+def fontface(p):
+    return ''.join(f"@font-face{{font-family:'{f}';font-style:{s};font-weight:{w};font-display:swap;src:url({p}{n}.woff2) format('woff2');unicode-range:{LATIN}}}" for f, s, w, n in FONTFILES)
+def font_preload(p):
+    return ''.join(f'<link rel="preload" href="{p}{n}.woff2" as="font" type="font/woff2" crossorigin>' for n in ('cormorant', 'dmsans'))
 CSS += """
 h1 .mark,h1 .sub{display:block}
 h1 .sub{font-family:var(--sans);font-weight:400}
@@ -59,6 +69,7 @@ def make(mode):
     art = mode == 'art'
     L = (lambda k: PAGES[k][1]) if art else (lambda k: PAGES[k][0])
     IMGP = 'img/' if art else '/img/'
+    FONTP = 'fonts/' if art else '/fonts/'
     def IM(n, alt, cls='', lazy=True, prio=False):
         w, h = DIMS[n]
         a = ' loading="lazy"' if lazy and not prio else ''
@@ -82,13 +93,12 @@ def make(mode):
              f'<meta property="og:image" content="{DOM}/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">',
              '<meta name="twitter:card" content="summary_large_image">',
              f'<meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{desc}"><meta name="twitter:image" content="{DOM}/img/og.jpg">',
-             f'<meta name="img-base" content="{IMGP}"><meta name="formacion-url" content="{L("form")}"><meta name="ga-id" content=""><meta name="sb-url" content="{SB_URL}"><meta name="sb-key" content="{SB_KEY}"><meta name="legal-url" content="{L("legal")}"><meta name="manage-url" content="{L("manage")}"><meta name="card-url" content="{L("card")}"><meta name="policy-v" content="{POLICY_VERSION}"><meta name="book-url" content="{L("book")}">']
+             f'<meta name="img-base" content="{IMGP}"><meta name="formacion-url" content="{L("form")}"><meta name="ga-id" content="GTM-59539NV3"><meta name="sb-url" content="{SB_URL}"><meta name="sb-key" content="{SB_KEY}"><meta name="legal-url" content="{L("legal")}"><meta name="manage-url" content="{L("manage")}"><meta name="card-url" content="{L("card")}"><meta name="policy-v" content="{POLICY_VERSION}"><meta name="book-url" content="{L("book")}">']
         if not art:
             h += ['<link rel="icon" href="/favicon.svg" type="image/svg+xml">', '<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">',
                   '<link rel="manifest" href="/site.webmanifest">']
-        h += ['<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
-              '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Marcellus&family=DM+Sans:wght@400;500;600;700&display=swap">']
-        h.append('<style>[hidden]{display:none!important}' + CSS + '</style>' if art else '<link rel="stylesheet" href="/styles.css">')
+        h.append(font_preload(FONTP))
+        h.append('<style>[hidden]{display:none!important}' + fontface(FONTP) + CSS + '</style>' if art else '<link rel="stylesheet" href="/styles.css">')
         if ld:
             h.append('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>')
         return '\n'.join(x for x in h if x)
@@ -129,9 +139,9 @@ def make(mode):
     def footer():
         return f'''<div class="wrap"><footer class="foot">
 <div class="fgrid"><div><a class="logo" href="{L('home')}">CATTA<small>NAILS</small></a><p style="color:var(--muted);margin:10px 0 0;max-width:34ch;font-size:14px">Base Rubber, Soft Gel, Dual Form y cursos de uñas en Alcantarilla, Murcia.</p></div>
-<nav class="flinks" aria-label="Pie de página"><a href="{L('home')}">Salón</a><a href="{L('form')}">Formación</a><a href="{L('book')}">Reservar cita</a><a href="{L('svc')}">Uñas en Alcantarilla</a><a href="{IG}" target="_blank" rel="noopener">Instagram</a><a href="{L('legal')}">Aviso legal y privacidad</a><a href="{L('legal')}#cookies">Cookies</a><a href="{L('admin')}" rel="nofollow">Acceso Pilar</a></nav></div>
+<nav class="flinks" aria-label="Pie de página"><a href="{L('home')}">Salón</a><a href="{L('form')}">Formación</a><a href="{L('book')}">Reservar cita</a><a href="{L('svc')}">Uñas en Alcantarilla</a><a href="{IG}" target="_blank" rel="noopener">Instagram</a><a href="{L('legal')}">Aviso legal y privacidad</a><a href="{L('legal')}#cookies">Política de cookies</a><a href="{L('legal')}#cookies" data-cookies>Configurar cookies</a><a href="{L('admin')}" rel="nofollow">Acceso Pilar</a></nav></div>
 <small>© <span data-year>2026</span> Catta Nails 29, Alcantarilla, Murcia (España)</small></footer></div>
-<div class="consent" id="consent" hidden role="dialog" aria-label="Preferencias de cookies"><p>Usamos cookies de analítica solo si las aceptas. Puedes rechazarlas y seguir navegando igual.</p><div class="row"><button type="button" id="cAcc">Aceptar</button><button type="button" id="cRej">Rechazar</button><button type="button" id="cCfg">Solo necesarias</button></div></div>'''
+<div class="consent" id="consent" hidden role="dialog" aria-labelledby="consentT"><p><strong id="consentT">Cookies de analítica</strong><br>Catta Nails 29 quiere usar cookies de Google Analytics para contar visitas y saber qué páginas funcionan mejor. Solo se activan si pulsas «Aceptar». Si rechazas, la web funciona igual. Puedes cambiar de opinión cuando quieras en «Configurar cookies», al final de la página. <a href="{L('legal')}#cookies">Más información</a>.</p><div class="row"><button type="button" id="cAcc">Aceptar</button><button type="button" id="cRej">Rechazar</button></div></div>'''
 
     def page(key, title, desc, body, ld=None, noindex=False, full=None, canon=None):
         isfull = (not art) or key != 'home'
@@ -229,12 +239,6 @@ def make(mode):
 <div class="hsc-dots" id="hscDots" aria-hidden="true"><b class="on"></b><b></b><b></b><b></b></div>
 </div>
 </section>
-
-<section class="sec tzs" id="tecnicas-rapido" aria-labelledby="tzh"><div class="wrap">
-<div class="tzs-head"><h2 id="tzh">Elige tu técnica, <em>reserva tu hora.</em></h2><div class="tzs-nav"><button type="button" class="tzs-b" data-d="-1" aria-label="Técnica anterior">&#8249;</button><button type="button" class="tzs-b" data-d="1" aria-label="Técnica siguiente">&#8250;</button></div></div>
-<div class="tzs-track" id="tzsTrack" role="list" tabindex="0" aria-label="Técnicas de uñas, desliza para ver más">
-{''.join(f'<article class="tz" role="listitem">{IM(t[5][0], TEC_ALT[t[5][0]], "tz-i")}<div class="tz-tx"><span class="tec-n">0{i + 1}</span><h3>{t[1]}</h3><p class="tec-who">{t[3]}</p><p>{t[4]}</p><div class="tz-act"><a class="pill solid" href="{bk(t[2], t[1])}" data-evt="reserva_click">Reservar con {t[1]}</a><a class="ulink" href="#{t[0]}">Ver más fotos</a></div></div></article>' for i, t in enumerate(TECS))}
-</div></div></section>
 
 <section class="sec tecs" id="tecnicas"><div class="wrap">
 <div class="tecs-head"><h2>Más allá del <em>french de siempre.</em></h2><p>Pilar trabaja tres técnicas profesionales. Elige la tuya o pregúntale cuál le va mejor a tu uña.</p></div>
@@ -530,13 +534,35 @@ def make(mode):
 <h3>Responsable del tratamiento</h3><p>{P('NOMBRE_O_RAZON_SOCIAL')} · NIF/CIF {P('NIF')} · {P('DIRECCION_POSTAL')} · {P('CORREO_PRIVACIDAD')}.</p>
 <h3>Qué datos recogemos y para qué</h3>
 <p>Con el formulario de cursos recogemos tu nombre y apellidos, teléfono, usuario de Instagram, tu objetivo, punto de partida, cuándo quieres empezar, si puedes asistir presencialmente y cómo ves la inversión. Con el formulario de reserva de citas recogemos tu nombre, teléfono, el servicio, el día y la franja que prefieres y, si lo escribes, una nota sobre el diseño. Los usamos para <b>gestionar tu solicitud de plaza o de cita y contactarte</b>. En el curso, además, usamos tus respuestas para priorizar a quién llamar primero (no se toman decisiones automatizadas sobre ti). Si marcas la casilla opcional, también para enviarte novedades y fechas de próximos cursos.</p>
-<h3>Base legal</h3><p>Tu consentimiento (art. 6.1.a RGPD) y la aplicación de medidas precontractuales a petición tuya (art. 6.1.b). Puedes retirar tu consentimiento en cualquier momento escribiendo a {P('CORREO_PRIVACIDAD')}.</p>
-<h3>Destinatarios</h3><p>Los datos se guardan en el servicio de alojamiento y formularios del sitio ({P('PROVEEDOR_HOSTING_Y_FORMULARIOS')}). Si decides escribir por Instagram o WhatsApp, ese mensaje lo gestiona Meta con su propia política. {P('TRANSFERENCIAS_INTERNACIONALES_SI_APLICA')}</p>
-<h3>Conservación</h3><p>Conservamos tus datos durante {P('PLAZO_DE_CONSERVACION')} o hasta que retires tu consentimiento.</p>
+<p><b>Asistente de chat.</b> Si escribes en «¿Te ayudo?», tu mensaje se envía a un asistente automático (Gemini, de Google) para responderte y, si lo pides, para dejar tu cita en la agenda con el nombre y el teléfono que indiques. No escribas datos de salud ni otros datos sensibles en el chat; para eso, habla directamente con Pilar.</p>
+<p><b>Analítica.</b> Solo si aceptas las cookies de analítica, Google Analytics registra de forma estadística cómo se usa la web (páginas vistas, dispositivo, ciudad aproximada y botones pulsados). No lo usamos para publicidad ni para identificarte.</p>
+<h3>Base legal</h3><p>Tu consentimiento (art. 6.1.a RGPD) y la aplicación de medidas precontractuales a petición tuya (art. 6.1.b). La analítica se basa solo en tu consentimiento (art. 22.2 LSSI-CE y art. 6.1.a RGPD). Puedes retirar tu consentimiento en cualquier momento escribiendo a {P('CORREO_PRIVACIDAD')} y, para las cookies, en <a href="#cookies" data-cookies>Configurar cookies</a>.</p>
+<h3>Destinatarios</h3><p>No vendemos ni cedemos tus datos. Los tratan, por cuenta nuestra, estos proveedores: Netlify (alojamiento de la web y formularios), Supabase (agenda de citas y tarjeta de sellos), Google (asistente de chat Gemini y, si aceptas, Google Analytics). Si decides escribir por Instagram o WhatsApp, ese mensaje lo gestiona Meta con su propia política.</p>
+<h3>Transferencias internacionales</h3><p>Algunos de estos proveedores son empresas de Estados Unidos o pueden tratar datos allí. Se hace con las garantías del RGPD: el Marco de Privacidad de Datos UE-EE. UU. o las cláusulas contractuales tipo de la Comisión Europea. {P('CONFIRMAR_REGION_DE_SUPABASE')}</p>
+<h3>Conservación</h3><p>Conservamos tus datos durante {P('PLAZO_DE_CONSERVACION')} o hasta que retires tu consentimiento. Los datos de Google Analytics se conservan {P('PLAZO_RETENCION_GOOGLE_ANALYTICS')} (como máximo 14 meses).</p>
 <h3>Tus derechos</h3><p>Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a {P('CORREO_PRIVACIDAD')}. Si crees que no hemos tratado tus datos correctamente, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
-<h2 id="cookies">Cookies</h2>
-<p>Este sitio usa solo almacenamiento técnico en tu navegador: recuerda si prefieres el tema claro u oscuro y, si existe, tu elección sobre cookies. No usa cookies publicitarias. Si en el futuro se activa una herramienta de analítica, te pediremos permiso antes de cargarla, con los mismos botones para aceptar y rechazar.</p>
-<p><a href="#cookies" id="prefCookies">Cambiar mis preferencias de cookies</a></p>
+<h2 id="cookies">Política de cookies</h2>
+<p>Las cookies son pequeños archivos que una web guarda en tu navegador. Usamos también el almacenamiento local del navegador, que funciona de forma parecida. Esta política explica cuáles usamos, para qué y cómo decidir sobre ellas (art. 22.2 de la LSSI-CE y Guía sobre el uso de las cookies de la AEPD).</p>
+<h3>Técnicas y necesarias (no piden permiso)</h3>
+<p>Son necesarias para que la web funcione o para recordar lo que tú eliges. Son propias, no se comparten con nadie y no sirven para seguirte.</p>
+<div class="tblw"><table><thead><tr><th>Nombre</th><th>Para qué</th><th>Duración</th></tr></thead><tbody>
+<tr><td>catta-theme</td><td>Recordar si prefieres el tema claro u oscuro.</td><td>Hasta que la borres</td></tr>
+<tr><td>catta-consent</td><td>Recordar si aceptaste o rechazaste la analítica, y cuándo.</td><td>24 meses; después te volvemos a preguntar</td></tr>
+<tr><td>catta-favs</td><td>Guardar los diseños que marcas con el corazón.</td><td>Hasta que la borres</td></tr>
+<tr><td>catta-ref, catta-card, catta-last, catta-curso, catta-nudge</td><td>Recordar durante tu visita el enlace de una amiga, tu tarjeta de sellos, tu última reserva o solicitud y si ya viste el aviso del chat.</td><td>Hasta que cierras la pestaña</td></tr>
+<tr><td>catta-chat-v1</td><td>Mantener la conversación del asistente de chat mientras navegas.</td><td>Hasta que cierras la pestaña</td></tr>
+</tbody></table></div>
+<h3>Analítica (solo si aceptas)</h3>
+<p>Las instala Google Analytics, a través de Google Tag Manager, para contar visitas y saber qué páginas funcionan mejor. Son de terceros: Google Ireland Limited, que puede transferir datos a Google LLC (Estados Unidos) con las garantías del Marco de Privacidad de Datos UE-EE. UU. No se cargan hasta que pulses «Aceptar».</p>
+<div class="tblw"><table><thead><tr><th>Nombre</th><th>Para qué</th><th>Duración</th></tr></thead><tbody>
+<tr><td>_ga</td><td>Distinguir visitantes de forma anónima.</td><td>2 años</td></tr>
+<tr><td>_ga_&lt;ID&gt;</td><td>Guardar el estado de la visita.</td><td>2 años</td></tr>
+</tbody></table></div>
+<p>No usamos cookies de publicidad ni de redes sociales. Más información sobre Google: <a href="https://policies.google.com/technologies/cookies?hl=es" target="_blank" rel="noopener">policies.google.com/technologies/cookies</a>.</p>
+<h3>Cómo aceptar, rechazar o cambiar de opinión</h3>
+<p>En tu primera visita verás un aviso con dos botones del mismo tamaño: «Aceptar» y «Rechazar». Si rechazas, la web funciona exactamente igual. Puedes cambiar tu elección en cualquier momento en <a href="#cookies" data-cookies>Configurar cookies</a> (también al final de cada página). Si retiras el permiso, borramos las cookies de Google Analytics de tu navegador. También puedes borrar o bloquear las cookies desde la configuración de tu navegador (Chrome, Safari, Firefox o Edge, en el apartado de privacidad).</p>
+<p>Te volvemos a preguntar pasados 24 meses o si cambiamos las cookies que usamos. Última actualización: {POLICY_VERSION}.</p>
+<p><a class="pill" href="#cookies" data-cookies>Configurar cookies</a></p>
 </article></div></main>
 {footer()}'''
     t, d = 'Aviso legal, privacidad y cookies | Catta Nails 29', 'Aviso legal, aviso de privacidad (RGPD) y política de cookies de Catta Nails 29, salón de uñas y formación en Alcantarilla.'
@@ -561,7 +587,7 @@ def make(mode):
     acss = open(os.path.join(SRC, 'admin.css'), encoding='utf-8').read()
     ajs = open(os.path.join(SRC, 'admin.js'), encoding='utf-8').read()
     ademo = open(os.path.join(SRC, 'demo.js'), encoding='utf-8').read()
-    fonts = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=DM+Sans:wght@400;500;600;700&display=swap">'
+    fonts = font_preload(FONTP) + '<style>' + fontface(FONTP) + '</style>'
     out['admin'] = ('<!doctype html>\n<html lang="es-ES"><head>\n<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n' +
         f'<title>Panel · Catta Nails 29</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#560d2b">'
         f'<meta name="sb-url" content="{SB_URL}"><meta name="sb-key" content="{SB_KEY}"><meta name="site-url" content="{DOM}"><meta name="home-url" content="{L("home")}">' + fonts +
@@ -582,13 +608,14 @@ if __name__ == '__main__':
         shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
         shutil.copytree(os.path.join(ROOT, 'site', 'img'), os.path.join(d, 'img'))
         shutil.copytree(os.path.join(ROOT, 'site', 'vid'), os.path.join(d, 'vid'))
+        shutil.copytree(os.path.join(ROOT, 'site', 'fonts'), os.path.join(d, 'fonts'))
     names = {'admin': 'admin.html', 'home': 'index.html', 'form': 'formacion.html', 'svc': 'unas-alcantarilla.html', 'legal': 'aviso-legal-privacidad.html', 'thanks': 'gracias.html', 'book': 'reservar.html', 'bookok': 'reserva-enviada.html', 'card': 'tarjeta.html', 'manage': 'mi-cita.html', '404': '404.html'}
     for mode, base in (('dist', dist), ('art', art)):
         pages = make(mode)
         write(base, {names[k]: v for k, v in pages.items()})
     # extras sólo para el paquete desplegable
     shutil.copy(os.path.join(ROOT, 'site', 'favicon.svg'), dist)
-    open(os.path.join(dist, 'styles.css'), 'w').write('/* Catta Nails 29 */\n[hidden]{display:none!important}\n' + CSS)
+    open(os.path.join(dist, 'styles.css'), 'w').write('/* Catta Nails 29 */\n[hidden]{display:none!important}\n' + fontface('/fonts/') + CSS)
     open(os.path.join(dist, 'app.js'), 'w').write(JS)
     shutil.copy(os.path.join(SRC, 'admin.js'), dist); shutil.copy(os.path.join(SRC, 'admin.css'), dist)
     print('ok', os.listdir(dist))

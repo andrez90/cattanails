@@ -441,22 +441,31 @@ if(mg){
 
 /* ---------- analítica con consentimiento (se activa solo si hay ID en <meta name="ga-id">) ---------- */
 var GA=meta('ga-id');
-function track(name){if(window.gtag&&window.__cattaGA)window.gtag('event',name)}
+function track(name){if(window.dataLayer&&window.__cattaGA)window.dataLayer.push({event:name})}
 document.addEventListener('click',function(e){var a=e.target.closest('[data-evt]');if(a)track(a.getAttribute('data-evt'))});
 if(GA){
-  var KEY='catta-consent';var saved=null;try{saved=localStorage.getItem(KEY)}catch(e){}
+  /* Guía de cookies de la AEPD: nada de analítica antes de aceptar, aceptar y rechazar con el mismo peso,
+     retirar el permiso tan fácil como darlo (enlace «Configurar cookies» en el pie) y volver a preguntar a los 24 meses. */
+  var KEY='catta-consent',MAXAGE=730*864e5,saved=null;
+  try{var raw=JSON.parse(localStorage.getItem(KEY)||'null');if(raw&&raw.v&&raw.t&&Date.now()-raw.t<MAXAGE)saved=raw.v}catch(e){}
   window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};
   window.gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
   var load=function(){
-    var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(GA);document.head.appendChild(s);
-    window.gtag('js',new Date());window.gtag('consent','update',{analytics_storage:'granted'});window.gtag('config',GA,{anonymize_ip:true});window.__cattaGA=true};
+    if(window.__cattaGA)return;
+    window.gtag('consent','update',{analytics_storage:'granted'});
+    var s=document.createElement('script');s.async=true;
+    if(/^GTM-/.test(GA)){window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});s.src='https://www.googletagmanager.com/gtm.js?id='+encodeURIComponent(GA)}
+    else{s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(GA);window.gtag('js',new Date());window.gtag('config',GA,{anonymize_ip:true})}
+    document.head.appendChild(s);window.__cattaGA=true};
+  var wipe=function(){
+    var host=location.hostname,doms=['',host,'.'+host,'.'+host.split('.').slice(-2).join('.')];
+    document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(/^_ga|^_gid$|^_gat/.test(n))doms.forEach(function(d){document.cookie=n+'=; Max-Age=0; path=/'+(d?'; domain='+d:'')})})};
   var ban=$('#consent');
-  var decide=function(v){try{localStorage.setItem(KEY,v)}catch(e){}if(ban)ban.hidden=true;if(v==='granted')load()};
-  if(saved==='granted')load();else if(!saved&&ban){ban.hidden=false;
-    $('#cAcc').addEventListener('click',function(){decide('granted')});
-    $('#cRej').addEventListener('click',function(){decide('denied')});
-    $('#cCfg').addEventListener('click',function(){decide('denied')})}
-  var pref=$('#prefCookies');if(pref)pref.addEventListener('click',function(e){e.preventDefault();try{localStorage.removeItem(KEY)}catch(x){}if(ban)ban.hidden=false});
+  var decide=function(v){var was=saved;saved=v;try{localStorage.setItem(KEY,JSON.stringify({v:v,t:Date.now()}))}catch(e){}if(ban)ban.hidden=true;
+    if(v==='granted')load();else if(was==='granted'||window.__cattaGA){window.gtag('consent','update',{analytics_storage:'denied'});wipe();location.reload()}};
+  if(ban){$('#cAcc').addEventListener('click',function(){decide('granted')});$('#cRej').addEventListener('click',function(){decide('denied')})}
+  if(saved==='granted')load();else if(!saved&&ban)ban.hidden=false;
+  $$('[data-cookies]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();if(ban){ban.hidden=false;var b=$('#cAcc');if(b)b.focus()}})});
 }
 $$('[data-year]').forEach(function(n){n.textContent=new Date().getFullYear()});
 /* ---------- contenido editable desde el panel (si falla, la web se queda con los textos originales) ---------- */

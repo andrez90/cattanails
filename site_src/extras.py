@@ -86,7 +86,7 @@ W(os.path.join(SITE, '_headers'), '''
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   Cross-Origin-Opener-Policy: same-origin
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://sleckhpzbqbwlvqevtbc.supabase.co; media-src 'self'; connect-src 'self' https://sleckhpzbqbwlvqevtbc.supabase.co; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://sleckhpzbqbwlvqevtbc.supabase.co https://www.googletagmanager.com https://*.google-analytics.com; media-src 'self'; connect-src 'self' https://sleckhpzbqbwlvqevtbc.supabase.co https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
 
 /admin
   Cache-Control: no-store
@@ -97,6 +97,10 @@ W(os.path.join(SITE, '_headers'), '''
 
 /img/*
   Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+  Access-Control-Allow-Origin: *
 
 /vid/*
   Cache-Control: public, max-age=31536000, immutable
@@ -259,7 +263,7 @@ La skill de legal de Baltium está escrita para Colombia (Ley 1581, SIC). Este n
 | RGPD art. 15-22 | Derechos de acceso, rectificación, supresión, oposición, limitación, portabilidad | Texto en el aviso de privacidad + correo del titular | Parcial: falta correo real | Sí |
 | LOPDGDD (LO 3/2018) | Información por capas, derechos digitales | Aviso de privacidad | Parcial | Sí |
 | LSSI-CE (Ley 34/2002) art. 10 | Datos del titular del sitio | `aviso-legal-privacidad#aviso-legal` | Pendiente: nombre, NIF, domicilio, correo | Sí |
-| LSSI-CE art. 22.2 (cookies) | Consentimiento previo para cookies no necesarias | Hoy solo hay almacenamiento técnico (tema). Banner con Aceptar, Rechazar y Solo necesarias, listo pero apagado; la analítica no carga sin aceptar | Hecho | Sí |
+| LSSI-CE art. 22.2 (cookies) | Consentimiento previo para cookies no necesarias | Google Tag Manager (GTM-59539NV3) solo carga tras pulsar «Aceptar». Banner con Aceptar y Rechazar del mismo tamaño, enlace a la política, «Configurar cookies» en el pie de todas las páginas (retirar borra las cookies _ga), nueva pregunta a los 24 meses. Política de cookies con tabla de cookies propias y de Google | Hecho. Si en GTM se añaden etiquetas nuevas (Meta, Google Ads…), actualizar la tabla y el banner | Sí |
 | LSSI-CE art. 21 | No enviar comunicaciones comerciales sin consentimiento | Casilla opcional de novedades, sin marcar | Hecho | Sí |
 | Ley de consumidores (RDL 1/2007) | Información de precios y condiciones si se vende en línea | No aplica hoy: la web no cobra ni vende en línea. Aplicará si se añaden pagos o reservas de pago | No aplica | Sí, si se añaden pagos |
 
